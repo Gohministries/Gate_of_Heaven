@@ -6,19 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10251c">
 <title>GOH Ministries | Admin Dashboard</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
 :root{
-  --green:#153d2b;
-  --dark:#10251c;
-  --gold:#d8ad61;
-  --bg:#f4f7f4;
-  --white:#fff;
-  --text:#26342b;
-  --muted:#78847c;
-  --border:#e4eae5;
-  --red:#c64c4c;
+  --green:#153d2b;--dark:#10251c;--gold:#d8ad61;
+  --bg:#f4f7f4;--white:#fff;--text:#26342b;
+  --muted:#78847c;--border:#e4eae5;--red:#c64c4c;
   --shadow:0 8px 30px rgba(20,50,35,.07);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,28 +19,68 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-#login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#10251c,#28543b)}
-.login-card{background:white;padding:40px;border-radius:22px;width:min(420px,100%);text-align:center;box-shadow:var(--shadow)}
-.login-logo{width:65px;height:65px;background:var(--green);color:var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 20px;font-size:30px}
+#login-screen{
+  min-height:100vh;display:grid;place-items:center;padding:20px;
+  background:linear-gradient(135deg,#10251c,#28543b)
+}
+.login-card{
+  background:white;padding:40px;border-radius:22px;width:min(420px,100%);
+  text-align:center;box-shadow:var(--shadow)
+}
+.login-logo{
+  width:65px;height:65px;background:var(--green);color:var(--gold);
+  border-radius:18px;display:grid;place-items:center;margin:0 auto 20px;
+  font-size:30px
+}
 .login-card h1{color:var(--green);font-size:25px;margin-bottom:8px}
 .login-card p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:25px}
-#login-error{color:var(--red);font-size:12px;margin-top:15px}
+.login-field{text-align:left;margin-bottom:15px}
+.login-field label{display:block;font-size:12px;font-weight:700;color:#59675e;margin-bottom:7px}
+.login-field input{
+  width:100%;padding:14px;border:1px solid var(--border);
+  border-radius:9px;font-size:14px;outline:none
+}
+.login-field input:focus{border-color:#9bb7a2}
+.login-button{
+  width:100%;border:0;border-radius:9px;padding:14px;
+  background:var(--green);color:white;font-size:13px;font-weight:700
+}
+.login-button:hover{background:#23543a}
+.login-button:disabled{opacity:.6;cursor:not-allowed}
+#login-error{color:var(--red);font-size:12px;margin-top:15px;line-height:1.6}
 .layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
-.sidebar{background:var(--dark);color:white;padding:25px 16px;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}
+.sidebar{
+  background:var(--dark);color:white;padding:25px 16px;min-height:100vh;
+  position:sticky;top:0;height:100vh;overflow:auto
+}
 .side-brand{padding:5px 10px 25px;border-bottom:1px solid #ffffff20;margin-bottom:22px}
 .side-brand strong{font-size:19px;display:block}
 .side-brand span{font-size:10px;color:var(--gold);letter-spacing:2px}
-.nav-label{font-size:10px;color:#91a397;text-transform:uppercase;letter-spacing:1.5px;padding:15px 10px 8px}
-.nav-btn{border:0;background:transparent;color:#dce5de;width:100%;text-align:left;padding:12px 13px;border-radius:9px;font-size:13px;margin:2px 0}
+.nav-label{
+  font-size:10px;color:#91a397;text-transform:uppercase;
+  letter-spacing:1.5px;padding:15px 10px 8px
+}
+.nav-btn{
+  border:0;background:transparent;color:#dce5de;width:100%;
+  text-align:left;padding:12px 13px;border-radius:9px;
+  font-size:13px;margin:2px 0
+}
 .nav-btn:hover,.nav-btn.active{background:#ffffff16;color:var(--gold)}
 .main{min-width:0}
-.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}
+.topbar{
+  height:72px;background:white;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px;position:sticky;top:0;z-index:20
+}
 .topbar h2{font-size:18px;color:var(--green)}
 .admin-user{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
 .content{padding:30px;max-width:1450px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.page-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;margin-bottom:24px
+}
 .page-heading h1{font-size:25px;color:var(--green)}
 .page-heading p{font-size:12px;color:var(--muted);margin-top:5px}
 .btn{border:0;border-radius:9px;padding:11px 16px;font-size:12px;font-weight:700}
@@ -77,8 +110,14 @@ button{cursor:pointer}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
-th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:#fafcfb}
+th,td{
+  text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);
+  font-size:12px;vertical-align:middle
+}
+th{
+  font-size:10px;text-transform:uppercase;letter-spacing:.7px;
+  color:var(--muted);background:#fafcfb
+}
 td{color:#435047}
 .status{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700}
 .status.published,.status.active,.status.read{background:#e5f4e9;color:#267344}
@@ -86,11 +125,21 @@ td{color:#435047}
 .thumb{width:48px;height:42px;object-fit:cover;border-radius:7px;background:#edf2ee}
 .notice{padding:12px 14px;border-radius:9px;background:#edf5ef;color:#315c3d;font-size:12px;margin-bottom:15px}
 .warning{background:#fff5df;color:#8a621f}
-#toast{position:fixed;right:20px;bottom:20px;z-index:100;background:#173d2a;color:white;padding:14px 20px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);display:none;max-width:350px}
+#toast{
+  position:fixed;right:20px;bottom:20px;z-index:100;background:#173d2a;
+  color:white;padding:14px 20px;border-radius:10px;font-size:12px;
+  box-shadow:var(--shadow);display:none;max-width:350px
+}
 .empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
-.modal-backdrop{position:fixed;inset:0;background:#10251c99;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-backdrop{
+  position:fixed;inset:0;background:#10251c99;z-index:50;
+  display:none;align-items:center;justify-content:center;padding:15px
+}
 .modal-backdrop.open{display:flex}
-.modal{background:white;border-radius:16px;padding:25px;width:min(680px,100%);max-height:90vh;overflow:auto}
+.modal{
+  background:white;border-radius:16px;padding:25px;width:min(680px,100%);
+  max-height:90vh;overflow:auto
+}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .modal-head h3{color:var(--green)}
 .close{border:0;background:#edf2ee;border-radius:8px;width:34px;height:34px;font-size:18px}
@@ -115,20 +164,38 @@ td{color:#435047}
  .stat strong{font-size:22px}
  .page-heading{align-items:flex-start;flex-direction:column}
  .panel{padding:15px}
+ .login-card{padding:28px 22px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+<!-- PASSWORD LOGIN -->
 <section id="login-screen">
   <div class="login-card">
     <div class="login-logo">✝</div>
     <h1>GOH Ministries</h1>
-    <p>Administrator Dashboard<br>Sign in with your authorized Google account.</p>
-    <div id="google-login"></div>
-    <div id="login-error"></div>
+    <p>Administrator Dashboard<br>Enter your administrator password to continue.</p>
+
+    <form id="login-form">
+      <div class="login-field">
+        <label for="admin-password">Administrator Password</label>
+        <input
+          id="admin-password"
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button class="login-button" id="login-button" type="submit">
+        Sign In
+      </button>
+    </form>
+
+    <div id="login-error" role="alert"></div>
   </div>
 </section>
 
@@ -580,13 +647,11 @@ td{color:#435047}
 <script>
 /* ======================================
    GOH MINISTRIES ADMIN
-   Existing Worker API integration
+   Password Login + Bearer Token API
    ====================================== */
 
 const API = "https://goh.createlk.workers.dev";
-
-const GOOGLE_CLIENT_ID =
-  "865065943863-fqu3k2n85n6jc81p0ift4ueor7hobj1n.apps.googleusercontent.com";
+const TOKEN_KEY = "goh_admin_session_token";
 
 let currentUser = null;
 let ministryTypes = [];
@@ -622,95 +687,142 @@ function closeModal(id) {
   $(id).classList.remove("open");
 }
 
+function getToken() {
+  return sessionStorage.getItem(TOKEN_KEY) || "";
+}
+
+function saveToken(token) {
+  if (!token) throw new Error("The server did not return a login token.");
+  sessionStorage.setItem(TOKEN_KEY, token);
+}
+
+function clearToken() {
+  sessionStorage.removeItem(TOKEN_KEY);
+}
+
+/* API REQUEST */
+
 async function api(path, options = {}) {
+  const headers = {
+    "Accept": "application/json"
+  };
+
+  const token = getToken();
+
+  if (token) {
+    headers["Authorization"] = "Bearer " + token;
+  }
+
   const config = {
     method: options.method || "GET",
-    credentials: "include",
-    headers: { "Accept": "application/json" }
+    headers
   };
 
   if (options.body instanceof FormData) {
     config.body = options.body;
   } else if (options.body !== undefined) {
-    config.headers["Content-Type"] = "application/json";
+    headers["Content-Type"] = "application/json";
     config.body = JSON.stringify(options.body);
   }
 
-  const response = await fetch(API + path, config);
+  let response;
+
+  try {
+    response = await fetch(API + path, config);
+  } catch (error) {
+    throw new Error(
+      "Cannot connect to the server. Please check the Worker API URL and Cloudflare CORS settings."
+    );
+  }
+
   let data;
 
   try {
     data = await response.json();
   } catch {
-    throw new Error("Invalid server response");
+    throw new Error("Invalid server response. Please check your Cloudflare Worker.");
   }
 
   if (!response.ok || data.success === false) {
-    if (response.status === 401) {
+    if (response.status === 401 && path !== "/api/auth/login") {
+      clearToken();
       showLogin();
     }
+
     throw new Error(data.error || "Request failed");
   }
 
   return data;
 }
 
+/* LOGIN AND SESSION */
+
 function showLogin() {
   $("admin-app").classList.add("hidden");
   $("login-screen").classList.remove("hidden");
+  $("admin-password").value = "";
   currentUser = null;
 }
 
 function showAdmin(user) {
-  currentUser = user;
+  currentUser = user || {};
   $("login-screen").classList.add("hidden");
   $("admin-app").classList.remove("hidden");
-  $("admin-email").textContent = user.email || "Administrator";
+  $("admin-email").textContent = currentUser.email || "Administrator";
   initializeAdmin();
 }
 
-async function handleGoogleLogin(response) {
-  try {
-    showError("");
+$("login-form").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const result = await api("/api/auth/google", {
-      method: "POST",
-      body: { credential: response.credential }
-    });
+  const password = $("admin-password").value;
 
-    showAdmin(result.user || {});
-  } catch (error) {
-    showError(error.message);
-  }
-}
-
-function initializeGoogleLogin() {
-  if (!window.google || !google.accounts || !google.accounts.id) {
-    setTimeout(initializeGoogleLogin, 500);
+  if (!password) {
+    showError("Please enter your administrator password.");
     return;
   }
 
-  google.accounts.id.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    callback: handleGoogleLogin
-  });
+  const button = $("login-button");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  showError("");
 
-  google.accounts.id.renderButton($("google-login"), {
-    theme: "outline",
-    size: "large",
-    shape: "rectangular",
-    text: "signin_with",
-    width: 280
-  });
-}
+  try {
+    // Password is sent directly to the Worker over HTTPS.
+    // The password is never stored in this HTML or browser storage.
+    const result = await api("/api/auth/login", {
+      method: "POST",
+      body: { password }
+    });
+
+    if (!result.token) {
+      throw new Error("Login response did not include a session token. Update the Worker API.");
+    }
+
+    saveToken(result.token);
+    $("admin-password").value = "";
+    showAdmin(result.user || { email: "Administrator" });
+
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign In";
+  }
+});
 
 async function checkSession() {
+  if (!getToken()) {
+    showLogin();
+    return;
+  }
+
   try {
     const result = await api("/api/auth/me");
-    showAdmin(result.user || {});
+    showAdmin(result.user || { email: "Administrator" });
   } catch (_) {
+    clearToken();
     showLogin();
-    initializeGoogleLogin();
   }
 }
 
@@ -1277,9 +1389,12 @@ async function loadAssistance() {
 $("logout-btn").addEventListener("click", async () => {
   try {
     await api("/api/auth/logout", { method: "POST" });
-  } catch (_) {}
+  } catch (_) {
+    // Clear the browser session even if the server logout request fails.
+  }
+
+  clearToken();
   showLogin();
-  initializeGoogleLogin();
 });
 
 checkSession();
