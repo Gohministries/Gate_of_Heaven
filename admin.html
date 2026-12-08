@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#091426">
 <title>GOH Ministries | Admin Dashboard</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -22,23 +21,42 @@
   --green:#48bd87;
 }
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
-html,body{
-  margin:0;
-  width:100%;
+html{
   min-height:100%;
+  overflow-x:hidden;
 }
 
 body{
+  margin:0;
+  min-height:100vh;
+  width:100%;
+  overflow-x:hidden;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
 
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
+button,input,textarea,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+img{
+  max-width:100%;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* LOGIN */
 
 .login-wrap{
   min-height:100vh;
@@ -68,7 +86,9 @@ button{cursor:pointer}
   margin:0 auto 18px;
 }
 
-.muted{color:var(--muted)}
+.muted{
+  color:var(--muted);
+}
 
 #loginMessage{
   color:#ffb7b7;
@@ -76,10 +96,12 @@ button{cursor:pointer}
   font-size:14px;
 }
 
+/* MAIN LAYOUT */
+
 .layout{
   min-height:100vh;
   display:grid;
-  grid-template-columns:250px 1fr;
+  grid-template-columns:250px minmax(0,1fr);
 }
 
 .sidebar{
@@ -89,6 +111,8 @@ button{cursor:pointer}
   position:sticky;
   top:0;
   height:100vh;
+  overflow-y:auto;
+  z-index:100;
 }
 
 .brand{
@@ -97,7 +121,9 @@ button{cursor:pointer}
   padding:8px 10px 25px;
 }
 
-.brand span{color:var(--gold)}
+.brand span{
+  color:var(--gold);
+}
 
 .nav{
   display:grid;
@@ -105,12 +131,14 @@ button{cursor:pointer}
 }
 
 .nav button{
+  width:100%;
   border:0;
   text-align:left;
   background:transparent;
   color:var(--muted);
   padding:12px;
   border-radius:10px;
+  transition:.2s;
 }
 
 .nav button:hover,
@@ -126,7 +154,12 @@ button{cursor:pointer}
   right:14px;
 }
 
-.main{min-width:0}
+.main{
+  min-width:0;
+  width:100%;
+}
+
+/* TOPBAR */
 
 .topbar{
   min-height:72px;
@@ -136,21 +169,84 @@ button{cursor:pointer}
   justify-content:space-between;
   padding:15px 25px;
   gap:15px;
+  background:rgba(9,20,38,.96);
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.topbar-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
 }
 
 .topbar h2{
   font-size:20px;
   margin:0;
+  overflow-wrap:anywhere;
 }
+
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.mobile-brand{
+  display:none;
+  font-weight:800;
+  font-size:17px;
+  white-space:nowrap;
+}
+
+.mobile-brand span{
+  color:var(--gold);
+}
+
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  border-radius:10px;
+  font-size:23px;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.menu-toggle:hover{
+  background:var(--panel2);
+  color:var(--gold);
+}
+
+/* MOBILE MENU OVERLAY */
+
+.menu-overlay{
+  display:none;
+}
+
+/* CONTENT */
 
 .content{
   padding:25px;
   max-width:1500px;
+  width:100%;
   margin:auto;
+  min-width:0;
 }
 
-.page{display:none}
-.page.active{display:block}
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
 
 .grid{
   display:grid;
@@ -158,25 +254,37 @@ button{cursor:pointer}
   gap:15px;
 }
 
-.stat,.panel{
+.stat,
+.panel{
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:15px;
   padding:20px;
+  min-width:0;
 }
 
-.stat small{color:var(--muted)}
+.stat small{
+  color:var(--muted);
+}
 
 .stat strong{
   display:block;
   font-size:28px;
   margin-top:8px;
   color:var(--gold);
+  overflow-wrap:anywhere;
 }
 
-.panel{margin-bottom:20px}
+.panel{
+  margin-bottom:20px;
+}
 
-.panel h3{margin:0 0 17px}
+.panel h3{
+  margin:0 0 17px;
+  overflow-wrap:anywhere;
+}
+
+/* FORMS */
 
 .form-grid{
   display:grid;
@@ -187,17 +295,24 @@ button{cursor:pointer}
 .field{
   display:grid;
   gap:7px;
+  min-width:0;
 }
 
-.field.full{grid-column:1/-1}
+.field.full{
+  grid-column:1/-1;
+}
 
 label{
   font-size:13px;
   color:var(--muted);
 }
 
-input,textarea,select{
+input,
+textarea,
+select{
   width:100%;
+  min-width:0;
+  max-width:100%;
   padding:12px;
   background:#0b192c;
   color:white;
@@ -217,6 +332,15 @@ textarea{
   resize:vertical;
 }
 
+input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  accent-color:var(--gold);
+}
+
+/* BUTTONS */
+
 .btn{
   border:0;
   border-radius:9px;
@@ -224,12 +348,29 @@ textarea{
   background:var(--gold);
   color:#101d35;
   font-weight:800;
+  max-width:100%;
 }
 
-.btn-blue{background:var(--blue);color:white}
-.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-.btn-red{background:#762d39;color:white}
-.btn-green{background:#176b4d;color:white}
+.btn-blue{
+  background:var(--blue);
+  color:white;
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+}
+
+.btn-red{
+  background:#762d39;
+  color:white;
+}
+
+.btn-green{
+  background:#176b4d;
+  color:white;
+}
 
 .btn:disabled{
   opacity:.55;
@@ -243,6 +384,8 @@ textarea{
   margin-top:15px;
 }
 
+/* TOOLBARS AND TABLES */
+
 .toolbar{
   display:flex;
   justify-content:space-between;
@@ -253,9 +396,17 @@ textarea{
 }
 
 .toolbar input,
-.toolbar select{max-width:260px}
+.toolbar select{
+  max-width:260px;
+}
 
-.table-wrap{overflow:auto}
+.table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border-radius:8px;
+}
 
 table{
   width:100%;
@@ -263,7 +414,8 @@ table{
   min-width:650px;
 }
 
-th,td{
+th,
+td{
   text-align:left;
   padding:12px;
   border-bottom:1px solid var(--line);
@@ -271,8 +423,20 @@ th,td{
   vertical-align:top;
 }
 
-th{color:var(--gold)}
-td{color:var(--muted)}
+th{
+  color:var(--gold);
+}
+
+td{
+  color:var(--muted);
+}
+
+td .btn{
+  margin:2px;
+  white-space:nowrap;
+}
+
+/* OTHER ELEMENTS */
 
 .pill{
   display:inline-block;
@@ -281,30 +445,45 @@ td{color:var(--muted)}
   background:#253b56;
   color:#d7e4f5;
   font-size:11px;
+  white-space:nowrap;
 }
 
-.pill.green{background:#164b3b;color:#a8f0ce}
-.pill.red{background:#562d39;color:#ffc1c7}
+.pill.green{
+  background:#164b3b;
+  color:#a8f0ce;
+}
+
+.pill.red{
+  background:#562d39;
+  color:#ffc1c7;
+}
 
 .message{
   padding:14px 0;
   border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
 }
 
-.message:last-child{border:0}
+.message:last-child{
+  border:0;
+}
 
 .message p{
   white-space:pre-wrap;
   color:var(--muted);
+  overflow-wrap:anywhere;
 }
 
 .checkline{
   display:flex;
   align-items:center;
   gap:10px;
+  flex-wrap:wrap;
 }
 
-.checkline input{width:auto}
+.checkline input{
+  width:auto;
+}
 
 .image-preview{
   display:flex;
@@ -324,6 +503,7 @@ td{color:var(--muted)}
 .small{
   font-size:12px;
   color:var(--muted);
+  overflow-wrap:anywhere;
 }
 
 .status{
@@ -331,62 +511,103 @@ td{color:var(--muted)}
   color:var(--gold);
   font-size:13px;
   margin-top:10px;
+  overflow-wrap:anywhere;
 }
 
 /* TABLET */
 
 @media(max-width:900px){
 
-  .layout{grid-template-columns:1fr}
-
-  .sidebar{
-    position:sticky;
-    top:0;
-    z-index:20;
-    height:auto;
-    padding:10px;
-    border-right:0;
-    border-bottom:1px solid var(--line);
+  .layout{
+    display:block;
+    min-height:100vh;
   }
 
-  .brand{padding:8px}
+  .sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:min(290px,85vw);
+    height:100dvh;
+    padding:22px 14px;
+    overflow-y:auto;
+    transform:translateX(-110%);
+    transition:transform .25s ease;
+    box-shadow:10px 0 35px rgba(0,0,0,.35);
+    z-index:200;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .brand{
+    padding:8px 10px 25px;
+  }
 
   .nav{
-    display:flex;
-    overflow-x:auto;
-    overflow-y:hidden;
-    gap:6px;
-    padding:4px 0 7px;
-    -webkit-overflow-scrolling:touch;
+    display:grid;
+    gap:7px;
   }
 
   .nav button{
-    flex:0 0 auto;
-    white-space:nowrap;
+    white-space:normal;
+    padding:14px 12px;
   }
 
   .side-bottom{
     position:static;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin-top:8px;
+    margin-top:30px;
   }
 
-  #logoutBtn{
-    width:auto!important;
-    margin-top:0!important;
+  .menu-toggle{
+    display:flex;
+  }
+
+  .mobile-brand{
+    display:block;
+  }
+
+  .topbar{
+    padding:12px 15px;
+    min-height:65px;
+  }
+
+  .topbar-left{
+    gap:10px;
+  }
+
+  .topbar h2{
+    font-size:18px;
+  }
+
+  .content{
+    padding:20px;
   }
 
   .grid{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  .table-wrap{
-    max-width:100%;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
+  .menu-overlay{
+    display:block;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+    z-index:150;
+  }
+
+  .menu-overlay.show{
+    opacity:1;
+    visibility:visible;
+  }
+
+  body.menu-open{
+    overflow:hidden;
   }
 }
 
@@ -394,31 +615,68 @@ td{color:var(--muted)}
 
 @media(max-width:600px){
 
-  html,body{
-    width:100%;
-    max-width:100%;
-    overflow-x:hidden;
+  .login-wrap{
+    padding:15px;
   }
 
-  .content{
-    padding:12px;
-    max-width:100%;
+  .login-card{
+    padding:25px 18px;
   }
 
   .topbar{
-    padding:12px;
-    min-height:60px;
+    padding:10px 12px;
     gap:8px;
   }
 
   .topbar h2{
-    font-size:17px;
-    line-height:1.25;
+    font-size:16px;
   }
 
-  .topbar .pill{
+  .mobile-brand{
+    font-size:15px;
+  }
+
+  .menu-toggle{
+    width:39px;
+    height:39px;
+    font-size:21px;
+  }
+
+  .topbar-right .pill{
     font-size:10px;
-    white-space:nowrap;
+    padding:5px 7px;
+  }
+
+  .content{
+    padding:12px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .stat{
+    padding:13px 11px;
+    border-radius:12px;
+  }
+
+  .stat small{
+    font-size:11px;
+  }
+
+  .stat strong{
+    font-size:21px;
+  }
+
+  .panel{
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:14px;
+  }
+
+  .panel h3{
+    font-size:16px;
   }
 
   .form-grid{
@@ -426,117 +684,34 @@ td{color:var(--muted)}
     gap:12px;
   }
 
-  .field.full{grid-column:auto}
-
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
+  .field.full{
+    grid-column:auto;
   }
 
-  .stat,.panel{
-    padding:13px;
-    border-radius:12px;
-  }
-
-  .stat small{
-    font-size:11px;
-    line-height:1.3;
-    display:block;
-  }
-
-  .stat strong{
-    font-size:clamp(18px,6vw,25px);
-    overflow-wrap:anywhere;
-  }
-
-  .panel h3{
+  input,
+  textarea,
+  select{
     font-size:16px;
-    line-height:1.35;
-    margin-bottom:14px;
+    padding:12px 10px;
   }
 
-  .login-wrap{
-    padding:14px;
-    min-height:100svh;
+  .actions{
+    gap:8px;
   }
-
-  .login-card{
-    padding:24px 17px;
-    border-radius:16px;
-  }
-
-  .login-card h2{font-size:21px}
-
-  .brand{
-    font-size:17px;
-    padding:5px 6px 9px;
-  }
-
-  .sidebar{
-    padding:8px 10px;
-    position:sticky;
-    top:0;
-    z-index:20;
-    border-right:0;
-    border-bottom:1px solid var(--line);
-  }
-
-  .nav{
-    display:flex;
-    gap:6px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    padding:4px 0 7px;
-    scrollbar-width:thin;
-    -webkit-overflow-scrolling:touch;
-    scroll-snap-type:x proximity;
-  }
-
-  .nav button{
-    flex:0 0 auto;
-    white-space:nowrap;
-    padding:10px 12px;
-    font-size:13px;
-    min-height:40px;
-    scroll-snap-align:start;
-  }
-
-  .side-bottom{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin-top:5px;
-  }
-
-  #adminEmail{
-    min-width:0;
-    overflow-wrap:anywhere;
-    font-size:11px;
-  }
-
-  #logoutBtn{
-    width:auto!important;
-    flex:0 0 auto;
-    margin-top:0!important;
-    padding:9px 12px;
-    font-size:12px;
-  }
-
-  .actions{gap:8px}
 
   .actions .btn{
-    flex:1 1 140px;
-    min-height:44px;
+    flex:1 1 auto;
+    text-align:center;
     padding:11px 12px;
   }
 
   .toolbar{
     align-items:stretch;
-    gap:10px;
   }
 
-  .toolbar h3{width:100%}
+  .toolbar h3{
+    width:100%;
+  }
 
   .toolbar input,
   .toolbar select{
@@ -544,137 +719,50 @@ td{color:var(--muted)}
     width:100%;
   }
 
-  input,textarea,select{
-    font-size:16px;
-    min-height:44px;
-    padding:11px 12px;
+  .toolbar .btn{
+    width:100%;
   }
-
-  textarea{min-height:105px}
-
-  .btn{min-height:42px}
-
-  .table-wrap{
-    max-width:100%;
-    overflow-x:auto;
-    overscroll-behavior-x:contain;
-    -webkit-overflow-scrolling:touch;
-    border-radius:8px;
-  }
-
-  table{min-width:650px}
-
-  th,td{
-    padding:10px;
-    font-size:12px;
-  }
-
-  .table-wrap .btn{
-    min-height:36px;
-    padding:8px 10px;
-    margin:2px 2px 2px 0;
-    font-size:12px;
-  }
-
-  .message{padding:13px 0}
-
-  .message p{
-    overflow-wrap:anywhere;
-    line-height:1.5;
-  }
-
-  .message .small{
-    line-height:1.5;
-    overflow-wrap:anywhere;
-  }
-
-  .checkline{
-    align-items:flex-start;
-    line-height:1.45;
-  }
-
-  .checkline input{
-    margin-top:3px;
-    min-height:18px;
-    min-width:18px;
-  }
-
-  .image-preview{gap:8px}
 
   .image-preview img{
-    width:84px;
-    height:76px;
-  }
-
-  .status{
-    line-height:1.45;
-    overflow-wrap:anywhere;
-  }
-}
-
-/* SMALL PHONES */
-
-@media(max-width:380px){
-
-  .content{padding:9px}
-
-  .grid{gap:8px}
-
-  .stat,.panel{padding:11px}
-
-  .stat strong{font-size:19px}
-
-  .topbar h2{font-size:16px}
-
-  .nav button{
-    padding:9px 10px;
-    font-size:12px;
-  }
-
-  .actions .btn{flex-basis:100%}
-}
-
-/* TABLETS */
-
-@media(min-width:601px) and (max-width:900px){
-
-  .content{padding:18px}
-
-  .sidebar{
-    position:sticky;
-    top:0;
-    z-index:20;
-  }
-
-  .nav{
-    display:flex;
-    overflow-x:auto;
-    gap:6px;
-    padding-bottom:5px;
-    -webkit-overflow-scrolling:touch;
-  }
-
-  .nav button{
-    flex:0 0 auto;
-    white-space:nowrap;
+    width:85px;
+    height:75px;
   }
 
   .side-bottom{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
+    margin-top:25px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:360px){
+
+  .mobile-brand{
+    font-size:13px;
   }
 
-  #logoutBtn{
-    width:auto!important;
-    margin-top:0!important;
+  .topbar h2{
+    font-size:14px;
   }
 
-  .table-wrap{
-    max-width:100%;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
+  .topbar-right .pill{
+    display:none;
+  }
+
+  .grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stat strong{
+    font-size:19px;
+  }
+
+  .content{
+    padding:9px;
+  }
+
+  .panel{
+    padding:12px;
   }
 }
 </style>
@@ -682,53 +770,130 @@ td{color:var(--muted)}
 
 <body>
 
+<!-- LOGIN SCREEN -->
+
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
+
     <div class="logo">✝</div>
+
     <h2>GOH Ministries</h2>
+
     <p class="muted">Secure administrator login</p>
-    <p class="muted">Sign in with your authorized Google administrator account.</p>
-    <div id="googleButton" style="display:flex;justify-content:center;margin-top:22px"></div>
+
+    <p class="muted">
+      Sign in with your authorized Google administrator account.
+    </p>
+
+    <div id="googleButton"
+         style="display:flex;justify-content:center;margin-top:22px">
+    </div>
+
     <div id="loginMessage"></div>
+
   </div>
 </div>
 
+<!-- DASHBOARD -->
+
 <div id="dashboard" class="layout hidden">
 
-  <aside class="sidebar">
+  <!-- MOBILE MENU OVERLAY -->
 
-    <div class="brand">✝ <span>GOH</span> Ministries</div>
+  <div class="menu-overlay"
+       id="menuOverlay"
+       onclick="closeMenu()">
+  </div>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      ✝ <span>GOH</span> Ministries
+    </div>
 
     <nav class="nav">
-      <button class="active" data-page="overview">📊 Dashboard</button>
-      <button data-page="content">📝 Content Manager</button>
-      <button data-page="settings">⚙️ Website Settings</button>
-      <button data-page="donations">💛 Donation Ledger</button>
-      <button data-page="messages">✉️ Messages</button>
-      <button data-page="samaritan">🤝 Samaritan Club</button>
+
+      <button class="active" data-page="overview">
+        📊 Dashboard
+      </button>
+
+      <button data-page="content">
+        📝 Content Manager
+      </button>
+
+      <button data-page="settings">
+        ⚙️ Website Settings
+      </button>
+
+      <button data-page="donations">
+        💛 Donation Ledger
+      </button>
+
+      <button data-page="messages">
+        ✉️ Messages
+      </button>
+
+      <button data-page="samaritan">
+        🤝 Samaritan Club
+      </button>
+
     </nav>
 
     <div class="side-bottom">
+
       <div class="small" id="adminEmail"></div>
-      <button class="btn btn-outline" id="logoutBtn" style="width:100%;margin-top:10px">Sign Out</button>
+
+      <button class="btn btn-outline"
+              id="logoutBtn"
+              style="width:100%;margin-top:10px">
+        Sign Out
+      </button>
+
     </div>
 
   </aside>
 
+  <!-- MAIN CONTENT -->
+
   <main class="main">
 
     <div class="topbar">
-      <h2 id="pageTitle">Dashboard</h2>
-      <span class="pill green">Administrator</span>
+
+      <div class="topbar-left">
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+                onclick="toggleMenu()">
+          ☰
+        </button>
+
+        <div class="mobile-brand">
+          ✝ <span>GOH</span> Ministries
+        </div>
+
+        <h2 id="pageTitle">Dashboard</h2>
+
+      </div>
+
+      <div class="topbar-right">
+        <span class="pill green">Administrator</span>
+      </div>
+
     </div>
 
     <div class="content">
 
-      <!-- DASHBOARD -->
+      <!-- DASHBOARD OVERVIEW -->
 
       <section class="page active" id="page-overview">
 
         <div class="grid">
+
           <div class="stat">
             <small>Total Content</small>
             <strong id="statContent">0</strong>
@@ -748,9 +913,11 @@ td{color:var(--muted)}
             <small>Unread Messages</small>
             <strong id="statMessages">0</strong>
           </div>
+
         </div>
 
         <div class="panel" style="margin-top:20px">
+
           <h3>Welcome to GOH Ministries Admin</h3>
 
           <p class="muted">
@@ -759,9 +926,19 @@ td{color:var(--muted)}
           </p>
 
           <div class="actions">
-            <button class="btn" onclick="showPage('content')">Manage Content</button>
-            <button class="btn btn-blue" onclick="showPage('settings')">Update Settings</button>
+
+            <button class="btn"
+                    onclick="showPage('content')">
+              Manage Content
+            </button>
+
+            <button class="btn btn-blue"
+                    onclick="showPage('settings')">
+              Update Settings
+            </button>
+
           </div>
+
         </div>
 
       </section>
@@ -781,66 +958,115 @@ td{color:var(--muted)}
             <div class="form-grid">
 
               <div class="field">
+
                 <label>Ministry Type *</label>
+
                 <select id="itemType" required></select>
+
               </div>
 
               <div class="field">
+
                 <label>Title *</label>
-                <input id="itemTitle" required maxlength="250" placeholder="Enter title">
+
+                <input id="itemTitle"
+                       required
+                       maxlength="250"
+                       placeholder="Enter title">
+
               </div>
 
               <div class="field full">
+
                 <label>Short Description</label>
-                <textarea id="itemDescription" maxlength="5000" placeholder="Write a short description"></textarea>
+
+                <textarea id="itemDescription"
+                          maxlength="5000"
+                          placeholder="Write a short description">
+                </textarea>
+
               </div>
 
               <div class="field full">
+
                 <label>Full Content (optional)</label>
-                <textarea id="itemContent" maxlength="30000" placeholder="Additional details"></textarea>
+
+                <textarea id="itemContent"
+                          maxlength="30000"
+                          placeholder="Additional details">
+                </textarea>
+
               </div>
 
               <div class="field full">
+
                 <label>Upload Multiple Images</label>
-                <input id="itemImages" type="file" accept="image/*" multiple>
+
+                <input id="itemImages"
+                       type="file"
+                       accept="image/*"
+                       multiple>
+
                 <div class="small">
                   You can select multiple images for one ministry title.
                   Maximum 10 MB per image.
                 </div>
+
                 <div class="image-preview" id="imagePreview"></div>
+
               </div>
 
               <div class="field">
+
                 <label>Publishing Status</label>
+
                 <select id="itemStatus">
                   <option value="published">Published</option>
                   <option value="draft">Save as Draft</option>
                 </select>
+
               </div>
 
             </div>
 
             <div class="actions">
-              <button class="btn" id="saveItemBtn" type="submit">Save Content</button>
-              <button class="btn btn-outline" type="button" onclick="resetItemForm()">Clear Form</button>
+
+              <button class="btn"
+                      id="saveItemBtn"
+                      type="submit">
+                Save Content
+              </button>
+
+              <button class="btn btn-outline"
+                      type="button"
+                      onclick="resetItemForm()">
+                Clear Form
+              </button>
+
             </div>
 
             <div class="status" id="itemStatusText"></div>
 
           </form>
+
         </div>
 
         <div class="panel">
 
           <div class="toolbar">
+
             <h3 style="margin:0">Existing Content</h3>
+
             <select id="contentFilter">
               <option value="">All Ministry Types</option>
             </select>
+
           </div>
 
           <div class="table-wrap">
+
             <table>
+
               <thead>
                 <tr>
                   <th>Title</th>
@@ -850,10 +1076,15 @@ td{color:var(--muted)}
                   <th>Actions</th>
                 </tr>
               </thead>
+
               <tbody id="itemsTable">
-                <tr><td colspan="5">Loading...</td></tr>
+                <tr>
+                  <td colspan="5">Loading...</td>
+                </tr>
               </tbody>
+
             </table>
+
           </div>
 
         </div>
@@ -911,6 +1142,7 @@ td{color:var(--muted)}
             </div>
 
           </div>
+
         </div>
 
         <div class="panel">
@@ -950,15 +1182,19 @@ td{color:var(--muted)}
             </div>
 
             <div class="field">
+
               <label>Currency</label>
+
               <select id="s_bank_currency">
                 <option value="LKR">LKR - Sri Lankan Rupees</option>
                 <option value="USD">USD - US Dollars</option>
                 <option value="KRW">KRW - Korean Won</option>
               </select>
+
             </div>
 
           </div>
+
         </div>
 
         <div class="panel">
@@ -974,12 +1210,15 @@ td{color:var(--muted)}
 
             <div class="field full">
               <label>Payment URL (HTTPS)</label>
-              <input id="s_payment_link" type="url" placeholder="https://...">
+              <input id="s_payment_link"
+                     type="url"
+                     placeholder="https://...">
             </div>
 
             <div class="field">
               <label>Button Label</label>
-              <input id="s_payment_link_label" placeholder="Donate Online">
+              <input id="s_payment_link_label"
+                     placeholder="Donate Online">
             </div>
 
           </div>
@@ -1008,11 +1247,14 @@ td{color:var(--muted)}
             </div>
 
             <div class="field">
+
               <label>Mode</label>
+
               <select id="s_payhere_mode">
                 <option value="sandbox">Sandbox</option>
                 <option value="live">Live</option>
               </select>
+
             </div>
 
           </div>
@@ -1025,14 +1267,20 @@ td{color:var(--muted)}
         </div>
 
         <div class="actions">
-          <button class="btn" id="saveSettingsBtn" onclick="saveSettings()">Save All Settings</button>
+
+          <button class="btn"
+                  id="saveSettingsBtn"
+                  onclick="saveSettings()">
+            Save All Settings
+          </button>
+
         </div>
 
         <div class="status" id="settingsStatus"></div>
 
       </section>
 
-      <!-- DONATIONS -->
+      <!-- DONATION LEDGER -->
 
       <section class="page" id="page-donations">
 
@@ -1056,16 +1304,23 @@ td{color:var(--muted)}
 
               <div class="field">
                 <label>Amount *</label>
-                <input id="d_amount" type="number" min="0.01" step="0.01" required>
+                <input id="d_amount"
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       required>
               </div>
 
               <div class="field">
+
                 <label>Currency</label>
+
                 <select id="d_currency">
                   <option>LKR</option>
                   <option>USD</option>
                   <option>KRW</option>
                 </select>
+
               </div>
 
               <div class="field">
@@ -1091,23 +1346,38 @@ td{color:var(--muted)}
             </div>
 
             <div class="actions">
-              <button class="btn" type="submit" id="donationSaveBtn">Add Donation</button>
+
+              <button class="btn"
+                      type="submit"
+                      id="donationSaveBtn">
+                Add Donation
+              </button>
+
             </div>
 
             <div class="status" id="donationStatus"></div>
 
           </form>
+
         </div>
 
         <div class="panel">
 
           <div class="toolbar">
+
             <h3 style="margin:0">Donation Ledger</h3>
-            <button class="btn btn-outline" onclick="exportDonations()">Export CSV</button>
+
+            <button class="btn btn-outline"
+                    onclick="exportDonations()">
+              Export CSV
+            </button>
+
           </div>
 
           <div class="table-wrap">
+
             <table>
+
               <thead>
                 <tr>
                   <th>Date</th>
@@ -1119,10 +1389,15 @@ td{color:var(--muted)}
                   <th>Action</th>
                 </tr>
               </thead>
+
               <tbody id="donationsTable">
-                <tr><td colspan="7">Loading...</td></tr>
+                <tr>
+                  <td colspan="7">Loading...</td>
+                </tr>
               </tbody>
+
             </table>
+
           </div>
 
         </div>
@@ -1134,8 +1409,13 @@ td{color:var(--muted)}
       <section class="page" id="page-messages">
 
         <div class="panel">
+
           <h3>Website Contact Messages</h3>
-          <div id="messagesList">Loading messages...</div>
+
+          <div id="messagesList">
+            Loading messages...
+          </div>
+
         </div>
 
       </section>
@@ -1169,7 +1449,8 @@ td{color:var(--muted)}
 
               <div class="field">
                 <label>Assistance Category</label>
-                <input id="b_category" placeholder="Food, education, family support...">
+                <input id="b_category"
+                       placeholder="Food, education, family support...">
               </div>
 
               <div class="field full">
@@ -1180,12 +1461,17 @@ td{color:var(--muted)}
             </div>
 
             <div class="actions">
-              <button class="btn" type="submit">Add Beneficiary</button>
+
+              <button class="btn" type="submit">
+                Add Beneficiary
+              </button>
+
             </div>
 
             <div class="status" id="beneficiaryStatus"></div>
 
           </form>
+
         </div>
 
         <div class="panel">
@@ -1193,7 +1479,9 @@ td{color:var(--muted)}
           <h3>Beneficiary Records</h3>
 
           <div class="table-wrap">
+
             <table>
+
               <thead>
                 <tr>
                   <th>Name</th>
@@ -1204,10 +1492,15 @@ td{color:var(--muted)}
                   <th>Action</th>
                 </tr>
               </thead>
+
               <tbody id="beneficiariesTable">
-                <tr><td colspan="6">Loading...</td></tr>
+                <tr>
+                  <td colspan="6">Loading...</td>
+                </tr>
               </tbody>
+
             </table>
+
           </div>
 
         </div>
@@ -1221,29 +1514,40 @@ td{color:var(--muted)}
             <div class="form-grid">
 
               <div class="field">
+
                 <label>Beneficiary</label>
+
                 <select id="a_beneficiary">
                   <option value="">General assistance</option>
                 </select>
+
               </div>
 
               <div class="field">
                 <label>Assistance Type</label>
-                <input id="a_type" placeholder="Food, clothing, school supplies...">
+                <input id="a_type"
+                       placeholder="Food, clothing, school supplies...">
               </div>
 
               <div class="field">
                 <label>Amount (if applicable)</label>
-                <input id="a_amount" type="number" min="0" step="0.01" value="0">
+                <input id="a_amount"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       value="0">
               </div>
 
               <div class="field">
+
                 <label>Currency</label>
+
                 <select id="a_currency">
                   <option>LKR</option>
                   <option>USD</option>
                   <option>KRW</option>
                 </select>
+
               </div>
 
               <div class="field">
@@ -1259,12 +1563,17 @@ td{color:var(--muted)}
             </div>
 
             <div class="actions">
-              <button class="btn" type="submit">Save Assistance Record</button>
+
+              <button class="btn" type="submit">
+                Save Assistance Record
+              </button>
+
             </div>
 
             <div class="status" id="assistanceStatus"></div>
 
           </form>
+
         </div>
 
         <div class="panel">
@@ -1272,7 +1581,9 @@ td{color:var(--muted)}
           <h3>Assistance History</h3>
 
           <div class="table-wrap">
+
             <table>
+
               <thead>
                 <tr>
                   <th>Date</th>
@@ -1282,10 +1593,15 @@ td{color:var(--muted)}
                   <th>Amount</th>
                 </tr>
               </thead>
+
               <tbody id="assistanceTable">
-                <tr><td colspan="5">Loading...</td></tr>
+                <tr>
+                  <td colspan="5">Loading...</td>
+                </tr>
               </tbody>
+
             </table>
+
           </div>
 
         </div>
@@ -1293,7 +1609,9 @@ td{color:var(--muted)}
       </section>
 
     </div>
+
   </main>
+
 </div>
 
 <script>
@@ -1308,6 +1626,68 @@ let messages=[];
 let beneficiaries=[];
 let assistanceRecords=[];
 let currentImages=[];
+
+/* MOBILE MENU */
+
+function isMobileMenu(){
+  return window.matchMedia("(max-width:900px)").matches;
+}
+
+function openMenu(){
+  if(!isMobileMenu())return;
+
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("menuOverlay").classList.add("show");
+  document.body.classList.add("menu-open");
+
+  document.getElementById("menuToggle").setAttribute(
+    "aria-expanded","true"
+  );
+
+  document.getElementById("menuToggle").setAttribute(
+    "aria-label","Close menu"
+  );
+
+  document.getElementById("menuToggle").textContent="×";
+}
+
+function closeMenu(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("menuOverlay").classList.remove("show");
+  document.body.classList.remove("menu-open");
+
+  const toggle=document.getElementById("menuToggle");
+
+  if(toggle){
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute("aria-label","Open menu");
+    toggle.textContent="☰";
+  }
+}
+
+function toggleMenu(){
+  const sidebar=document.getElementById("sidebar");
+
+  if(sidebar.classList.contains("open")){
+    closeMenu();
+  }else{
+    openMenu();
+  }
+}
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    closeMenu();
+  }
+});
+
+window.addEventListener("resize",()=>{
+  if(!isMobileMenu()){
+    closeMenu();
+  }
+});
+
+/* COMMON HELPERS */
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
@@ -1328,12 +1708,13 @@ function mediaURL(value){
 }
 
 async function request(path,options={}){
-
   const response=await fetch(API+path,{
     ...options,
     credentials:"include",
     headers:{
-      ...(options.body instanceof FormData?{}:{"Content-Type":"application/json"}),
+      ...(options.body instanceof FormData
+        ?{}
+        :{"Content-Type":"application/json"}),
       ...(options.headers||{})
     }
   });
@@ -1341,11 +1722,15 @@ async function request(path,options={}){
   const data=await response.json().catch(()=>({}));
 
   if(!response.ok||data.success===false){
-    throw new Error(data.error||"Request failed ("+response.status+")");
+    throw new Error(
+      data.error||"Request failed ("+response.status+")"
+    );
   }
 
   return data;
 }
+
+/* GOOGLE LOGIN */
 
 function loginMessage(message){
   document.getElementById("loginMessage").textContent=message||"";
@@ -1383,13 +1768,17 @@ async function handleGoogleLogin(response){
 
     await request("/api/auth/google",{
       method:"POST",
-      body:JSON.stringify({credential:response.credential})
+      body:JSON.stringify({
+        credential:response.credential
+      })
     });
 
     await checkLogin();
 
   }catch(error){
+
     loginMessage(error.message);
+
   }
 }
 
@@ -1400,20 +1789,28 @@ async function checkLogin(){
     const data=await request("/api/auth/me");
 
     document.getElementById("loginScreen").classList.add("hidden");
+
     document.getElementById("dashboard").classList.remove("hidden");
 
     document.getElementById("adminEmail").textContent=
       data.user?.email||"Administrator";
+
+    closeMenu();
+
+    showPage("overview");
 
     await initializeDashboard();
 
   }catch{
 
     document.getElementById("loginScreen").classList.remove("hidden");
+
     document.getElementById("dashboard").classList.add("hidden");
 
   }
 }
+
+/* LOGOUT */
 
 async function logout(){
 
@@ -1427,7 +1824,12 @@ async function logout(){
   location.reload();
 }
 
-document.getElementById("logoutBtn").addEventListener("click",logout);
+document.getElementById("logoutBtn").addEventListener(
+  "click",
+  logout
+);
+
+/* PAGE NAVIGATION */
 
 const pageTitles={
   overview:"Dashboard",
@@ -1440,30 +1842,60 @@ const pageTitles={
 
 function showPage(page){
 
-  document.querySelectorAll(".page").forEach(el=>
-    el.classList.remove("active")
-  );
+  const validPages=[
+    "overview",
+    "content",
+    "settings",
+    "donations",
+    "messages",
+    "samaritan"
+  ];
+
+  if(!validPages.includes(page)){
+    page="overview";
+  }
+
+  document.querySelectorAll(".page").forEach(el=>{
+    el.classList.remove("active");
+  });
 
   document.getElementById("page-"+page)?.classList.add("active");
 
   document.querySelectorAll(".nav button").forEach(el=>{
-    el.classList.toggle("active",el.dataset.page===page);
+    el.classList.toggle(
+      "active",
+      el.dataset.page===page
+    );
   });
 
   document.getElementById("pageTitle").textContent=
     pageTitles[page]||"Dashboard";
 
+  closeMenu();
+
   if(page==="messages")loadMessages();
+
   if(page==="donations")loadDonations();
+
   if(page==="samaritan")loadSamaritan();
+
   if(page==="content")loadItems();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 document.querySelectorAll(".nav button").forEach(button=>{
+
   button.addEventListener("click",()=>{
     showPage(button.dataset.page);
   });
+
 });
+
+/* INITIALIZE DASHBOARD */
 
 async function initializeDashboard(){
 
@@ -1478,6 +1910,8 @@ async function initializeDashboard(){
   ]);
 
 }
+
+/* MINISTRY TYPES */
 
 async function loadTypes(){
 
@@ -1496,25 +1930,36 @@ async function loadTypes(){
 
 }
 
+/* DASHBOARD STATS */
+
 async function loadStats(){
 
   try{
 
     const data=await request("/api/admin/stats");
+
     const s=data.stats||{};
 
-    document.getElementById("statContent").textContent=s.content??0;
-    document.getElementById("statDonations").textContent=s.donations??0;
+    document.getElementById("statContent").textContent=
+      s.content??0;
+
+    document.getElementById("statDonations").textContent=
+      s.donations??0;
 
     document.getElementById("statAmount").textContent=
       "LKR "+Number(s.donationAmount||0).toLocaleString();
 
-    document.getElementById("statMessages").textContent=s.unreadMessages??0;
+    document.getElementById("statMessages").textContent=
+      s.unreadMessages??0;
 
   }catch(error){
+
     console.error(error);
+
   }
 }
+
+/* CONTENT MANAGER */
 
 function imagesFor(item){
 
@@ -1547,8 +1992,10 @@ async function loadItems(){
     const tbody=document.getElementById("itemsTable");
 
     if(!items.length){
+
       tbody.innerHTML=
         '<tr><td colspan="5">No content has been added yet.</td></tr>';
+
       return;
     }
 
@@ -1556,24 +2003,41 @@ async function loadItems(){
 
       const count=imagesFor(item).length;
 
-      return `<tr>
-        <td>
-          <strong>${escapeHTML(item.title)}</strong>
-          <br>
-          <span class="small">#${item.id}</span>
-        </td>
-        <td>${escapeHTML(item.type)}</td>
-        <td>
-          <span class="pill ${item.status==="published"?"green":"red"}">
-            ${escapeHTML(item.status)}
-          </span>
-        </td>
-        <td>${count}</td>
-        <td>
-          <button class="btn btn-blue" onclick="editItem(${item.id})">Edit</button>
-          <button class="btn btn-red" onclick="deleteItem(${item.id})">Delete</button>
-        </td>
-      </tr>`;
+      return `
+        <tr>
+
+          <td>
+            <strong>${escapeHTML(item.title)}</strong>
+            <br>
+            <span class="small">#${item.id}</span>
+          </td>
+
+          <td>${escapeHTML(item.type)}</td>
+
+          <td>
+            <span class="pill ${item.status==="published"?"green":"red"}">
+              ${escapeHTML(item.status)}
+            </span>
+          </td>
+
+          <td>${count}</td>
+
+          <td>
+
+            <button class="btn btn-blue"
+                    onclick="editItem(${item.id})">
+              Edit
+            </button>
+
+            <button class="btn btn-red"
+                    onclick="deleteItem(${item.id})">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+      `;
 
     }).join("");
 
@@ -1585,8 +2049,12 @@ async function loadItems(){
   }
 }
 
-document.getElementById("contentFilter")
-  .addEventListener("change",loadItems);
+document.getElementById("contentFilter").addEventListener(
+  "change",
+  loadItems
+);
+
+/* IMAGE PREVIEW */
 
 function renderImagePreview(){
 
@@ -1594,17 +2062,17 @@ function renderImagePreview(){
     currentImages.map((src,index)=>`
 
       <div>
-        <img
-          src="${escapeHTML(mediaURL(src))}"
-          alt="Content image ${index+1}"
-        >
 
-        <button
-          type="button"
-          class="btn btn-red"
-          style="padding:5px 8px;margin-top:5px"
-          onclick="removeImage(${index})"
-        >Remove</button>
+        <img src="${escapeHTML(mediaURL(src))}"
+             alt="Content image ${index+1}">
+
+        <button type="button"
+                class="btn btn-red"
+                style="padding:5px 8px;margin-top:5px"
+                onclick="removeImage(${index})">
+          Remove
+        </button>
+
       </div>
 
     `).join("");
@@ -1614,132 +2082,166 @@ function renderImagePreview(){
 function removeImage(index){
 
   currentImages.splice(index,1);
+
   renderImagePreview();
 
 }
 
-document.getElementById("itemImages")
-.addEventListener("change",async event=>{
+/* MULTIPLE IMAGE UPLOAD */
 
-  const files=Array.from(event.target.files||[]);
-  const status=document.getElementById("itemStatusText");
+document.getElementById("itemImages").addEventListener(
+  "change",
+  async event=>{
 
-  if(!files.length)return;
+    const files=Array.from(event.target.files||[]);
 
-  const input=event.target;
-  input.disabled=true;
+    const status=document.getElementById("itemStatusText");
 
-  status.textContent="Uploading "+files.length+" image(s)...";
+    if(!files.length)return;
 
-  try{
+    const input=event.target;
 
-    for(const file of files){
+    input.disabled=true;
 
-      if(!file.type.startsWith("image/")){
-        throw new Error(file.name+" is not an image.");
+    status.textContent="Uploading "+files.length+" image(s)...";
+
+    try{
+
+      for(const file of files){
+
+        if(!file.type.startsWith("image/")){
+          throw new Error(file.name+" is not an image.");
+        }
+
+        if(file.size>10*1024*1024){
+          throw new Error(file.name+" is larger than 10 MB.");
+        }
+
+        const form=new FormData();
+
+        form.append("file",file);
+
+        const result=await request("/api/admin/upload",{
+          method:"POST",
+          body:form
+        });
+
+        currentImages.push(result.url);
+
+        renderImagePreview();
+
       }
 
-      if(file.size>10*1024*1024){
-        throw new Error(file.name+" is larger than 10 MB.");
-      }
+      status.textContent="Images uploaded successfully.";
 
-      const form=new FormData();
-      form.append("file",file);
+    }catch(error){
 
-      const result=await request("/api/admin/upload",{
-        method:"POST",
-        body:form
-      });
+      status.textContent=error.message;
 
-      currentImages.push(result.url);
-      renderImagePreview();
+    }finally{
+
+      input.disabled=false;
+
+      input.value="";
 
     }
 
-    status.textContent="Images uploaded successfully.";
+  }
+);
 
-  }catch(error){
+/* SAVE CONTENT */
 
-    status.textContent=error.message;
+document.getElementById("itemForm").addEventListener(
+  "submit",
+  async event=>{
 
-  }finally{
+    event.preventDefault();
 
-    input.disabled=false;
-    input.value="";
+    const button=document.getElementById("saveItemBtn");
+
+    const status=document.getElementById("itemStatusText");
+
+    button.disabled=true;
+
+    status.textContent="Saving content...";
+
+    const body={
+
+      type:document.getElementById("itemType").value,
+
+      title:document.getElementById("itemTitle").value.trim(),
+
+      description:document.getElementById("itemDescription").value.trim(),
+
+      content:document.getElementById("itemContent").value.trim(),
+
+      image_url:currentImages[0]||"",
+
+      metadata:{
+        images:currentImages
+      },
+
+      status:document.getElementById("itemStatus").value
+
+    };
+
+    const id=document.getElementById("itemId").value;
+
+    try{
+
+      await request(
+        id?"/api/items/"+id:"/api/items",
+        {
+          method:id?"PUT":"POST",
+          body:JSON.stringify(body)
+        }
+      );
+
+      status.textContent="Content saved successfully.";
+
+      resetItemForm();
+
+      await loadItems();
+
+      await loadStats();
+
+    }catch(error){
+
+      status.textContent=error.message;
+
+    }finally{
+
+      button.disabled=false;
+
+    }
 
   }
+);
 
-});
-
-document.getElementById("itemForm")
-.addEventListener("submit",async event=>{
-
-  event.preventDefault();
-
-  const button=document.getElementById("saveItemBtn");
-  const status=document.getElementById("itemStatusText");
-
-  button.disabled=true;
-  status.textContent="Saving content...";
-
-  const body={
-
-    type:document.getElementById("itemType").value,
-
-    title:document.getElementById("itemTitle").value.trim(),
-
-    description:document.getElementById("itemDescription").value.trim(),
-
-    content:document.getElementById("itemContent").value.trim(),
-
-    image_url:currentImages[0]||"",
-
-    metadata:{images:currentImages},
-
-    status:document.getElementById("itemStatus").value
-
-  };
-
-  const id=document.getElementById("itemId").value;
-
-  try{
-
-    await request(id?"/api/items/"+id:"/api/items",{
-      method:id?"PUT":"POST",
-      body:JSON.stringify(body)
-    });
-
-    status.textContent="Content saved successfully.";
-
-    resetItemForm();
-
-    await loadItems();
-    await loadStats();
-
-  }catch(error){
-
-    status.textContent=error.message;
-
-  }finally{
-
-    button.disabled=false;
-
-  }
-
-});
+/* EDIT CONTENT */
 
 function editItem(id){
 
-  const item=items.find(x=>Number(x.id)===Number(id));
+  const item=items.find(
+    x=>Number(x.id)===Number(id)
+  );
 
   if(!item)return;
 
   document.getElementById("itemId").value=item.id;
+
   document.getElementById("itemType").value=item.type;
+
   document.getElementById("itemTitle").value=item.title||"";
-  document.getElementById("itemDescription").value=item.description||"";
-  document.getElementById("itemContent").value=item.content||"";
-  document.getElementById("itemStatus").value=item.status||"published";
+
+  document.getElementById("itemDescription").value=
+    item.description||"";
+
+  document.getElementById("itemContent").value=
+    item.content||"";
+
+  document.getElementById("itemStatus").value=
+    item.status||"published";
 
   currentImages=imagesFor(item);
 
@@ -1748,9 +2250,14 @@ function editItem(id){
   document.getElementById("itemFormTitle").textContent=
     "Edit Ministry Content";
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 
 }
+
+/* DELETE CONTENT */
 
 async function deleteItem(id){
 
@@ -1763,6 +2270,7 @@ async function deleteItem(id){
     });
 
     await loadItems();
+
     await loadStats();
 
   }catch(error){
@@ -1770,7 +2278,10 @@ async function deleteItem(id){
     alert(error.message);
 
   }
+
 }
+
+/* RESET CONTENT FORM */
 
 function resetItemForm(){
 
@@ -1788,6 +2299,8 @@ function resetItemForm(){
   document.getElementById("itemStatusText").textContent="";
 
 }
+
+/* WEBSITE SETTINGS */
 
 const settingFields=[
 
@@ -1822,7 +2335,9 @@ async function loadSettings(){
 
     const el=document.getElementById("s_"+key);
 
-    if(el)el.value=s[key]??"";
+    if(el){
+      el.value=s[key]??"";
+    }
 
   });
 
@@ -1843,15 +2358,20 @@ async function loadSettings(){
 
 }
 
+/* SAVE WEBSITE SETTINGS */
+
 async function saveSettings(){
 
   const button=document.getElementById("saveSettingsBtn");
+
   const status=document.getElementById("settingsStatus");
 
   const payload={};
 
   settingFields.forEach(key=>{
+
     payload[key]=document.getElementById("s_"+key).value;
+
   });
 
   payload.bank_enabled=
@@ -1869,7 +2389,9 @@ async function saveSettings(){
     !/^https:\/\//i.test(payload.payment_link)
   ){
 
-    status.textContent="Online payment URL must start with https://";
+    status.textContent=
+      "Online payment URL must start with https://";
+
     return;
 
   }
@@ -1877,8 +2399,8 @@ async function saveSettings(){
   if(
     payload.bank_enabled==="1" &&
     (
-      !payload.bank_name ||
-      !payload.bank_account_name ||
+      !payload.bank_name||
+      !payload.bank_account_name||
       !payload.bank_account_number
     )
   ){
@@ -1891,6 +2413,7 @@ async function saveSettings(){
   }
 
   button.disabled=true;
+
   status.textContent="Saving settings...";
 
   try{
@@ -1935,11 +2458,13 @@ async function saveSettings(){
       })
     });
 
-    status.textContent="All website settings saved successfully.";
+    status.textContent=
+      "All website settings saved successfully.";
 
   }catch(error){
 
-    status.textContent="Could not save settings: "+error.message;
+    status.textContent=
+      "Could not save settings: "+error.message;
 
   }finally{
 
@@ -1948,6 +2473,8 @@ async function saveSettings(){
   }
 
 }
+
+/* DONATIONS */
 
 async function loadDonations(){
 
@@ -1972,11 +2499,17 @@ async function loadDonations(){
 
       <tr>
 
-        <td>${escapeHTML((d.donation_date||"").slice(0,10))}</td>
+        <td>
+          ${escapeHTML((d.donation_date||"").slice(0,10))}
+        </td>
 
-        <td>${escapeHTML(d.donor_name)}</td>
+        <td>
+          ${escapeHTML(d.donor_name)}
+        </td>
 
-        <td>${escapeHTML(d.donor_email)}</td>
+        <td>
+          ${escapeHTML(d.donor_email)}
+        </td>
 
         <td>
           <strong>
@@ -1985,12 +2518,17 @@ async function loadDonations(){
           </strong>
         </td>
 
-        <td>${escapeHTML(d.project)}</td>
-
-        <td>${escapeHTML(d.reference)}</td>
+        <td>
+          ${escapeHTML(d.project)}
+        </td>
 
         <td>
-          <button class="btn btn-red" onclick="deleteDonation(${d.id})">
+          ${escapeHTML(d.reference)}
+        </td>
+
+        <td>
+          <button class="btn btn-red"
+                  onclick="deleteDonation(${d.id})">
             Delete
           </button>
         </td>
@@ -2008,62 +2546,71 @@ async function loadDonations(){
 
 }
 
-document.getElementById("donationForm")
-.addEventListener("submit",async event=>{
+/* ADD DONATION */
 
-  event.preventDefault();
+document.getElementById("donationForm").addEventListener(
+  "submit",
+  async event=>{
 
-  const status=document.getElementById("donationStatus");
-  const button=document.getElementById("donationSaveBtn");
+    event.preventDefault();
 
-  button.disabled=true;
+    const status=document.getElementById("donationStatus");
 
-  const body={
+    const button=document.getElementById("donationSaveBtn");
 
-    donor_name:document.getElementById("d_name").value.trim(),
+    button.disabled=true;
 
-    donor_email:document.getElementById("d_email").value.trim(),
+    const body={
 
-    amount:Number(document.getElementById("d_amount").value),
+      donor_name:document.getElementById("d_name").value.trim(),
 
-    currency:document.getElementById("d_currency").value,
+      donor_email:document.getElementById("d_email").value.trim(),
 
-    project:document.getElementById("d_project").value.trim(),
+      amount:Number(document.getElementById("d_amount").value),
 
-    reference:document.getElementById("d_reference").value.trim(),
+      currency:document.getElementById("d_currency").value,
 
-    donation_date:
-      document.getElementById("d_date").value||new Date().toISOString(),
+      project:document.getElementById("d_project").value.trim(),
 
-    notes:document.getElementById("d_notes").value.trim()
+      reference:document.getElementById("d_reference").value.trim(),
 
-  };
+      donation_date:
+        document.getElementById("d_date").value||
+        new Date().toISOString(),
 
-  try{
+      notes:document.getElementById("d_notes").value.trim()
 
-    await request("/api/admin/donations",{
-      method:"POST",
-      body:JSON.stringify(body)
-    });
+    };
 
-    event.target.reset();
+    try{
 
-    status.textContent="Donation record added.";
+      await request("/api/admin/donations",{
+        method:"POST",
+        body:JSON.stringify(body)
+      });
 
-    await loadDonations();
-    await loadStats();
+      event.target.reset();
 
-  }catch(error){
+      status.textContent="Donation record added.";
 
-    status.textContent=error.message;
+      await loadDonations();
 
-  }finally{
+      await loadStats();
 
-    button.disabled=false;
+    }catch(error){
+
+      status.textContent=error.message;
+
+    }finally{
+
+      button.disabled=false;
+
+    }
 
   }
+);
 
-});
+/* DELETE DONATION */
 
 async function deleteDonation(id){
 
@@ -2076,6 +2623,7 @@ async function deleteDonation(id){
     });
 
     await loadDonations();
+
     await loadStats();
 
   }catch(error){
@@ -2086,11 +2634,16 @@ async function deleteDonation(id){
 
 }
 
+/* EXPORT DONATIONS CSV */
+
 function exportDonations(){
 
   if(!donations.length){
+
     alert("There are no donation records to export.");
+
     return;
+
   }
 
   const columns=[
@@ -2105,12 +2658,15 @@ function exportDonations(){
   ];
 
   const csv=[
+
     columns.join(","),
+
     ...donations.map(d=>
       columns.map(key=>
         '"'+String(d[key]??"").replace(/"/g,'""')+'"'
       ).join(",")
     )
+
   ].join("\n");
 
   const blob=new Blob(
@@ -2123,12 +2679,16 @@ function exportDonations(){
   const a=document.createElement("a");
 
   a.href=url;
+
   a.download="GOH-Ministries-Donations.csv";
+
   a.click();
 
   URL.revokeObjectURL(url);
 
 }
+
+/* MESSAGES */
 
 async function loadMessages(){
 
@@ -2171,25 +2731,36 @@ async function loadMessages(){
           ${escapeHTML(m.created_at)}
         </div>
 
-        <h4>${escapeHTML(m.subject||"No subject")}</h4>
+        <h4>
+          ${escapeHTML(m.subject||"No subject")}
+        </h4>
 
-        <p>${escapeHTML(m.message)}</p>
+        <p>
+          ${escapeHTML(m.message)}
+        </p>
 
         <div class="actions">
 
-          ${m.status!=="read"?`
-            <button class="btn btn-green" onclick="markMessageRead(${m.id})">
-              Mark Read
-            </button>
-          `:""}
+          ${
+            m.status!=="read"
+            ?`<button class="btn btn-green"
+                      onclick="markMessageRead(${m.id})">
+                Mark Read
+              </button>`
+            :""
+          }
 
-          ${m.email?`
-            <a class="btn btn-blue" href="mailto:${escapeHTML(m.email)}">
-              Reply
-            </a>
-          `:""}
+          ${
+            m.email
+            ?`<a class="btn btn-blue"
+                 href="mailto:${escapeHTML(m.email)}">
+                Reply
+              </a>`
+            :""
+          }
 
-          <button class="btn btn-red" onclick="deleteMessage(${m.id})">
+          <button class="btn btn-red"
+                  onclick="deleteMessage(${m.id})">
             Delete
           </button>
 
@@ -2201,11 +2772,14 @@ async function loadMessages(){
 
   }catch(error){
 
-    document.getElementById("messagesList").textContent=error.message;
+    document.getElementById("messagesList").textContent=
+      error.message;
 
   }
 
 }
+
+/* MARK MESSAGE READ */
 
 async function markMessageRead(id){
 
@@ -2213,10 +2787,13 @@ async function markMessageRead(id){
 
     await request("/api/messages/"+id,{
       method:"PUT",
-      body:JSON.stringify({status:"read"})
+      body:JSON.stringify({
+        status:"read"
+      })
     });
 
     await loadMessages();
+
     await loadStats();
 
   }catch(error){
@@ -2226,6 +2803,8 @@ async function markMessageRead(id){
   }
 
 }
+
+/* DELETE MESSAGE */
 
 async function deleteMessage(id){
 
@@ -2238,6 +2817,7 @@ async function deleteMessage(id){
     });
 
     await loadMessages();
+
     await loadStats();
 
   }catch(error){
@@ -2248,6 +2828,8 @@ async function deleteMessage(id){
 
 }
 
+/* SAMARITAN CLUB */
+
 async function loadSamaritan(){
 
   try{
@@ -2257,6 +2839,7 @@ async function loadSamaritan(){
     beneficiaries=data.beneficiaries||[];
 
     const tbody=document.getElementById("beneficiariesTable");
+
     const select=document.getElementById("a_beneficiary");
 
     select.innerHTML=
@@ -2265,8 +2848,8 @@ async function loadSamaritan(){
         `<option value="${b.id}">${escapeHTML(b.name)}</option>`
       ).join("");
 
-    tbody.innerHTML=beneficiaries.length?
-      beneficiaries.map(b=>`
+    tbody.innerHTML=beneficiaries.length
+      ?beneficiaries.map(b=>`
 
         <tr>
 
@@ -2285,7 +2868,8 @@ async function loadSamaritan(){
           </td>
 
           <td>
-            <button class="btn btn-red" onclick="deleteBeneficiary(${b.id})">
+            <button class="btn btn-red"
+                    onclick="deleteBeneficiary(${b.id})">
               Delete
             </button>
           </td>
@@ -2293,27 +2877,33 @@ async function loadSamaritan(){
         </tr>
 
       `).join("")
-      :
-      '<tr><td colspan="6">No beneficiary records yet.</td></tr>';
+      :'<tr><td colspan="6">No beneficiary records yet.</td></tr>';
 
     const recordData=await request("/api/assistance-records");
 
     assistanceRecords=recordData.records||[];
 
     document.getElementById("assistanceTable").innerHTML=
-      assistanceRecords.length?
-
-      assistanceRecords.map(r=>`
+      assistanceRecords.length
+      ?assistanceRecords.map(r=>`
 
         <tr>
 
-          <td>${escapeHTML((r.assistance_date||"").slice(0,10))}</td>
+          <td>
+            ${escapeHTML((r.assistance_date||"").slice(0,10))}
+          </td>
 
-          <td>${escapeHTML(r.beneficiary_name||"General")}</td>
+          <td>
+            ${escapeHTML(r.beneficiary_name||"General")}
+          </td>
 
-          <td>${escapeHTML(r.assistance_type)}</td>
+          <td>
+            ${escapeHTML(r.assistance_type)}
+          </td>
 
-          <td>${escapeHTML(r.description)}</td>
+          <td>
+            ${escapeHTML(r.description)}
+          </td>
 
           <td>
             ${escapeHTML(r.currency)}
@@ -2323,10 +2913,7 @@ async function loadSamaritan(){
         </tr>
 
       `).join("")
-
-      :
-
-      '<tr><td colspan="5">No assistance records yet.</td></tr>';
+      :'<tr><td colspan="5">No assistance records yet.</td></tr>';
 
   }catch(error){
 
@@ -2336,48 +2923,55 @@ async function loadSamaritan(){
 
 }
 
-document.getElementById("beneficiaryForm")
-.addEventListener("submit",async event=>{
+/* ADD BENEFICIARY */
 
-  event.preventDefault();
+document.getElementById("beneficiaryForm").addEventListener(
+  "submit",
+  async event=>{
 
-  const status=document.getElementById("beneficiaryStatus");
+    event.preventDefault();
 
-  const body={
+    const status=document.getElementById("beneficiaryStatus");
 
-    name:document.getElementById("b_name").value.trim(),
+    const body={
 
-    location:document.getElementById("b_location").value.trim(),
+      name:document.getElementById("b_name").value.trim(),
 
-    phone:document.getElementById("b_phone").value.trim(),
+      location:document.getElementById("b_location").value.trim(),
 
-    category:document.getElementById("b_category").value.trim(),
+      phone:document.getElementById("b_phone").value.trim(),
 
-    notes:document.getElementById("b_notes").value.trim()
+      category:document.getElementById("b_category").value.trim(),
 
-  };
+      notes:document.getElementById("b_notes").value.trim()
 
-  try{
+    };
 
-    await request("/api/beneficiaries",{
-      method:"POST",
-      body:JSON.stringify(body)
-    });
+    try{
 
-    event.target.reset();
+      await request("/api/beneficiaries",{
+        method:"POST",
+        body:JSON.stringify(body)
+      });
 
-    status.textContent="Beneficiary added successfully.";
+      event.target.reset();
 
-    await loadSamaritan();
-    await loadStats();
+      status.textContent="Beneficiary added successfully.";
 
-  }catch(error){
+      await loadSamaritan();
 
-    status.textContent=error.message;
+      await loadStats();
+
+    }catch(error){
+
+      status.textContent=error.message;
+
+    }
 
   }
+);
 
-});
+/* DELETE BENEFICIARY */
 
 async function deleteBeneficiary(id){
 
@@ -2390,6 +2984,7 @@ async function deleteBeneficiary(id){
     });
 
     await loadSamaritan();
+
     await loadStats();
 
   }catch(error){
@@ -2400,50 +2995,62 @@ async function deleteBeneficiary(id){
 
 }
 
-document.getElementById("assistanceForm")
-.addEventListener("submit",async event=>{
+/* ADD ASSISTANCE RECORD */
 
-  event.preventDefault();
+document.getElementById("assistanceForm").addEventListener(
+  "submit",
+  async event=>{
 
-  const status=document.getElementById("assistanceStatus");
+    event.preventDefault();
 
-  const body={
+    const status=document.getElementById("assistanceStatus");
 
-    beneficiary_id:document.getElementById("a_beneficiary").value,
+    const body={
 
-    assistance_type:document.getElementById("a_type").value.trim(),
+      beneficiary_id:
+        document.getElementById("a_beneficiary").value,
 
-    amount:Number(document.getElementById("a_amount").value||0),
+      assistance_type:
+        document.getElementById("a_type").value.trim(),
 
-    currency:document.getElementById("a_currency").value,
+      amount:
+        Number(document.getElementById("a_amount").value||0),
 
-    assistance_date:
-      document.getElementById("a_date").value||new Date().toISOString(),
+      currency:
+        document.getElementById("a_currency").value,
 
-    description:document.getElementById("a_description").value.trim()
+      assistance_date:
+        document.getElementById("a_date").value||
+        new Date().toISOString(),
 
-  };
+      description:
+        document.getElementById("a_description").value.trim()
 
-  try{
+    };
 
-    await request("/api/assistance-records",{
-      method:"POST",
-      body:JSON.stringify(body)
-    });
+    try{
 
-    event.target.reset();
+      await request("/api/assistance-records",{
+        method:"POST",
+        body:JSON.stringify(body)
+      });
 
-    status.textContent="Assistance record saved.";
+      event.target.reset();
 
-    await loadSamaritan();
+      status.textContent="Assistance record saved.";
 
-  }catch(error){
+      await loadSamaritan();
 
-    status.textContent=error.message;
+    }catch(error){
+
+      status.textContent=error.message;
+
+    }
 
   }
+);
 
-});
+/* DEFAULT DATES */
 
 document.getElementById("d_date").value=
   new Date().toISOString().slice(0,10);
@@ -2451,9 +3058,13 @@ document.getElementById("d_date").value=
 document.getElementById("a_date").value=
   new Date().toISOString().slice(0,10);
 
+/* START APPLICATION */
+
 initializeGoogle();
+
 checkLogin();
 
 </script>
+
 </body>
 </html>
