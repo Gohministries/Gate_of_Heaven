@@ -1,607 +1,730 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>GOH Ministries | Gate of Heaven Ministries</title>
 
-<meta name="description"
-content="Gate of Heaven Ministries — Daily devotional, prayer, Bible teaching, Christian encouragement and ministry resources in English, Tamil and Sinhala.">
-
+<meta name="description" content="Gate of Heaven Ministries — Daily devotional, prayer, Bible teaching, Christian encouragement and ministry resources in English, Tamil and Sinhala.">
 <meta name="theme-color" content="#111827">
 
 <link rel="manifest" href="/manifest.json">
-
-<link rel="icon"
-href="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png">
+<link rel="icon" href="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png">
 
 <style>
-
 *{
-box-sizing:border-box;
-margin:0;
-padding:0
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 html{
-scroll-behavior:smooth
+    scroll-behavior:smooth;
+    scroll-padding-top:80px;
 }
 
 body{
-font-family:Arial,Helvetica,sans-serif;
-background:#f4f7fb;
-color:#172033;
-line-height:1.5
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+    line-height:1.6;
 }
 
 a{
-text-decoration:none;
-color:inherit
+    text-decoration:none;
+    color:inherit;
 }
 
 .container{
-width:min(1000px,92%);
-margin:auto
+    width:min(1100px,92%);
+    margin:auto;
 }
 
 /* HEADER */
 
 header{
-position:sticky;
-top:0;
-z-index:1000;
-background:rgba(255,255,255,.97);
-backdrop-filter:blur(10px);
-border-bottom:1px solid #e5e7eb
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #e5e7eb;
+    box-shadow:0 3px 15px #00000008;
 }
 
 .nav{
-min-height:64px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
 }
 
 .logo{
-display:flex;
-align-items:center;
-gap:9px
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
 }
 
 .logo img{
-width:42px;
-height:42px;
-object-fit:contain;
-border-radius:10px
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:10px;
 }
 
 .logo-title{
-font-size:14px;
-font-weight:900;
-color:#111827
+    font-size:15px;
+    font-weight:900;
+    color:#111827;
 }
 
 .logo-sub{
-font-size:8px;
-color:#6b7280
+    font-size:9px;
+    color:#6b7280;
 }
 
 .nav-links{
-display:flex;
-align-items:center;
-gap:5px
+    display:flex;
+    align-items:center;
+    gap:5px;
 }
 
 .nav-links a{
-padding:8px 10px;
-border-radius:8px;
-font-size:10px;
-font-weight:800
+    padding:9px 11px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:800;
+    transition:.2s;
 }
 
 .nav-links a:hover{
-background:#f1f5f9
+    background:#f1f5f9;
+    color:#4f46e5;
+}
+
+.nav-links .nav-donate{
+    background:#059669;
+    color:#fff;
+}
+
+.nav-links .nav-donate:hover{
+    background:#047857;
+    color:#fff;
 }
 
 .menu{
-display:none;
-width:40px;
-height:40px;
-border:1px solid #e5e7eb;
-background:#fff;
-border-radius:9px;
-font-size:18px;
-cursor:pointer
+    display:none;
+    width:42px;
+    height:42px;
+    border:1px solid #e5e7eb;
+    background:#fff;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
 }
 
 /* MOBILE MENU */
 
 .mobile-menu{
-display:none
+    display:none;
 }
 
 .mobile-menu.show{
-display:block;
-position:fixed;
-top:64px;
-left:0;
-right:0;
-z-index:999;
-background:#fff;
-padding:8px 4%;
-border-bottom:1px solid #e5e7eb;
-box-shadow:0 10px 25px #0002
+    display:block;
+    position:fixed;
+    top:72px;
+    left:0;
+    right:0;
+    z-index:999;
+    background:#fff;
+    padding:12px 4%;
+    border-bottom:1px solid #e5e7eb;
+    box-shadow:0 12px 25px #0002;
+    max-height:calc(100vh - 72px);
+    overflow-y:auto;
 }
 
 .mobile-menu a{
-display:block;
-padding:12px;
-border-radius:9px;
-font-size:12px;
-font-weight:800
+    display:block;
+    padding:12px;
+    margin-bottom:3px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:800;
 }
 
 .mobile-menu a:hover{
-background:#f3f4f6
+    background:#f3f4f6;
+}
+
+.mobile-menu .mobile-donate{
+    background:#059669;
+    color:#fff;
 }
 
 /* HERO */
 
 .hero{
-padding:20px 0 12px
+    padding:24px 0 14px;
 }
 
 .hero-card{
-background:
-radial-gradient(circle at 90% 10%,#6366f155,transparent 30%),
-radial-gradient(circle at 10% 90%,#fbbf2430,transparent 30%),
-linear-gradient(135deg,#111827,#29364d);
-color:#fff;
-border-radius:22px;
-padding:35px 22px;
-text-align:center;
-box-shadow:0 15px 35px #11182722
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 90% 10%,#6366f155,transparent 30%),
+        radial-gradient(circle at 10% 90%,#fbbf2430,transparent 30%),
+        linear-gradient(135deg,#111827,#29364d);
+    color:#fff;
+    border-radius:24px;
+    padding:45px 25px;
+    text-align:center;
+    box-shadow:0 15px 35px #11182722;
 }
 
 .hero-logo{
-width:68px;
-height:68px;
-background:#fff;
-border-radius:15px;
-padding:5px;
-object-fit:contain;
-margin-bottom:12px
+    width:75px;
+    height:75px;
+    background:#fff;
+    border-radius:17px;
+    padding:6px;
+    object-fit:contain;
+    margin-bottom:15px;
 }
 
 .label{
-font-size:9px;
-font-weight:900;
-letter-spacing:1px;
-color:#fbbf24
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    color:#fbbf24;
 }
 
 .hero h1{
-font-size:clamp(30px,7vw,48px);
-line-height:1.08;
-margin:8px auto 12px;
-letter-spacing:-1px;
-max-width:700px
+    font-size:clamp(32px,7vw,52px);
+    line-height:1.12;
+    margin:10px auto 15px;
+    letter-spacing:-1px;
+    max-width:750px;
 }
 
 .hero h1 span{
-color:#fbbf24
+    color:#fbbf24;
 }
 
 .hero-text{
-max-width:650px;
-margin:auto;
-color:#d1d5db;
-font-size:11px
+    max-width:650px;
+    margin:auto;
+    color:#d1d5db;
+    font-size:14px;
 }
 
 .hero-buttons{
-display:flex;
-justify-content:center;
-gap:8px;
-margin-top:18px;
-flex-wrap:wrap
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:23px;
+    flex-wrap:wrap;
 }
 
 .btn{
-min-width:145px;
-height:40px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-padding:0 14px;
-border-radius:9px;
-font-size:11px;
-font-weight:900
+    min-width:165px;
+    min-height:45px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:10px 18px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:900;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
 }
 
 .primary{
-background:#fbbf24;
-color:#111827
+    background:#fbbf24;
+    color:#111827;
 }
 
 .white{
-background:#fff;
-color:#111827
+    background:#fff;
+    color:#111827;
 }
 
 /* TOP CARDS */
 
 .top-cards{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px;
-margin-top:10px
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin-top:12px;
 }
 
 .top-card{
-min-height:155px;
-padding:18px;
-border-radius:16px;
-color:#fff;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-box-shadow:0 8px 20px #00000012
+    min-height:180px;
+    padding:23px;
+    border-radius:18px;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:0 8px 20px #00000012;
+    transition:.2s;
+}
+
+.top-card:hover{
+    transform:translateY(-3px);
 }
 
 .devotional-card{
-background:linear-gradient(135deg,#7c3aed,#4f46e5)
+    background:linear-gradient(135deg,#7c3aed,#4f46e5);
 }
 
 .donate-card{
-background:linear-gradient(135deg,#059669,#047857)
+    background:linear-gradient(135deg,#059669,#047857);
 }
 
 .card-icon{
-font-size:27px
+    font-size:32px;
 }
 
 .top-card h2{
-font-size:16px;
-margin-top:4px
+    font-size:20px;
+    margin-top:6px;
 }
 
 .top-card p{
-font-size:9px;
-color:#e5e7eb;
-margin-top:3px
+    font-size:12px;
+    color:#e5e7eb;
+    margin-top:5px;
 }
 
 .card-btn{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-height:32px;
-width:max-content;
-padding:0 12px;
-margin-top:10px;
-background:#fff;
-color:#111827;
-border-radius:7px;
-font-size:9px;
-font-weight:900
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:36px;
+    width:max-content;
+    padding:0 15px;
+    margin-top:15px;
+    background:#fff;
+    color:#111827;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:900;
+    transition:.2s;
 }
 
-/* SECTION */
+.card-btn:hover{
+    background:#fef3c7;
+}
+
+/* SECTIONS */
 
 section{
-padding:14px 0
+    padding:17px 0;
 }
 
 .section-card{
-background:#fff;
-border:1px solid #e5e7eb;
-border-radius:18px;
-padding:23px;
-box-shadow:0 7px 25px #0f172a0a
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 7px 25px #0f172a0a;
 }
 
 .section-head{
-text-align:center;
-margin-bottom:18px
+    text-align:center;
+    margin-bottom:23px;
 }
 
 .section-head h2{
-font-size:23px;
-margin:5px 0
+    font-size:27px;
+    margin:7px 0;
+    color:#111827;
 }
 
 .section-head p{
-font-size:10px;
-color:#6b7280
+    font-size:12px;
+    color:#6b7280;
 }
 
 /* RESOURCE CARDS */
 
 .card-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
 }
 
 .feature-card{
-min-height:145px;
-border-radius:14px;
-padding:17px;
-text-align:center;
-border:1px solid #e5e7eb
+    min-height:165px;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    transition:.2s;
 }
 
-.feature-card:nth-child(1){
-background:#eff6ff
+.feature-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px #0000000c;
 }
 
-.feature-card:nth-child(2){
-background:#fefce8
-}
-
-.feature-card:nth-child(3){
-background:#fdf2f8
-}
-
-.feature-card:nth-child(4){
-background:#ecfdf5
-}
-
-.feature-card:nth-child(5){
-background:#fff7ed
-}
-
-.feature-card:nth-child(6){
-background:#f5f3ff
-}
+.feature-card:nth-child(1){background:#eff6ff;}
+.feature-card:nth-child(2){background:#fefce8;}
+.feature-card:nth-child(3){background:#fdf2f8;}
+.feature-card:nth-child(4){background:#ecfdf5;}
+.feature-card:nth-child(5){background:#fff7ed;}
+.feature-card:nth-child(6){background:#f5f3ff;}
 
 .feature-icon{
-font-size:25px;
-margin-bottom:7px
+    font-size:30px;
+    margin-bottom:8px;
 }
 
 .feature-card h3{
-font-size:14px;
-margin-bottom:4px
+    font-size:16px;
+    margin-bottom:5px;
 }
 
 .feature-card p{
-font-size:9px;
-color:#6b7280
+    font-size:11px;
+    color:#6b7280;
 }
 
 /* MINISTRY */
 
 .ministry-card{
-background:
-radial-gradient(circle at 90% 10%,#6366f133,transparent 30%),
-linear-gradient(135deg,#111827,#334155);
-color:#fff
+    background:
+        radial-gradient(circle at 90% 10%,#6366f133,transparent 30%),
+        linear-gradient(135deg,#111827,#334155);
+    color:#fff;
 }
 
 .ministry-card .label{
-color:#fbbf24
+    color:#fbbf24;
 }
 
 .ministry-card h2{
-font-size:23px;
-margin:5px 0 8px
+    font-size:28px;
+    margin:7px 0 12px;
 }
 
 .ministry-card p{
-font-size:10px;
-color:#cbd5e1;
-max-width:700px
+    font-size:13px;
+    color:#cbd5e1;
+    max-width:750px;
 }
 
 .ministry-btn{
-display:inline-flex;
-height:38px;
-align-items:center;
-justify-content:center;
-padding:0 14px;
-margin-top:14px;
-background:#fbbf24;
-color:#111827;
-border-radius:8px;
-font-size:10px;
-font-weight:900
+    display:inline-flex;
+    min-height:42px;
+    align-items:center;
+    justify-content:center;
+    padding:0 17px;
+    margin-top:18px;
+    background:#fbbf24;
+    color:#111827;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:900;
 }
 
 /* LANGUAGE */
 
 .language-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
 }
 
 .language-card{
-padding:18px;
-text-align:center;
-border:1px solid #e5e7eb;
-border-radius:14px;
-background:#f8fafc
+    padding:22px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    border-radius:15px;
+    background:#f8fafc;
+    transition:.2s;
+}
+
+.language-card:hover{
+    background:#eef2ff;
+    transform:translateY(-2px);
 }
 
 .language-card .flag{
-font-size:24px;
-margin-bottom:5px
+    font-size:30px;
+    margin-bottom:7px;
 }
 
 .language-card strong{
-display:block;
-font-size:16px
+    display:block;
+    font-size:17px;
 }
 
 .language-card span{
-font-size:9px;
-color:#6b7280
+    font-size:11px;
+    color:#6b7280;
 }
 
 /* CTA */
 
 .cta-card{
-background:linear-gradient(135deg,#fff7ed,#fff);
-border:1px solid #fed7aa;
-border-radius:18px;
-padding:25px;
-text-align:center
+    background:linear-gradient(135deg,#fff7ed,#fff);
+    border:1px solid #fed7aa;
+    border-radius:20px;
+    padding:35px 22px;
+    text-align:center;
 }
 
 .cta-card h2{
-font-size:22px;
-margin:5px 0
+    font-size:27px;
+    margin:7px 0;
 }
 
 .cta-card p{
-font-size:10px;
-color:#6b7280;
-margin-bottom:14px
+    font-size:12px;
+    color:#6b7280;
+    margin-bottom:17px;
+}
+
+.contact-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:0 20px;
+    background:#111827;
+    color:#fff;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:900;
 }
 
 /* FOOTER */
 
 footer{
-margin-top:15px;
-background:#0b1120;
-color:#fff;
-padding:28px 0 18px
+    margin-top:20px;
+    background:#0b1120;
+    color:#fff;
+    padding:35px 0 20px;
 }
 
 .footer{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
 }
 
 .footer-brand{
-display:flex;
-align-items:center;
-gap:9px
+    display:flex;
+    align-items:center;
+    gap:11px;
 }
 
 .footer-brand img{
-width:40px;
-height:40px;
-background:#fff;
-border-radius:8px;
-padding:3px
+    width:45px;
+    height:45px;
+    background:#fff;
+    border-radius:9px;
+    padding:3px;
 }
 
 .footer-brand strong{
-display:block;
-font-size:13px
+    display:block;
+    font-size:15px;
 }
 
 .footer-brand span{
-display:block;
-font-size:8px;
-color:#94a3b8
+    display:block;
+    font-size:10px;
+    color:#94a3b8;
 }
 
 .footer-links{
-display:flex;
-gap:15px;
-flex-wrap:wrap
+    display:flex;
+    gap:17px;
+    flex-wrap:wrap;
 }
 
 .footer-links a{
-font-size:9px;
-color:#cbd5e1
+    font-size:11px;
+    color:#cbd5e1;
 }
 
 .footer-links a:hover{
-color:#fbbf24
+    color:#fbbf24;
 }
 
 .copy{
-text-align:center;
-border-top:1px solid #ffffff18;
-margin-top:18px;
-padding-top:13px;
-font-size:8px;
-color:#64748b
+    text-align:center;
+    border-top:1px solid #ffffff18;
+    margin-top:23px;
+    padding-top:15px;
+    font-size:10px;
+    color:#64748b;
 }
 
-/* WHATSAPP */
+/* WHATSAPP FLOATING BUTTON */
 
 .whatsapp-btn{
-position:fixed;
-right:16px;
-bottom:16px;
-width:52px;
-height:52px;
-display:grid;
-place-items:center;
-background:#25d366;
-color:#fff;
-border-radius:50%;
-font-size:24px;
-z-index:9999;
-box-shadow:0 6px 18px #0003;
-transition:.2s
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:0 19px;
+    background:#25D366;
+    color:#fff;
+    border-radius:50px;
+    font-size:14px;
+    font-weight:900;
+    z-index:9999;
+    box-shadow:0 6px 22px #0003;
+    transition:all .25s ease;
 }
 
 .whatsapp-btn:hover{
-transform:scale(1.08)
+    background:#1ebe5d;
+    transform:translateY(-3px);
+    box-shadow:0 9px 25px #0004;
+}
+
+.whatsapp-btn svg{
+    width:25px;
+    height:25px;
+    fill:currentColor;
+    flex-shrink:0;
+}
+
+.whatsapp-btn span{
+    white-space:nowrap;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:750px){
+@media(max-width:850px){
 
-.nav-links{
-display:none
-}
+    .nav-links{
+        display:none;
+    }
 
-.menu{
-display:block
-}
+    .menu{
+        display:block;
+    }
 
-.card-grid{
-grid-template-columns:repeat(2,1fr)
-}
-
+    .card-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
 
 @media(max-width:600px){
 
-.top-cards{
-grid-template-columns:1fr
+    .container{
+        width:92%;
+    }
+
+    .nav{
+        min-height:65px;
+    }
+
+    .mobile-menu.show{
+        top:65px;
+        max-height:calc(100vh - 65px);
+    }
+
+    .hero{
+        padding-top:15px;
+    }
+
+    .hero-card{
+        padding:32px 18px;
+        border-radius:18px;
+    }
+
+    .hero-logo{
+        width:65px;
+        height:65px;
+    }
+
+    .hero-text{
+        font-size:12px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .top-cards{
+        grid-template-columns:1fr;
+    }
+
+    .top-card{
+        min-height:165px;
+    }
+
+    .section-card{
+        padding:21px 16px;
+    }
+
+    .section-head h2{
+        font-size:23px;
+    }
+
+    .card-grid,
+    .language-grid{
+        grid-template-columns:1fr;
+    }
+
+    .feature-card{
+        min-height:130px;
+    }
+
+    .footer{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer-brand{
+        justify-content:center;
+    }
+
+    .footer-links{
+        justify-content:center;
+        gap:13px;
+    }
+
+    .whatsapp-btn{
+        right:14px;
+        bottom:14px;
+        min-height:52px;
+        padding:0 16px;
+        font-size:13px;
+    }
 }
 
-.card-grid,
-.language-grid{
-grid-template-columns:1fr
-}
+@media(max-width:350px){
 
-.footer{
-flex-direction:column;
-text-align:center
-}
-
-.footer-brand{
-justify-content:center
-}
-
-.footer-links{
-justify-content:center
-}
-
-.hero-buttons{
-flex-direction:column
-}
-
-.btn{
-width:100%
-}
-
+    .whatsapp-btn{
+        min-height:48px;
+        padding:0 13px;
+        font-size:12px;
+    }
 }
 
 </style>
@@ -612,105 +735,61 @@ width:100%
 <!-- HEADER -->
 
 <header>
-
 <div class="container nav">
 
 <a href="index.html" class="logo">
+    <img
+        src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
+        alt="GOH Ministries">
 
-<img
-src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
-alt="GOH Ministries">
-
-<div>
-
-<div class="logo-title">
-GOH Ministries
-</div>
-
-<div class="logo-sub">
-Gate of Heaven Ministries
-</div>
-
-</div>
-
+    <div>
+        <div class="logo-title">GOH Ministries</div>
+        <div class="logo-sub">Gate of Heaven Ministries</div>
+    </div>
 </a>
 
 <nav class="nav-links">
-
-<a href="#devotional">
-📖 Devotional
-</a>
-
-<a href="#ministry">
-⛪ Ministry
-</a>
-
-<a href="about.html">
-ℹ️ About
-</a>
-
-<a href="contact.html">
-💬 Contact
-</a>
-
+    <a href="#devotional">📖 Devotional</a>
+    <a href="#ministry">⛪ Ministry</a>
+    <a href="about.html">ℹ️ About</a>
+    <a href="contact.html">💬 Contact</a>
+    <a href="donate.html" class="nav-donate">❤️ Donate</a>
 </nav>
 
 <button
-class="menu"
-id="menuBtn"
-aria-label="Open menu"
-aria-expanded="false">
-
-☰
-
+    class="menu"
+    id="menuBtn"
+    aria-label="Open menu"
+    aria-expanded="false">
+    ☰
 </button>
 
 </div>
-
 </header>
 
 
 <!-- MOBILE MENU -->
 
-<nav
-class="mobile-menu"
-id="mobileMenu">
-
-<a href="#devotional">
-📖 Daily Devotional
-</a>
-
-<a href="#ministry">
-⛪ Our Ministry
-</a>
-
-<a href="about.html">
-ℹ️ About Us
-</a>
-
-<a href="contact.html">
-💬 Contact Us
-</a>
-
-<a href="donate.html">
-❤️ Donate
-</a>
-
+<nav class="mobile-menu" id="mobileMenu">
+    <a href="#devotional">📖 Daily Devotional</a>
+    <a href="#ministry">⛪ Our Ministry</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">💬 Contact Us</a>
+    <a href="donate.html" class="mobile-donate">❤️ Donate</a>
 </nav>
 
 
 <!-- HERO -->
 
 <section class="hero">
-
 <div class="container">
 
 <div class="hero-card">
 
 <img
-class="hero-logo"
-src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
-alt="Gate of Heaven Ministries">
+    class="hero-logo"
+    src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
+    alt="Gate of Heaven Ministries">
 
 <div class="label">
 GATE OF HEAVEN MINISTRIES
@@ -722,44 +801,30 @@ Grow in Faith.<br>
 </h1>
 
 <p class="hero-text">
-
 Daily biblical encouragement, prayer, Bible teaching
 and Christian ministry resources to help you grow
 in God's Word.
-
 </p>
 
 <div class="hero-buttons">
 
-<a
-href="#devotional"
-class="btn primary">
-
+<a href="#devotional" class="btn primary">
 📖 Today's Devotional
-
 </a>
 
-<a
-href="#ministry"
-class="btn white">
-
+<a href="#ministry" class="btn white">
 ⛪ Our Ministry
-
 </a>
 
 </div>
-
 </div>
-
 </div>
-
 </section>
 
 
 <!-- TWO MAIN CARDS -->
 
 <section>
-
 <div class="container">
 
 <div class="top-cards">
@@ -767,28 +832,18 @@ class="btn white">
 <div class="top-card devotional-card">
 
 <div>
+    <div class="card-icon">📖</div>
 
-<div class="card-icon">
-📖
+    <h2>Today's Message & Prayer</h2>
+
+    <p>
+    Daily biblical encouragement and prayer
+    in English, Tamil and Sinhala.
+    </p>
 </div>
 
-<h2>
-Today's Message & Prayer
-</h2>
-
-<p>
-Daily biblical encouragement and prayer
-in English, Tamil and Sinhala.
-</p>
-
-</div>
-
-<a
-href="devotional.html"
-class="card-btn">
-
+<a href="devotional.html" class="card-btn">
 Read Today's Devotional →
-
 </a>
 
 </div>
@@ -797,56 +852,39 @@ Read Today's Devotional →
 <div class="top-card donate-card">
 
 <div>
+    <div class="card-icon">❤️</div>
 
-<div class="card-icon">
-❤️
+    <h2>Support Our Ministry</h2>
+
+    <p>
+    Help us continue sharing God's Word
+    and serving people.
+    </p>
 </div>
 
-<h2>
-Support Our Ministry
-</h2>
-
-<p>
-Help us continue sharing God's Word
-and serving people.
-</p>
-
-</div>
-
-<a
-href="donate.html"
-class="card-btn">
-
+<a href="donate.html" class="card-btn">
 Support Us →
-
 </a>
 
 </div>
 
 </div>
-
 </div>
-
 </section>
 
 
 <!-- DEVOTIONAL -->
 
 <section id="devotional">
-
 <div class="container">
 
 <div class="section-card">
 
 <div class="section-head">
 
-<div class="label">
-DAILY DEVOTIONAL
-</div>
+<div class="label">DAILY DEVOTIONAL</div>
 
-<h2>
-Today's Word & Prayer
-</h2>
+<h2>Today's Word & Prayer</h2>
 
 <p>
 One devotional page can serve all three languages.
@@ -856,88 +894,42 @@ One devotional page can serve all three languages.
 
 <div class="language-grid">
 
-<a
-class="language-card"
-href="devotional.html?lang=en">
-
-<div class="flag">
-🇬🇧
-</div>
-
-<strong>
-English
-</strong>
-
-<span>
-Read today's devotional
-</span>
-
+<a class="language-card" href="devotional.html?lang=en">
+    <div class="flag">🇬🇧</div>
+    <strong>English</strong>
+    <span>Read today's devotional</span>
 </a>
 
-
-<a
-class="language-card"
-href="devotional.html?lang=ta">
-
-<div class="flag">
-🇱🇰
-</div>
-
-<strong>
-தமிழ்
-</strong>
-
-<span>
-இன்றைய தியானம்
-</span>
-
+<a class="language-card" href="devotional.html?lang=ta">
+    <div class="flag">🇱🇰</div>
+    <strong>தமிழ்</strong>
+    <span>இன்றைய தியானம்</span>
 </a>
 
-
-<a
-class="language-card"
-href="devotional.html?lang=si">
-
-<div class="flag">
-🇱🇰
-</div>
-
-<strong>
-සිංහල
-</strong>
-
-<span>
-අද දින භක්තිමත් පණිවිඩය
-</span>
-
+<a class="language-card" href="devotional.html?lang=si">
+    <div class="flag">🇱🇰</div>
+    <strong>සිංහල</strong>
+    <span>අද දින භක්තිමත් පණිවිඩය</span>
 </a>
 
 </div>
-
 </div>
-
 </div>
-
 </section>
 
 
 <!-- RESOURCES -->
 
 <section>
-
 <div class="container">
 
 <div class="section-card">
 
 <div class="section-head">
 
-<div class="label">
-MINISTRY RESOURCES
-</div>
+<div class="label">MINISTRY RESOURCES</div>
 
-<h2>
-Resources for Your Faith Journey
-</h2>
+<h2>Resources for Your Faith Journey</h2>
 
 <p>
 Biblical resources to encourage and strengthen believers.
@@ -948,119 +940,50 @@ Biblical resources to encourage and strengthen believers.
 <div class="card-grid">
 
 <div class="feature-card">
-
-<div class="feature-icon">
-📖
+    <div class="feature-icon">📖</div>
+    <h3>Bible Teaching</h3>
+    <p>Learn God's Word through biblical teaching and study.</p>
 </div>
-
-<h3>
-Bible Teaching
-</h3>
-
-<p>
-Learn God's Word through biblical teaching and study.
-</p>
-
-</div>
-
 
 <div class="feature-card">
-
-<div class="feature-icon">
-🙏
+    <div class="feature-icon">🙏</div>
+    <h3>Prayer</h3>
+    <p>Grow in prayer and seek God's presence each day.</p>
 </div>
-
-<h3>
-Prayer
-</h3>
-
-<p>
-Grow in prayer and seek God's presence each day.
-</p>
-
-</div>
-
 
 <div class="feature-card">
-
-<div class="feature-icon">
-❤️
+    <div class="feature-icon">❤️</div>
+    <h3>Encouragement</h3>
+    <p>Find hope and encouragement through Scripture.</p>
 </div>
-
-<h3>
-Encouragement
-</h3>
-
-<p>
-Find hope and encouragement through Scripture.
-</p>
-
-</div>
-
 
 <div class="feature-card">
-
-<div class="feature-icon">
-🌍
+    <div class="feature-icon">🌍</div>
+    <h3>Evangelism</h3>
+    <p>Share the Gospel and the hope of Jesus Christ.</p>
 </div>
-
-<h3>
-Evangelism
-</h3>
-
-<p>
-Share the Gospel and the hope of Jesus Christ.
-</p>
-
-</div>
-
 
 <div class="feature-card">
-
-<div class="feature-icon">
-🤝
+    <div class="feature-icon">🤝</div>
+    <h3>Discipleship</h3>
+    <p>Grow as a faithful follower of Jesus Christ.</p>
 </div>
-
-<h3>
-Discipleship
-</h3>
-
-<p>
-Grow as a faithful follower of Jesus Christ.
-</p>
-
-</div>
-
 
 <div class="feature-card">
-
-<div class="feature-icon">
-⛪
-</div>
-
-<h3>
-Christian Service
-</h3>
-
-<p>
-Serve God and people with faith, love and integrity.
-</p>
-
+    <div class="feature-icon">⛪</div>
+    <h3>Christian Service</h3>
+    <p>Serve God and people with faith, love and integrity.</p>
 </div>
 
 </div>
-
 </div>
-
 </div>
-
 </section>
 
 
 <!-- MINISTRY -->
 
 <section id="ministry">
-
 <div class="container">
 
 <div class="section-card ministry-card">
@@ -1069,50 +992,35 @@ Serve God and people with faith, love and integrity.
 GATE OF HEAVEN MINISTRIES
 </div>
 
-<h2>
-About Our Ministry
-</h2>
+<h2>About Our Ministry</h2>
 
 <p>
-
 Gate of Heaven Ministries exists to proclaim the Gospel
 of Jesus Christ, teach God's Word, encourage believers
 and serve people with Christian love.
-
 </p>
 
-<a
-href="about.html"
-class="ministry-btn">
-
+<a href="about.html" class="ministry-btn">
 Learn About Our Ministry →
-
 </a>
 
 </div>
-
 </div>
-
 </section>
 
 
 <!-- LANGUAGES -->
 
 <section>
-
 <div class="container">
 
 <div class="section-card">
 
 <div class="section-head">
 
-<div class="label">
-LANGUAGE SUPPORT
-</div>
+<div class="label">LANGUAGE SUPPORT</div>
 
-<h2>
-God's Word in Three Languages
-</h2>
+<h2>God's Word in Three Languages</h2>
 
 <p>
 Access ministry resources in the language you prefer.
@@ -1123,105 +1031,57 @@ Access ministry resources in the language you prefer.
 <div class="language-grid">
 
 <div class="language-card">
-
-<div class="flag">
-🇬🇧
+    <div class="flag">🇬🇧</div>
+    <strong>English</strong>
+    <span>Christian resources</span>
 </div>
-
-<strong>
-English
-</strong>
-
-<span>
-Christian resources
-</span>
-
-</div>
-
 
 <div class="language-card">
-
-<div class="flag">
-🇱🇰
+    <div class="flag">🇱🇰</div>
+    <strong>தமிழ்</strong>
+    <span>கிறிஸ்தவ வளங்கள்</span>
 </div>
-
-<strong>
-தமிழ்
-</strong>
-
-<span>
-கிறிஸ்தவ வளங்கள்
-</span>
-
-</div>
-
 
 <div class="language-card">
-
-<div class="flag">
-🇱🇰
-</div>
-
-<strong>
-සිංහල
-</strong>
-
-<span>
-ක්‍රිස්තියානි සම්පත්
-</span>
-
+    <div class="flag">🇱🇰</div>
+    <strong>සිංහල</strong>
+    <span>ක්‍රිස්තියානි සම්පත්</span>
 </div>
 
 </div>
-
 </div>
-
 </div>
-
 </section>
 
 
 <!-- CONTACT CTA -->
 
 <section>
-
 <div class="container">
 
 <div class="cta-card">
 
-<div class="label">
-CONNECT WITH US
-</div>
+<div class="label">CONNECT WITH US</div>
 
-<h2>
-We Would Love to Hear From You
-</h2>
+<h2>We Would Love to Hear From You</h2>
 
 <p>
 For prayer, ministry information or general enquiries,
 please contact us.
 </p>
 
-<a
-href="contact.html"
-class="btn"
-style="background:#111827;color:#fff">
-
+<a href="contact.html" class="contact-button">
 💬 Contact Us
-
 </a>
 
 </div>
-
 </div>
-
 </section>
 
 
 <!-- FOOTER -->
 
 <footer>
-
 <div class="container">
 
 <div class="footer">
@@ -1229,19 +1089,12 @@ style="background:#111827;color:#fff">
 <div class="footer-brand">
 
 <img
-src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
-alt="GOH Ministries">
+    src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
+    alt="GOH Ministries">
 
 <div>
-
-<strong>
-GOH Ministries
-</strong>
-
-<span>
-Gate of Heaven Ministries
-</span>
-
+    <strong>GOH Ministries</strong>
+    <span>Gate of Heaven Ministries</span>
 </div>
 
 </div>
@@ -1249,56 +1102,39 @@ Gate of Heaven Ministries
 
 <nav class="footer-links">
 
-<a href="about.html">
-About
-</a>
-
-<a href="contact.html">
-Contact
-</a>
-
-<a href="donate.html">
-Donate
-</a>
-
-<a href="disclaimer.html">
-Disclaimer
-</a>
-
-<a href="privacy.html">
-Privacy
-</a>
-
-<a href="terms.html">
-Terms
-</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="donate.html">Donate</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
 
 </nav>
 
 </div>
 
-
 <div class="copy">
-
 © 2026 GOH Ministries. All rights reserved.
-
 </div>
 
 </div>
-
 </footer>
 
 
-<!-- WHATSAPP -->
+<!-- WHATSAPP FLOATING BUTTON -->
 
 <a
-class="whatsapp-btn"
-href="https://wa.me/94771190395"
-target="_blank"
-rel="noopener"
-aria-label="Contact GOH Ministries on WhatsApp">
+    class="whatsapp-btn"
+    href="https://wa.me/94771190395"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact GOH Ministries on WhatsApp">
 
-💬
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.01 3C8.84 3 3 8.78 3 15.9c0 2.28.61 4.51 1.77 6.47L3 29l6.83-1.78a13.1 13.1 0 0 0 6.18 1.55h.01C23.18 28.77 29 23 29 15.9 29 8.78 23.18 3 16.01 3zm0 23.55c-1.92 0-3.8-.51-5.44-1.48l-.39-.23-4.05 1.06 1.08-3.93-.25-.4a10.62 10.62 0 0 1-1.65-5.67c0-5.89 4.83-10.68 10.71-10.68 2.85 0 5.53 1.11 7.54 3.13a10.55 10.55 0 0 1 3.13 7.54c0 5.89-4.8 10.66-10.68 10.66zm5.87-7.99c-.32-.16-1.91-.94-2.2-1.05-.3-.1-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67s1.15 3.1 1.31 3.31c.16.21 2.26 3.44 5.48 4.83.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.54-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+
+    <span>WhatsApp</span>
 
 </a>
 
@@ -1307,77 +1143,57 @@ aria-label="Contact GOH Ministries on WhatsApp">
 
 /* MOBILE MENU */
 
-const menuBtn =
-document.getElementById("menuBtn");
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
 
-const mobileMenu =
-document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", function(){
 
+    const open = mobileMenu.classList.toggle("show");
 
-menuBtn.addEventListener(
-"click",
-function(){
+    menuBtn.textContent = open ? "✕" : "☰";
 
-const open =
-mobileMenu.classList.toggle("show");
-
-menuBtn.textContent =
-open ? "✕" : "☰";
-
-menuBtn.setAttribute(
-"aria-expanded",
-open ? "true" : "false"
-);
+    menuBtn.setAttribute(
+        "aria-expanded",
+        open ? "true" : "false"
+    );
 
 });
 
 
 /* CLOSE AFTER LINK CLICK */
 
-mobileMenu
-.querySelectorAll("a")
-.forEach(function(link){
+mobileMenu.querySelectorAll("a").forEach(function(link){
 
-link.addEventListener(
-"click",
-function(){
+    link.addEventListener("click", function(){
 
-mobileMenu.classList.remove("show");
+        mobileMenu.classList.remove("show");
 
-menuBtn.textContent="☰";
+        menuBtn.textContent = "☰";
 
-menuBtn.setAttribute(
-"aria-expanded",
-"false"
-);
+        menuBtn.setAttribute("aria-expanded","false");
 
-});
+    });
 
 });
 
 
 /* CLOSE WHEN CLICKING OUTSIDE */
 
-document.addEventListener(
-"click",
-function(e){
+document.addEventListener("click", function(e){
 
-if(
-mobileMenu.classList.contains("show") &&
-!mobileMenu.contains(e.target) &&
-!menuBtn.contains(e.target)
-){
+    if(
+        mobileMenu.classList.contains("show") &&
+        !mobileMenu.contains(e.target) &&
+        !menuBtn.contains(e.target)
+    ){
 
-mobileMenu.classList.remove("show");
+        mobileMenu.classList.remove("show");
 
-menuBtn.textContent="☰";
+        menuBtn.textContent = "☰";
 
-menuBtn.setAttribute(
-"aria-expanded",
-"false"
-);
+        menuBtn.setAttribute("aria-expanded","false");
 
-}
+    }
 
 });
 
