@@ -86,6 +86,7 @@
       align-items: center;
       gap: 12px;
       min-width: 190px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
@@ -162,6 +163,46 @@
 
     .nav-bible svg { width: 17px; height: 17px; }
 
+    /* HEADER SOCIAL MEDIA BRAND ICONS */
+
+    .header-social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .header-social-links a {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f3f5f4;
+      border: 1px solid #e8ece9;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .header-social-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 13px rgba(0,0,0,.13);
+    }
+
+    .header-social-links .facebook-icon {
+      color: #1877F2;
+    }
+
+    .header-social-links .youtube-icon {
+      color: #FF0000;
+    }
+
+    .header-social-links svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
     .menu-toggle {
       display: none;
       width: 42px;
@@ -171,6 +212,7 @@
       background: white;
       color: var(--green);
       font-size: 22px;
+      flex-shrink: 0;
     }
 
     /* HERO */
@@ -714,6 +756,7 @@
       .nav-bible { padding: 10px 12px; font-size: 10px; }
       .ministry-grid, .activity-grid { grid-template-columns: repeat(2, 1fr); }
       .bible-inner { gap: 30px; }
+      .brand { min-width: 160px; }
     }
 
     @media (max-width: 700px) {
@@ -721,16 +764,34 @@
       .topbar-inner { justify-content: center; text-align: center; }
       .topbar .topbar-extra { display: none; }
 
-      .nav-wrap { min-height: 69px; }
-      .brand { min-width: 0; }
+      .nav-wrap {
+        min-height: 69px;
+        gap: 10px;
+      }
+
+      .brand { min-width: 0; gap: 8px; }
       .brand-logo { width: 42px; height: 42px; }
       .brand-name { font-size: 16px; }
       .brand-sub { font-size: 9px; }
 
+      .header-social-links {
+        gap: 6px;
+        margin-left: auto;
+      }
+
+      .header-social-links a {
+        width: 34px;
+        height: 34px;
+      }
+
+      .header-social-links svg {
+        width: 20px;
+        height: 20px;
+      }
+
       .menu-toggle {
         display: grid;
         place-items: center;
-        flex-shrink: 0;
       }
 
       .nav-links {
@@ -803,6 +864,15 @@
       }
     }
 
+    @media (max-width: 370px) {
+      .brand-name { font-size: 14px; }
+      .brand-sub { font-size: 8px; letter-spacing: 1.2px; }
+      .brand-logo { width: 38px; height: 38px; }
+      .header-social-links { gap: 4px; }
+      .header-social-links a { width: 31px; height: 31px; }
+      .menu-toggle { width: 38px; height: 38px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -833,9 +903,6 @@
         </div>
       </a>
 
-      <button class="menu-toggle" id="menu-toggle"
-        aria-label="Open navigation" aria-expanded="false">☰</button>
-
       <nav class="nav-links" id="nav-links">
         <a href="#home">Home</a>
         <a href="#ministries">Ministries</a>
@@ -843,7 +910,6 @@
         <a href="#events">Events</a>
         <a href="#about">About</a>
 
-        <!-- Separate Bible School navigation -->
         <a class="nav-bible" href="bible-school.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -855,6 +921,15 @@
           BIBLE SCHOOL
         </a>
       </nav>
+
+      <!-- REAL FACEBOOK AND YOUTUBE BRAND LOGOS -->
+      <div class="header-social-links" id="header-social-links">
+        <!-- Automatically populated from public settings -->
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle"
+        aria-label="Open navigation" aria-expanded="false">☰</button>
+
     </div>
   </header>
 
@@ -1091,6 +1166,9 @@
 
     const DEFAULT_WHATSAPP = "94771190395";
 
+    // Facebook personal profile supplied by the website owner.
+    const DEFAULT_FACEBOOK = "https://www.facebook.com/gohmofficial";
+
     const FALLBACK_MINISTRIES = [
       ["children", "Children's Ministry", "Encouraging children through Christian teaching and activities.", "👧"],
       ["youth", "Youth Ministry", "Supporting young people through fellowship and spiritual growth.", "🌱"],
@@ -1201,6 +1279,58 @@
       return number;
     }
 
+    /*
+      Official-style Facebook and YouTube SVG brand marks.
+      YouTube uses the URL saved in the existing public settings.
+    */
+    function createSocialLinks(settings) {
+      const links = [];
+
+      const facebook = safeUrl(settings.facebook || DEFAULT_FACEBOOK);
+      const youtube = safeUrl(settings.youtube);
+
+      if (facebook) {
+        links.push({
+          url: facebook,
+          label: "Facebook",
+          className: "facebook-icon",
+          svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.953.93-1.953 1.885v2.266h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg>'
+        });
+      }
+
+      if (youtube) {
+        links.push({
+          url: youtube,
+          label: "YouTube",
+          className: "youtube-icon",
+          svg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.376.55A3.016 3.016 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136C4.495 20.5 12 20.5 12 20.5s7.505 0 9.376-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg>'
+        });
+      }
+
+      return links;
+    }
+
+    function renderSocialLinks(settings) {
+      const links = createSocialLinks(settings);
+
+      const headerHtml = links.map(link =>
+        '<a class="' + link.className +
+        '" href="' + safeText(link.url) +
+        '" target="_blank" rel="noopener noreferrer" aria-label="Visit our ' +
+        safeText(link.label) + ' page" title="' +
+        safeText(link.label) + '">' + link.svg + '</a>'
+      ).join("");
+
+      const footerHtml = links.map(link =>
+        '<a href="' + safeText(link.url) +
+        '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        safeText(link.label) + '">' + link.svg + '</a>'
+      ).join("");
+
+      $("header-social-links").innerHTML = headerHtml;
+      $("social-links").innerHTML = footerHtml;
+    }
+
     function applySettings(settings) {
       if (!settings) return;
 
@@ -1226,10 +1356,6 @@
         $("contact-address").textContent = settings.address;
       }
 
-      /*
-        logo_url can be used when the Worker exposes it
-        through the public /api/settings response.
-      */
       if (settings.logo_url) {
         const logoUrl = safeUrl(settings.logo_url);
         if (logoUrl) {
@@ -1243,35 +1369,6 @@
       $("whatsapp-float").href = "https://wa.me/" + whatsapp;
 
       renderSocialLinks(settings);
-    }
-
-    function renderSocialLinks(settings) {
-      const links = [];
-
-      const facebook = safeUrl(settings.facebook);
-      const youtube = safeUrl(settings.youtube);
-
-      if (facebook) {
-        links.push({
-          url: facebook,
-          label: "Facebook",
-          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg>'
-        });
-      }
-
-      if (youtube) {
-        links.push({
-          url: youtube,
-          label: "YouTube",
-          svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>'
-        });
-      }
-
-      $("social-links").innerHTML = links.map(link =>
-        '<a href="' + safeText(link.url) +
-        '" target="_blank" rel="noopener noreferrer" aria-label="' +
-        safeText(link.label) + '">' + link.svg + '</a>'
-      ).join("");
     }
 
     function renderMinistries(types) {
@@ -1383,6 +1480,10 @@
 
     async function initializeWebsite() {
       $("year").textContent = new Date().getFullYear();
+
+      // Show the known Facebook profile immediately.
+      // The YouTube link is added from the existing public settings.
+      renderSocialLinks({ facebook: DEFAULT_FACEBOOK });
 
       try {
         const data = await apiGet("/api/settings");
