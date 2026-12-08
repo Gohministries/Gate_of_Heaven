@@ -47,7 +47,10 @@ button{cursor:pointer}
 }
 .login-button:hover{background:#23543a}
 .login-button:disabled{opacity:.6;cursor:not-allowed}
-#login-error{color:var(--red);font-size:12px;margin-top:15px;line-height:1.6}
+#login-error{
+  color:var(--red);font-size:12px;margin-top:15px;
+  line-height:1.6;overflow-wrap:anywhere
+}
 .layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
 .sidebar{
   background:var(--dark);color:white;padding:25px 16px;min-height:100vh;
@@ -143,6 +146,7 @@ td{color:#435047}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .modal-head h3{color:var(--green)}
 .close{border:0;background:#edf2ee;border-radius:8px;width:34px;height:34px;font-size:18px}
+
 @media(max-width:950px){
  .layout{grid-template-columns:1fr}
  .sidebar{position:relative;height:auto;min-height:0;padding:13px}
@@ -650,7 +654,7 @@ td{color:#435047}
    Password Login + Bearer Token API
    ====================================== */
 
-const API = "https://goh.createlk.workers.dev";
+const API = "https://gohm.createlk.workers.dev";
 const TOKEN_KEY = "goh_admin_session_token";
 
 let currentUser = null;
@@ -700,7 +704,7 @@ function clearToken() {
   sessionStorage.removeItem(TOKEN_KEY);
 }
 
-/* API REQUEST */
+/* API REQUEST - DIAGNOSTIC VERSION */
 
 async function api(path, options = {}) {
   const headers = {
@@ -715,7 +719,9 @@ async function api(path, options = {}) {
 
   const config = {
     method: options.method || "GET",
-    headers
+    headers,
+    mode: "cors",
+    cache: "no-store"
   };
 
   if (options.body instanceof FormData) {
@@ -730,8 +736,14 @@ async function api(path, options = {}) {
   try {
     response = await fetch(API + path, config);
   } catch (error) {
+    console.error("GOH API Network Error:", error);
+
     throw new Error(
-      "Cannot connect to the server. Please check the Worker API URL and Cloudflare CORS settings."
+      "Connection failed: " +
+      (error.name || "Network Error") +
+      " - " +
+      (error.message || "Unable to reach Worker API") +
+      ". Check browser Console and Cloudflare CORS."
     );
   }
 
@@ -739,9 +751,16 @@ async function api(path, options = {}) {
 
   try {
     data = await response.json();
-  } catch {
-    throw new Error("Invalid server response. Please check your Cloudflare Worker.");
+  } catch (error) {
+    console.error("GOH API Response Error:", error);
+
+    throw new Error(
+      "Worker returned an invalid response. HTTP Status: " +
+      response.status
+    );
   }
+
+  console.log("GOH API:", path, "Status:", response.status, data);
 
   if (!response.ok || data.success === false) {
     if (response.status === 401 && path !== "/api/auth/login") {
@@ -749,7 +768,9 @@ async function api(path, options = {}) {
       showLogin();
     }
 
-    throw new Error(data.error || "Request failed");
+    throw new Error(
+      data.error || "Worker API error. HTTP Status: " + response.status
+    );
   }
 
   return data;
@@ -788,8 +809,6 @@ $("login-form").addEventListener("submit", async event => {
   showError("");
 
   try {
-    // Password is sent directly to the Worker over HTTPS.
-    // The password is never stored in this HTML or browser storage.
     const result = await api("/api/auth/login", {
       method: "POST",
       body: { password }
