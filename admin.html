@@ -1,3069 +1,1288 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#091426">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251c">
 <title>GOH Ministries | Admin Dashboard</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
 :root{
-  --bg:#091426;
-  --panel:#12233b;
-  --panel2:#172b46;
-  --gold:#e7b84b;
-  --blue:#2458a6;
-  --text:#f5f7fb;
-  --muted:#aebbd0;
-  --line:rgba(255,255,255,.11);
-  --red:#d85b64;
-  --green:#48bd87;
+  --green:#153d2b;
+  --dark:#10251c;
+  --gold:#d8ad61;
+  --bg:#f4f7f4;
+  --white:#fff;
+  --text:#26342b;
+  --muted:#78847c;
+  --border:#e4eae5;
+  --red:#c64c4c;
+  --shadow:0 8px 30px rgba(20,50,35,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#10251c,#28543b)}
+.login-card{background:white;padding:40px;border-radius:22px;width:min(420px,100%);text-align:center;box-shadow:var(--shadow)}
+.login-logo{width:65px;height:65px;background:var(--green);color:var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 20px;font-size:30px}
+.login-card h1{color:var(--green);font-size:25px;margin-bottom:8px}
+.login-card p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:25px}
+#login-error{color:var(--red);font-size:12px;margin-top:15px}
+.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--dark);color:white;padding:25px 16px;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto}
+.side-brand{padding:5px 10px 25px;border-bottom:1px solid #ffffff20;margin-bottom:22px}
+.side-brand strong{font-size:19px;display:block}
+.side-brand span{font-size:10px;color:var(--gold);letter-spacing:2px}
+.nav-label{font-size:10px;color:#91a397;text-transform:uppercase;letter-spacing:1.5px;padding:15px 10px 8px}
+.nav-btn{border:0;background:transparent;color:#dce5de;width:100%;text-align:left;padding:12px 13px;border-radius:9px;font-size:13px;margin:2px 0}
+.nav-btn:hover,.nav-btn.active{background:#ffffff16;color:var(--gold)}
+.main{min-width:0}
+.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}
+.topbar h2{font-size:18px;color:var(--green)}
+.admin-user{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.content{padding:30px;max-width:1450px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.page-heading h1{font-size:25px;color:var(--green)}
+.page-heading p{font-size:12px;color:var(--muted);margin-top:5px}
+.btn{border:0;border-radius:9px;padding:11px 16px;font-size:12px;font-weight:700}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:#23543a}
+.btn-gold{background:var(--gold);color:#17291e}
+.btn-danger{background:#fff0f0;color:var(--red)}
+.btn-light{background:#edf2ee;color:var(--green)}
+.btn-small{padding:7px 10px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.stat{background:white;padding:22px;border-radius:15px;border:1px solid var(--border)}
+.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;color:var(--green);font-size:27px;margin-top:8px}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:22px;margin-bottom:20px}
+.panel h3{color:var(--green);font-size:16px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#59675e}
+.field input,.field textarea,.field select{
+  border:1px solid var(--border);border-radius:8px;padding:12px;
+  background:#fff;color:var(--text);outline:none;width:100%;font-size:13px
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#9bb7a2}
+.field textarea{min-height:100px;resize:vertical}
+.field small{font-size:10px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:#fafcfb}
+td{color:#435047}
+.status{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700}
+.status.published,.status.active,.status.read{background:#e5f4e9;color:#267344}
+.status.draft,.status.unread{background:#fff2d9;color:#93651c}
+.thumb{width:48px;height:42px;object-fit:cover;border-radius:7px;background:#edf2ee}
+.notice{padding:12px 14px;border-radius:9px;background:#edf5ef;color:#315c3d;font-size:12px;margin-bottom:15px}
+.warning{background:#fff5df;color:#8a621f}
+#toast{position:fixed;right:20px;bottom:20px;z-index:100;background:#173d2a;color:white;padding:14px 20px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);display:none;max-width:350px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:#10251c99;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-backdrop.open{display:flex}
+.modal{background:white;border-radius:16px;padding:25px;width:min(680px,100%);max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h3{color:var(--green)}
+.close{border:0;background:#edf2ee;border-radius:8px;width:34px;height:34px;font-size:18px}
+@media(max-width:950px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:relative;height:auto;min-height:0;padding:13px}
+ .side-brand{padding:8px 10px 12px;margin-bottom:8px}
+ .sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+ .nav-label{width:100%;padding:10px}
+ .nav-btn{width:auto}
+ .stats{grid-template-columns:repeat(2,1fr)}
 }
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  min-height:100%;
-  overflow-x:hidden;
-}
-
-body{
-  margin:0;
-  min-height:100vh;
-  width:100%;
-  overflow-x:hidden;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-
-button,input,textarea,select{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-img{
-  max-width:100%;
-}
-
-.hidden{
-  display:none!important;
-}
-
-/* LOGIN */
-
-.login-wrap{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
-}
-
-.login-card{
-  width:min(430px,100%);
-  padding:35px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:20px;
-  text-align:center;
-}
-
-.logo{
-  width:58px;
-  height:58px;
-  border-radius:16px;
-  background:var(--gold);
-  color:#101d35;
-  display:grid;
-  place-items:center;
-  font-size:30px;
-  margin:0 auto 18px;
-}
-
-.muted{
-  color:var(--muted);
-}
-
-#loginMessage{
-  color:#ffb7b7;
-  margin-top:14px;
-  font-size:14px;
-}
-
-/* MAIN LAYOUT */
-
-.layout{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:250px minmax(0,1fr);
-}
-
-.sidebar{
-  background:#071020;
-  border-right:1px solid var(--line);
-  padding:22px 14px;
-  position:sticky;
-  top:0;
-  height:100vh;
-  overflow-y:auto;
-  z-index:100;
-}
-
-.brand{
-  font-size:19px;
-  font-weight:800;
-  padding:8px 10px 25px;
-}
-
-.brand span{
-  color:var(--gold);
-}
-
-.nav{
-  display:grid;
-  gap:7px;
-}
-
-.nav button{
-  width:100%;
-  border:0;
-  text-align:left;
-  background:transparent;
-  color:var(--muted);
-  padding:12px;
-  border-radius:10px;
-  transition:.2s;
-}
-
-.nav button:hover,
-.nav button.active{
-  background:var(--panel2);
-  color:var(--gold);
-}
-
-.side-bottom{
-  position:absolute;
-  bottom:20px;
-  left:14px;
-  right:14px;
-}
-
-.main{
-  min-width:0;
-  width:100%;
-}
-
-/* TOPBAR */
-
-.topbar{
-  min-height:72px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:15px 25px;
-  gap:15px;
-  background:rgba(9,20,38,.96);
-  position:sticky;
-  top:0;
-  z-index:50;
-}
-
-.topbar-left{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-}
-
-.topbar h2{
-  font-size:20px;
-  margin:0;
-  overflow-wrap:anywhere;
-}
-
-.topbar-right{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.mobile-brand{
-  display:none;
-  font-weight:800;
-  font-size:17px;
-  white-space:nowrap;
-}
-
-.mobile-brand span{
-  color:var(--gold);
-}
-
-.menu-toggle{
-  display:none;
-  width:42px;
-  height:42px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:white;
-  border-radius:10px;
-  font-size:23px;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-
-.menu-toggle:hover{
-  background:var(--panel2);
-  color:var(--gold);
-}
-
-/* MOBILE MENU OVERLAY */
-
-.menu-overlay{
-  display:none;
-}
-
-/* CONTENT */
-
-.content{
-  padding:25px;
-  max-width:1500px;
-  width:100%;
-  margin:auto;
-  min-width:0;
-}
-
-.page{
-  display:none;
-}
-
-.page.active{
-  display:block;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-}
-
-.stat,
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-  min-width:0;
-}
-
-.stat small{
-  color:var(--muted);
-}
-
-.stat strong{
-  display:block;
-  font-size:28px;
-  margin-top:8px;
-  color:var(--gold);
-  overflow-wrap:anywhere;
-}
-
-.panel{
-  margin-bottom:20px;
-}
-
-.panel h3{
-  margin:0 0 17px;
-  overflow-wrap:anywhere;
-}
-
-/* FORMS */
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-
-.field{
-  display:grid;
-  gap:7px;
-  min-width:0;
-}
-
-.field.full{
-  grid-column:1/-1;
-}
-
-label{
-  font-size:13px;
-  color:var(--muted);
-}
-
-input,
-textarea,
-select{
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  padding:12px;
-  background:#0b192c;
-  color:white;
-  border:1px solid var(--line);
-  border-radius:9px;
-  outline:none;
-}
-
-input:focus,
-textarea:focus,
-select:focus{
-  border-color:var(--gold);
-}
-
-textarea{
-  min-height:110px;
-  resize:vertical;
-}
-
-input[type="checkbox"]{
-  width:18px;
-  height:18px;
-  flex-shrink:0;
-  accent-color:var(--gold);
-}
-
-/* BUTTONS */
-
-.btn{
-  border:0;
-  border-radius:9px;
-  padding:11px 16px;
-  background:var(--gold);
-  color:#101d35;
-  font-weight:800;
-  max-width:100%;
-}
-
-.btn-blue{
-  background:var(--blue);
-  color:white;
-}
-
-.btn-outline{
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--gold);
-}
-
-.btn-red{
-  background:#762d39;
-  color:white;
-}
-
-.btn-green{
-  background:#176b4d;
-  color:white;
-}
-
-.btn:disabled{
-  opacity:.55;
-  cursor:not-allowed;
-}
-
-.actions{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-
-/* TOOLBARS AND TABLES */
-
-.toolbar{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:center;
-  margin-bottom:15px;
-  flex-wrap:wrap;
-}
-
-.toolbar input,
-.toolbar select{
-  max-width:260px;
-}
-
-.table-wrap{
-  width:100%;
-  max-width:100%;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  border-radius:8px;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:650px;
-}
-
-th,
-td{
-  text-align:left;
-  padding:12px;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-  vertical-align:top;
-}
-
-th{
-  color:var(--gold);
-}
-
-td{
-  color:var(--muted);
-}
-
-td .btn{
-  margin:2px;
-  white-space:nowrap;
-}
-
-/* OTHER ELEMENTS */
-
-.pill{
-  display:inline-block;
-  padding:4px 9px;
-  border-radius:20px;
-  background:#253b56;
-  color:#d7e4f5;
-  font-size:11px;
-  white-space:nowrap;
-}
-
-.pill.green{
-  background:#164b3b;
-  color:#a8f0ce;
-}
-
-.pill.red{
-  background:#562d39;
-  color:#ffc1c7;
-}
-
-.message{
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-  overflow-wrap:anywhere;
-}
-
-.message:last-child{
-  border:0;
-}
-
-.message p{
-  white-space:pre-wrap;
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-
-.checkline{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.checkline input{
-  width:auto;
-}
-
-.image-preview{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-
-.image-preview img{
-  width:100px;
-  height:85px;
-  object-fit:cover;
-  border-radius:9px;
-  border:1px solid var(--line);
-}
-
-.small{
-  font-size:12px;
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-
-.status{
-  min-height:22px;
-  color:var(--gold);
-  font-size:13px;
-  margin-top:10px;
-  overflow-wrap:anywhere;
-}
-
-/* TABLET */
-
-@media(max-width:900px){
-
-  .layout{
-    display:block;
-    min-height:100vh;
-  }
-
-  .sidebar{
-    position:fixed;
-    top:0;
-    left:0;
-    bottom:0;
-    width:min(290px,85vw);
-    height:100dvh;
-    padding:22px 14px;
-    overflow-y:auto;
-    transform:translateX(-110%);
-    transition:transform .25s ease;
-    box-shadow:10px 0 35px rgba(0,0,0,.35);
-    z-index:200;
-  }
-
-  .sidebar.open{
-    transform:translateX(0);
-  }
-
-  .brand{
-    padding:8px 10px 25px;
-  }
-
-  .nav{
-    display:grid;
-    gap:7px;
-  }
-
-  .nav button{
-    white-space:normal;
-    padding:14px 12px;
-  }
-
-  .side-bottom{
-    position:static;
-    margin-top:30px;
-  }
-
-  .menu-toggle{
-    display:flex;
-  }
-
-  .mobile-brand{
-    display:block;
-  }
-
-  .topbar{
-    padding:12px 15px;
-    min-height:65px;
-  }
-
-  .topbar-left{
-    gap:10px;
-  }
-
-  .topbar h2{
-    font-size:18px;
-  }
-
-  .content{
-    padding:20px;
-  }
-
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .menu-overlay{
-    display:block;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.6);
-    opacity:0;
-    visibility:hidden;
-    transition:.25s;
-    z-index:150;
-  }
-
-  .menu-overlay.show{
-    opacity:1;
-    visibility:visible;
-  }
-
-  body.menu-open{
-    overflow:hidden;
-  }
-}
-
-/* MOBILE */
-
 @media(max-width:600px){
-
-  .login-wrap{
-    padding:15px;
-  }
-
-  .login-card{
-    padding:25px 18px;
-  }
-
-  .topbar{
-    padding:10px 12px;
-    gap:8px;
-  }
-
-  .topbar h2{
-    font-size:16px;
-  }
-
-  .mobile-brand{
-    font-size:15px;
-  }
-
-  .menu-toggle{
-    width:39px;
-    height:39px;
-    font-size:21px;
-  }
-
-  .topbar-right .pill{
-    font-size:10px;
-    padding:5px 7px;
-  }
-
-  .content{
-    padding:12px;
-  }
-
-  .grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
-  }
-
-  .stat{
-    padding:13px 11px;
-    border-radius:12px;
-  }
-
-  .stat small{
-    font-size:11px;
-  }
-
-  .stat strong{
-    font-size:21px;
-  }
-
-  .panel{
-    padding:14px;
-    border-radius:12px;
-    margin-bottom:14px;
-  }
-
-  .panel h3{
-    font-size:16px;
-  }
-
-  .form-grid{
-    grid-template-columns:minmax(0,1fr);
-    gap:12px;
-  }
-
-  .field.full{
-    grid-column:auto;
-  }
-
-  input,
-  textarea,
-  select{
-    font-size:16px;
-    padding:12px 10px;
-  }
-
-  .actions{
-    gap:8px;
-  }
-
-  .actions .btn{
-    flex:1 1 auto;
-    text-align:center;
-    padding:11px 12px;
-  }
-
-  .toolbar{
-    align-items:stretch;
-  }
-
-  .toolbar h3{
-    width:100%;
-  }
-
-  .toolbar input,
-  .toolbar select{
-    max-width:none;
-    width:100%;
-  }
-
-  .toolbar .btn{
-    width:100%;
-  }
-
-  .image-preview img{
-    width:85px;
-    height:75px;
-  }
-
-  .side-bottom{
-    margin-top:25px;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media(max-width:360px){
-
-  .mobile-brand{
-    font-size:13px;
-  }
-
-  .topbar h2{
-    font-size:14px;
-  }
-
-  .topbar-right .pill{
-    display:none;
-  }
-
-  .grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .stat strong{
-    font-size:19px;
-  }
-
-  .content{
-    padding:9px;
-  }
-
-  .panel{
-    padding:12px;
-  }
+ .topbar{padding:0 15px}
+ .content{padding:18px 13px}
+ .topbar h2{font-size:15px}
+ .admin-user{font-size:10px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .stats{gap:9px}
+ .stat{padding:15px}
+ .stat strong{font-size:22px}
+ .page-heading{align-items:flex-start;flex-direction:column}
+ .panel{padding:15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
-
-<div id="loginScreen" class="login-wrap">
+<!-- LOGIN -->
+<section id="login-screen">
   <div class="login-card">
+    <div class="login-logo">✝</div>
+    <h1>GOH Ministries</h1>
+    <p>Administrator Dashboard<br>Sign in with your authorized Google account.</p>
+    <div id="google-login"></div>
+    <div id="login-error"></div>
+  </div>
+</section>
 
-    <div class="logo">✝</div>
+<!-- ADMIN APPLICATION -->
+<div id="admin-app" class="layout hidden">
 
-    <h2>GOH Ministries</h2>
-
-    <p class="muted">Secure administrator login</p>
-
-    <p class="muted">
-      Sign in with your authorized Google administrator account.
-    </p>
-
-    <div id="googleButton"
-         style="display:flex;justify-content:center;margin-top:22px">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <strong>GOH MINISTRIES</strong>
+      <span>ADMINISTRATION</span>
     </div>
 
-    <div id="loginMessage"></div>
+    <nav>
+      <div class="nav-label">Overview</div>
+      <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
 
-  </div>
-</div>
+      <div class="nav-label">Website Management</div>
+      <button class="nav-btn" data-page="content">▤ Activities & Content</button>
+      <button class="nav-btn" data-page="settings">⚙ Website Settings</button>
 
-<!-- DASHBOARD -->
+      <div class="nav-label">Ministry Operations</div>
+      <button class="nav-btn" data-page="messages">✉ Messages</button>
+      <button class="nav-btn" data-page="donations">♡ Donations</button>
+      <button class="nav-btn" data-page="beneficiaries">♧ Beneficiaries</button>
+      <button class="nav-btn" data-page="assistance">＋ Assistance Records</button>
 
-<div id="dashboard" class="layout hidden">
-
-  <!-- MOBILE MENU OVERLAY -->
-
-  <div class="menu-overlay"
-       id="menuOverlay"
-       onclick="closeMenu()">
-  </div>
-
-  <!-- SIDEBAR -->
-
-  <aside class="sidebar" id="sidebar">
-
-    <div class="brand">
-      ✝ <span>GOH</span> Ministries
-    </div>
-
-    <nav class="nav">
-
-      <button class="active" data-page="overview">
-        📊 Dashboard
-      </button>
-
-      <button data-page="content">
-        📝 Content Manager
-      </button>
-
-      <button data-page="settings">
-        ⚙️ Website Settings
-      </button>
-
-      <button data-page="donations">
-        💛 Donation Ledger
-      </button>
-
-      <button data-page="messages">
-        ✉️ Messages
-      </button>
-
-      <button data-page="samaritan">
-        🤝 Samaritan Club
-      </button>
-
+      <div class="nav-label">Account</div>
+      <button class="nav-btn" id="logout-btn">↪ Sign Out</button>
     </nav>
-
-    <div class="side-bottom">
-
-      <div class="small" id="adminEmail"></div>
-
-      <button class="btn btn-outline"
-              id="logoutBtn"
-              style="width:100%;margin-top:10px">
-        Sign Out
-      </button>
-
-    </div>
-
   </aside>
 
-  <!-- MAIN CONTENT -->
-
   <main class="main">
-
-    <div class="topbar">
-
-      <div class="topbar-left">
-
-        <button class="menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-label="Open menu"
-                aria-expanded="false"
-                onclick="toggleMenu()">
-          ☰
-        </button>
-
-        <div class="mobile-brand">
-          ✝ <span>GOH</span> Ministries
-        </div>
-
-        <h2 id="pageTitle">Dashboard</h2>
-
+    <header class="topbar">
+      <h2 id="page-title">Dashboard</h2>
+      <div class="admin-user">
+        <span id="admin-email">Administrator</span>
+        <span>●</span>
       </div>
-
-      <div class="topbar-right">
-        <span class="pill green">Administrator</span>
-      </div>
-
-    </div>
+    </header>
 
     <div class="content">
 
-      <!-- DASHBOARD OVERVIEW -->
-
-      <section class="page active" id="page-overview">
-
-        <div class="grid">
-
-          <div class="stat">
-            <small>Total Content</small>
-            <strong id="statContent">0</strong>
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div>
+            <h1>Welcome Back</h1>
+            <p>GOH Ministries administration overview.</p>
           </div>
-
-          <div class="stat">
-            <small>Donations Recorded</small>
-            <strong id="statDonations">0</strong>
-          </div>
-
-          <div class="stat">
-            <small>Donation Total</small>
-            <strong id="statAmount">LKR 0</strong>
-          </div>
-
-          <div class="stat">
-            <small>Unread Messages</small>
-            <strong id="statMessages">0</strong>
-          </div>
-
+          <button class="btn btn-light" onclick="refreshDashboard()">↻ Refresh</button>
         </div>
 
-        <div class="panel" style="margin-top:20px">
+        <div class="stats">
+          <div class="stat"><span>Total Content</span><strong id="stat-content">—</strong></div>
+          <div class="stat"><span>Total Donations</span><strong id="stat-donations">—</strong></div>
+          <div class="stat"><span>Donation Amount</span><strong id="stat-amount">—</strong></div>
+          <div class="stat"><span>Unread Messages</span><strong id="stat-messages">—</strong></div>
+        </div>
 
-          <h3>Welcome to GOH Ministries Admin</h3>
-
-          <p class="muted">
-            Manage website content, ministry activities, payment details,
-            donations, contact messages and Samaritan Club records.
-          </p>
-
+        <div class="panel">
+          <h3>Quick Actions</h3>
           <div class="actions">
-
-            <button class="btn"
-                    onclick="showPage('content')">
-              Manage Content
-            </button>
-
-            <button class="btn btn-blue"
-                    onclick="showPage('settings')">
-              Update Settings
-            </button>
-
+            <button class="btn btn-primary" onclick="openItemModal()">＋ Add Activity</button>
+            <button class="btn btn-light" onclick="showPage('settings')">Website Settings</button>
+            <button class="btn btn-light" onclick="showPage('messages')">View Messages</button>
           </div>
-
         </div>
 
+        <div class="panel">
+          <h3>Administration Information</h3>
+          <div class="notice">
+            This dashboard uses the existing GOH Ministries Worker API.
+            Changes to published content appear on the public website.
+          </div>
+          <div class="notice warning">
+            Ministry category management, admin-user management, full backup/restore
+            and activity logs require additional backend API development.
+          </div>
+        </div>
       </section>
 
-      <!-- CONTENT MANAGER -->
-
+      <!-- CONTENT -->
       <section class="page" id="page-content">
-
-        <div class="panel">
-
-          <h3 id="itemFormTitle">Add Ministry Content</h3>
-
-          <form id="itemForm">
-
-            <input type="hidden" id="itemId">
-
-            <div class="form-grid">
-
-              <div class="field">
-
-                <label>Ministry Type *</label>
-
-                <select id="itemType" required></select>
-
-              </div>
-
-              <div class="field">
-
-                <label>Title *</label>
-
-                <input id="itemTitle"
-                       required
-                       maxlength="250"
-                       placeholder="Enter title">
-
-              </div>
-
-              <div class="field full">
-
-                <label>Short Description</label>
-
-                <textarea id="itemDescription"
-                          maxlength="5000"
-                          placeholder="Write a short description">
-                </textarea>
-
-              </div>
-
-              <div class="field full">
-
-                <label>Full Content (optional)</label>
-
-                <textarea id="itemContent"
-                          maxlength="30000"
-                          placeholder="Additional details">
-                </textarea>
-
-              </div>
-
-              <div class="field full">
-
-                <label>Upload Multiple Images</label>
-
-                <input id="itemImages"
-                       type="file"
-                       accept="image/*"
-                       multiple>
-
-                <div class="small">
-                  You can select multiple images for one ministry title.
-                  Maximum 10 MB per image.
-                </div>
-
-                <div class="image-preview" id="imagePreview"></div>
-
-              </div>
-
-              <div class="field">
-
-                <label>Publishing Status</label>
-
-                <select id="itemStatus">
-                  <option value="published">Published</option>
-                  <option value="draft">Save as Draft</option>
-                </select>
-
-              </div>
-
-            </div>
-
-            <div class="actions">
-
-              <button class="btn"
-                      id="saveItemBtn"
-                      type="submit">
-                Save Content
-              </button>
-
-              <button class="btn btn-outline"
-                      type="button"
-                      onclick="resetItemForm()">
-                Clear Form
-              </button>
-
-            </div>
-
-            <div class="status" id="itemStatusText"></div>
-
-          </form>
-
+        <div class="page-heading">
+          <div>
+            <h1>Activities & Content</h1>
+            <p>Create, edit, publish and manage ministry activities.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openItemModal()">＋ Add Content</button>
         </div>
 
         <div class="panel">
-
-          <div class="toolbar">
-
-            <h3 style="margin:0">Existing Content</h3>
-
-            <select id="contentFilter">
-              <option value="">All Ministry Types</option>
-            </select>
-
+          <div class="form-grid">
+            <div class="field">
+              <label>Filter by Ministry</label>
+              <select id="content-filter" onchange="loadContent()">
+                <option value="">All Ministries</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Search Content</label>
+              <input id="content-search" placeholder="Search titles..." oninput="filterContentTable()">
+            </div>
           </div>
 
           <div class="table-wrap">
-
             <table>
-
               <thead>
                 <tr>
-                  <th>Title</th>
-                  <th>Type</th>
-                  <th>Status</th>
-                  <th>Images</th>
-                  <th>Actions</th>
+                  <th>Image</th><th>Title</th><th>Category</th>
+                  <th>Status</th><th>Date</th><th>Actions</th>
                 </tr>
               </thead>
-
-              <tbody id="itemsTable">
-                <tr>
-                  <td colspan="5">Loading...</td>
-                </tr>
+              <tbody id="content-table">
+                <tr><td colspan="6" class="empty">Loading...</td></tr>
               </tbody>
-
             </table>
-
           </div>
-
         </div>
-
       </section>
 
-      <!-- WEBSITE SETTINGS -->
-
+      <!-- SETTINGS -->
       <section class="page" id="page-settings">
+        <div class="page-heading">
+          <div>
+            <h1>Website Settings</h1>
+            <p>Manage your public ministry information and links.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveAllSettings()">Save Settings</button>
+        </div>
 
         <div class="panel">
-
-          <h3>Website Information</h3>
-
+          <h3>General Information</h3>
           <div class="form-grid">
-
             <div class="field">
-              <label>Ministry Name</label>
-              <input id="s_ministry_name">
+              <label>Ministry / Website Name</label>
+              <input id="s-ministry_name">
             </div>
-
             <div class="field">
               <label>Contact Email</label>
-              <input id="s_contact_email" type="email">
+              <input id="s-contact_email" type="email">
             </div>
-
-            <div class="field">
-              <label>Contact Phone</label>
-              <input id="s_contact_phone">
-            </div>
-
-            <div class="field">
-              <label>WhatsApp Number</label>
-              <input id="s_whatsapp">
-            </div>
-
             <div class="field full">
               <label>Website Description</label>
-              <textarea id="s_description"></textarea>
+              <textarea id="s-description"></textarea>
             </div>
-
+            <div class="field">
+              <label>Contact Phone</label>
+              <input id="s-contact_phone">
+            </div>
+            <div class="field">
+              <label>WhatsApp Number</label>
+              <input id="s-whatsapp" placeholder="94771190395">
+            </div>
             <div class="field full">
               <label>Address</label>
-              <textarea id="s_address"></textarea>
+              <textarea id="s-address"></textarea>
             </div>
+          </div>
+        </div>
 
+        <div class="panel">
+          <h3>Social Media</h3>
+          <div class="form-grid">
             <div class="field">
               <label>Facebook URL</label>
-              <input id="s_facebook" type="url">
+              <input id="s-facebook" placeholder="https://facebook.com/...">
             </div>
-
             <div class="field">
               <label>YouTube URL</label>
-              <input id="s_youtube" type="url">
+              <input id="s-youtube" placeholder="https://youtube.com/...">
             </div>
-
           </div>
-
         </div>
 
         <div class="panel">
+          <h3>Bank Transfer Details</h3>
+          <div class="field">
+            <label>Enable Bank Transfer</label>
+            <select id="s-bank_enabled">
+              <option value="0">Disabled</option>
+              <option value="1">Enabled</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Bank Name</label><input id="s-bank_name"></div>
+            <div class="field"><label>Account Name</label><input id="s-bank_account_name"></div>
+            <div class="field"><label>Account Number</label><input id="s-bank_account_number"></div>
+            <div class="field"><label>Branch</label><input id="s-bank_branch"></div>
+            <div class="field"><label>SWIFT Code</label><input id="s-bank_swift"></div>
+            <div class="field"><label>Currency</label><input id="s-bank_currency" value="LKR"></div>
+          </div>
+        </div>
 
-          <h3>🏦 Bank Transfer Details</h3>
+        <div class="panel">
+          <h3>Online Donation Link</h3>
+          <div class="field">
+            <label>Enable Payment Link</label>
+            <select id="s-payment_enabled">
+              <option value="0">Disabled</option>
+              <option value="1">Enabled</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Payment URL</label><input id="s-payment_link"></div>
+            <div class="field"><label>Payment Button Label</label><input id="s-payment_link_label"></div>
+          </div>
+        </div>
 
-          <label class="checkline">
-            <input type="checkbox" id="s_bank_enabled">
-            Enable bank transfer donations
-          </label>
-
-          <div class="form-grid" style="margin-top:15px">
-
+        <div class="panel">
+          <h3>PayHere Configuration</h3>
+          <div class="notice warning">
+            Keep private credentials and secrets in Cloudflare Worker environment variables.
+            Do not enter secret keys in public website settings.
+          </div>
+          <div class="form-grid">
             <div class="field">
-              <label>Bank Name</label>
-              <input id="s_bank_name">
-            </div>
-
-            <div class="field">
-              <label>Account Holder Name</label>
-              <input id="s_bank_account_name">
-            </div>
-
-            <div class="field">
-              <label>Account Number</label>
-              <input id="s_bank_account_number">
-            </div>
-
-            <div class="field">
-              <label>Branch</label>
-              <input id="s_bank_branch">
-            </div>
-
-            <div class="field">
-              <label>SWIFT Code (Optional)</label>
-              <input id="s_bank_swift" placeholder="Optional">
-            </div>
-
-            <div class="field">
-
-              <label>Currency</label>
-
-              <select id="s_bank_currency">
-                <option value="LKR">LKR - Sri Lankan Rupees</option>
-                <option value="USD">USD - US Dollars</option>
-                <option value="KRW">KRW - Korean Won</option>
+              <label>Enable PayHere</label>
+              <select id="s-payhere_enabled">
+                <option value="0">Disabled</option>
+                <option value="1">Enabled</option>
               </select>
-
             </div>
-
-          </div>
-
-        </div>
-
-        <div class="panel">
-
-          <h3>💳 Optional Online Payment Link</h3>
-
-          <label class="checkline">
-            <input type="checkbox" id="s_payment_enabled">
-            Enable online payment link
-          </label>
-
-          <div class="form-grid" style="margin-top:15px">
-
-            <div class="field full">
-              <label>Payment URL (HTTPS)</label>
-              <input id="s_payment_link"
-                     type="url"
-                     placeholder="https://...">
-            </div>
-
-            <div class="field">
-              <label>Button Label</label>
-              <input id="s_payment_link_label"
-                     placeholder="Donate Online">
-            </div>
-
-          </div>
-
-          <p class="small">
-            This link is optional. You can use PayHere, a bank payment page
-            or another supported HTTPS payment page.
-          </p>
-
-        </div>
-
-        <div class="panel">
-
-          <h3>PayHere Configuration (Optional)</h3>
-
-          <label class="checkline">
-            <input type="checkbox" id="s_payhere_enabled">
-            Enable PayHere option
-          </label>
-
-          <div class="form-grid" style="margin-top:15px">
-
             <div class="field">
               <label>Merchant ID</label>
-              <input id="s_payhere_merchant_id">
+              <input id="s-payhere_merchant_id">
             </div>
-
             <div class="field">
-
               <label>Mode</label>
-
-              <select id="s_payhere_mode">
+              <select id="s-payhere_mode">
                 <option value="sandbox">Sandbox</option>
                 <option value="live">Live</option>
               </select>
-
             </div>
-
           </div>
-
-          <p class="small">
-            This dashboard stores the PayHere configuration.
-            It does not itself implement or verify PayHere transactions.
-          </p>
-
         </div>
 
-        <div class="actions">
-
-          <button class="btn"
-                  id="saveSettingsBtn"
-                  onclick="saveSettings()">
-            Save All Settings
-          </button>
-
-        </div>
-
-        <div class="status" id="settingsStatus"></div>
-
-      </section>
-
-      <!-- DONATION LEDGER -->
-
-      <section class="page" id="page-donations">
-
-        <div class="panel">
-
-          <h3>Add Donation Record</h3>
-
-          <form id="donationForm">
-
-            <div class="form-grid">
-
-              <div class="field">
-                <label>Donor Name *</label>
-                <input id="d_name" required>
-              </div>
-
-              <div class="field">
-                <label>Donor Email</label>
-                <input id="d_email" type="email">
-              </div>
-
-              <div class="field">
-                <label>Amount *</label>
-                <input id="d_amount"
-                       type="number"
-                       min="0.01"
-                       step="0.01"
-                       required>
-              </div>
-
-              <div class="field">
-
-                <label>Currency</label>
-
-                <select id="d_currency">
-                  <option>LKR</option>
-                  <option>USD</option>
-                  <option>KRW</option>
-                </select>
-
-              </div>
-
-              <div class="field">
-                <label>Project / Ministry</label>
-                <input id="d_project">
-              </div>
-
-              <div class="field">
-                <label>Reference</label>
-                <input id="d_reference">
-              </div>
-
-              <div class="field">
-                <label>Donation Date</label>
-                <input id="d_date" type="date">
-              </div>
-
-              <div class="field">
-                <label>Notes</label>
-                <input id="d_notes">
-              </div>
-
-            </div>
-
-            <div class="actions">
-
-              <button class="btn"
-                      type="submit"
-                      id="donationSaveBtn">
-                Add Donation
-              </button>
-
-            </div>
-
-            <div class="status" id="donationStatus"></div>
-
-          </form>
-
-        </div>
-
-        <div class="panel">
-
-          <div class="toolbar">
-
-            <h3 style="margin:0">Donation Ledger</h3>
-
-            <button class="btn btn-outline"
-                    onclick="exportDonations()">
-              Export CSV
-            </button>
-
-          </div>
-
-          <div class="table-wrap">
-
-            <table>
-
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Donor</th>
-                  <th>Email</th>
-                  <th>Amount</th>
-                  <th>Project</th>
-                  <th>Reference</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody id="donationsTable">
-                <tr>
-                  <td colspan="7">Loading...</td>
-                </tr>
-              </tbody>
-
-            </table>
-
-          </div>
-
-        </div>
-
+        <button class="btn btn-primary" onclick="saveAllSettings()">Save All Settings</button>
       </section>
 
       <!-- MESSAGES -->
-
       <section class="page" id="page-messages">
-
-        <div class="panel">
-
-          <h3>Website Contact Messages</h3>
-
-          <div id="messagesList">
-            Loading messages...
+        <div class="page-heading">
+          <div>
+            <h1>Messages</h1>
+            <p>Messages received from the public website.</p>
           </div>
-
+          <button class="btn btn-light" onclick="loadMessages()">↻ Refresh</button>
         </div>
 
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Contact</th><th>Subject</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="messages-table"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <!-- SAMARITAN CLUB -->
-
-      <section class="page" id="page-samaritan">
-
-        <div class="panel">
-
-          <h3>Register Beneficiary</h3>
-
-          <form id="beneficiaryForm">
-
-            <div class="form-grid">
-
-              <div class="field">
-                <label>Name *</label>
-                <input id="b_name" required>
-              </div>
-
-              <div class="field">
-                <label>Location</label>
-                <input id="b_location">
-              </div>
-
-              <div class="field">
-                <label>Phone</label>
-                <input id="b_phone">
-              </div>
-
-              <div class="field">
-                <label>Assistance Category</label>
-                <input id="b_category"
-                       placeholder="Food, education, family support...">
-              </div>
-
-              <div class="field full">
-                <label>Notes</label>
-                <textarea id="b_notes"></textarea>
-              </div>
-
-            </div>
-
-            <div class="actions">
-
-              <button class="btn" type="submit">
-                Add Beneficiary
-              </button>
-
-            </div>
-
-            <div class="status" id="beneficiaryStatus"></div>
-
-          </form>
-
-        </div>
-
-        <div class="panel">
-
-          <h3>Beneficiary Records</h3>
-
-          <div class="table-wrap">
-
-            <table>
-
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Location</th>
-                  <th>Phone</th>
-                  <th>Category</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody id="beneficiariesTable">
-                <tr>
-                  <td colspan="6">Loading...</td>
-                </tr>
-              </tbody>
-
-            </table>
-
+      <!-- DONATIONS -->
+      <section class="page" id="page-donations">
+        <div class="page-heading">
+          <div>
+            <h1>Donations</h1>
+            <p>View donation records stored in the database.</p>
           </div>
-
+          <button class="btn btn-light" onclick="loadDonations()">↻ Refresh</button>
         </div>
 
         <div class="panel">
-
-          <h3>Record Assistance</h3>
-
-          <form id="assistanceForm">
-
-            <div class="form-grid">
-
-              <div class="field">
-
-                <label>Beneficiary</label>
-
-                <select id="a_beneficiary">
-                  <option value="">General assistance</option>
-                </select>
-
-              </div>
-
-              <div class="field">
-                <label>Assistance Type</label>
-                <input id="a_type"
-                       placeholder="Food, clothing, school supplies...">
-              </div>
-
-              <div class="field">
-                <label>Amount (if applicable)</label>
-                <input id="a_amount"
-                       type="number"
-                       min="0"
-                       step="0.01"
-                       value="0">
-              </div>
-
-              <div class="field">
-
-                <label>Currency</label>
-
-                <select id="a_currency">
-                  <option>LKR</option>
-                  <option>USD</option>
-                  <option>KRW</option>
-                </select>
-
-              </div>
-
-              <div class="field">
-                <label>Date</label>
-                <input id="a_date" type="date">
-              </div>
-
-              <div class="field full">
-                <label>Description</label>
-                <textarea id="a_description"></textarea>
-              </div>
-
-            </div>
-
-            <div class="actions">
-
-              <button class="btn" type="submit">
-                Save Assistance Record
-              </button>
-
-            </div>
-
-            <div class="status" id="assistanceStatus"></div>
-
-          </form>
-
-        </div>
-
-        <div class="panel">
-
-          <h3>Assistance History</h3>
-
           <div class="table-wrap">
-
             <table>
-
               <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Beneficiary</th>
-                  <th>Type</th>
-                  <th>Description</th>
-                  <th>Amount</th>
-                </tr>
+                <tr><th>Date</th><th>Donor</th><th>Email</th><th>Amount</th><th>Project</th><th>Reference</th><th>Action</th></tr>
               </thead>
-
-              <tbody id="assistanceTable">
-                <tr>
-                  <td colspan="5">Loading...</td>
-                </tr>
-              </tbody>
-
+              <tbody id="donations-table"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
             </table>
-
           </div>
+        </div>
+      </section>
 
+      <!-- BENEFICIARIES -->
+      <section class="page" id="page-beneficiaries">
+        <div class="page-heading">
+          <div>
+            <h1>Beneficiaries</h1>
+            <p>Manage beneficiary records.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBeneficiaryModal()">＋ Add Beneficiary</button>
         </div>
 
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Location</th><th>Phone</th><th>Category</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="beneficiaries-table"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSISTANCE -->
+      <section class="page" id="page-assistance">
+        <div class="page-heading">
+          <div>
+            <h1>Assistance Records</h1>
+            <p>Record and review assistance provided to beneficiaries.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAssistanceModal()">＋ Add Record</button>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Beneficiary</th><th>Type</th><th>Description</th><th>Amount</th></tr>
+              </thead>
+              <tbody id="assistance-table"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
     </div>
-
   </main>
-
 </div>
 
+<!-- CONTENT MODAL -->
+<div class="modal-backdrop" id="item-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="item-modal-title">Add Activity</h3>
+      <button class="close" onclick="closeModal('item-modal')">×</button>
+    </div>
+
+    <input type="hidden" id="item-id">
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Ministry Category *</label>
+        <select id="item-type"></select>
+      </div>
+
+      <div class="field">
+        <label>Publication Status</label>
+        <select id="item-status">
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Title *</label>
+        <input id="item-title" maxlength="250" required>
+      </div>
+
+      <div class="field full">
+        <label>Short Description</label>
+        <textarea id="item-description"></textarea>
+      </div>
+
+      <div class="field full">
+        <label>Full Content</label>
+        <textarea id="item-content" style="min-height:150px"></textarea>
+      </div>
+
+      <div class="field full">
+        <label>Upload Main Image</label>
+        <input type="file" id="item-image-file" accept="image/*">
+        <small>Image upload limit: 10 MB. R2 storage must be configured.</small>
+      </div>
+
+      <div class="field full">
+        <label>Image URL</label>
+        <input id="item-image-url" placeholder="https://...">
+        <img id="item-image-preview" class="thumb hidden" alt="Preview">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="saveItem()">Save Content</button>
+      <button class="btn btn-light" onclick="closeModal('item-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFICIARY MODAL -->
+<div class="modal-backdrop" id="beneficiary-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="beneficiary-modal-title">Add Beneficiary</h3>
+      <button class="close" onclick="closeModal('beneficiary-modal')">×</button>
+    </div>
+
+    <input type="hidden" id="beneficiary-id">
+
+    <div class="form-grid">
+      <div class="field"><label>Name *</label><input id="b-name"></div>
+      <div class="field"><label>Location</label><input id="b-location"></div>
+      <div class="field"><label>Phone</label><input id="b-phone"></div>
+      <div class="field"><label>Category</label><input id="b-category"></div>
+      <div class="field"><label>Status</label>
+        <select id="b-status"><option value="active">Active</option><option value="inactive">Inactive</option></select>
+      </div>
+      <div class="field full"><label>Notes</label><textarea id="b-notes"></textarea></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="saveBeneficiary()">Save Beneficiary</button>
+      <button class="btn btn-light" onclick="closeModal('beneficiary-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSISTANCE MODAL -->
+<div class="modal-backdrop" id="assistance-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Add Assistance Record</h3>
+      <button class="close" onclick="closeModal('assistance-modal')">×</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label>Beneficiary</label>
+        <select id="a-beneficiary"><option value="">Not specified</option></select>
+      </div>
+      <div class="field"><label>Assistance Type</label><input id="a-type"></div>
+      <div class="field"><label>Amount</label><input id="a-amount" type="number" min="0" step="0.01"></div>
+      <div class="field"><label>Currency</label><input id="a-currency" value="LKR"></div>
+      <div class="field"><label>Date</label><input id="a-date" type="date"></div>
+      <div class="field full"><label>Description</label><textarea id="a-description"></textarea></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="saveAssistance()">Save Record</button>
+      <button class="btn btn-light" onclick="closeModal('assistance-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
-const API="https://gohm.createlk.workers.dev";
+/* ======================================
+   GOH MINISTRIES ADMIN
+   Existing Worker API integration
+   ====================================== */
 
-const GOOGLE_CLIENT_ID="865065943863-fqu3k2n85n6jc81p0ift4ueor7hobj1n.apps.googleusercontent.com";
+const API = "https://goh.createlk.workers.dev";
 
-let ministryTypes=[];
-let items=[];
-let donations=[];
-let messages=[];
-let beneficiaries=[];
-let assistanceRecords=[];
-let currentImages=[];
+const GOOGLE_CLIENT_ID =
+  "865065943863-fqu3k2n85n6jc81p0ift4ueor7hobj1n.apps.googleusercontent.com";
 
-/* MOBILE MENU */
+let currentUser = null;
+let ministryTypes = [];
+let allItems = [];
+let allBeneficiaries = [];
+let allSettings = {};
 
-function isMobileMenu(){
-  return window.matchMedia("(max-width:900px)").matches;
-}
+const $ = id => document.getElementById(id);
 
-function openMenu(){
-  if(!isMobileMenu())return;
-
-  document.getElementById("sidebar").classList.add("open");
-  document.getElementById("menuOverlay").classList.add("show");
-  document.body.classList.add("menu-open");
-
-  document.getElementById("menuToggle").setAttribute(
-    "aria-expanded","true"
-  );
-
-  document.getElementById("menuToggle").setAttribute(
-    "aria-label","Close menu"
-  );
-
-  document.getElementById("menuToggle").textContent="×";
-}
-
-function closeMenu(){
-  document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("menuOverlay").classList.remove("show");
-  document.body.classList.remove("menu-open");
-
-  const toggle=document.getElementById("menuToggle");
-
-  if(toggle){
-    toggle.setAttribute("aria-expanded","false");
-    toggle.setAttribute("aria-label","Open menu");
-    toggle.textContent="☰";
-  }
-}
-
-function toggleMenu(){
-  const sidebar=document.getElementById("sidebar");
-
-  if(sidebar.classList.contains("open")){
-    closeMenu();
-  }else{
-    openMenu();
-  }
-}
-
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){
-    closeMenu();
-  }
-});
-
-window.addEventListener("resize",()=>{
-  if(!isMobileMenu()){
-    closeMenu();
-  }
-});
-
-/* COMMON HELPERS */
-
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
 
-function mediaURL(value){
-  if(!value)return "";
-
-  if(/^https?:\/\//i.test(value))return value;
-
-  return API+(value.startsWith("/")?value:"/"+value);
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.style.display = "none", 3500);
 }
 
-async function request(path,options={}){
-  const response=await fetch(API+path,{
-    ...options,
-    credentials:"include",
-    headers:{
-      ...(options.body instanceof FormData
-        ?{}
-        :{"Content-Type":"application/json"}),
-      ...(options.headers||{})
+function showError(message) {
+  $("login-error").textContent = message;
+}
+
+function showModal(id) {
+  $(id).classList.add("open");
+}
+
+function closeModal(id) {
+  $(id).classList.remove("open");
+}
+
+async function api(path, options = {}) {
+  const config = {
+    method: options.method || "GET",
+    credentials: "include",
+    headers: { "Accept": "application/json" }
+  };
+
+  if (options.body instanceof FormData) {
+    config.body = options.body;
+  } else if (options.body !== undefined) {
+    config.headers["Content-Type"] = "application/json";
+    config.body = JSON.stringify(options.body);
+  }
+
+  const response = await fetch(API + path, config);
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Invalid server response");
+  }
+
+  if (!response.ok || data.success === false) {
+    if (response.status === 401) {
+      showLogin();
     }
-  });
-
-  const data=await response.json().catch(()=>({}));
-
-  if(!response.ok||data.success===false){
-    throw new Error(
-      data.error||"Request failed ("+response.status+")"
-    );
+    throw new Error(data.error || "Request failed");
   }
 
   return data;
 }
 
-/* GOOGLE LOGIN */
-
-function loginMessage(message){
-  document.getElementById("loginMessage").textContent=message||"";
+function showLogin() {
+  $("admin-app").classList.add("hidden");
+  $("login-screen").classList.remove("hidden");
+  currentUser = null;
 }
 
-function initializeGoogle(){
+function showAdmin(user) {
+  currentUser = user;
+  $("login-screen").classList.add("hidden");
+  $("admin-app").classList.remove("hidden");
+  $("admin-email").textContent = user.email || "Administrator";
+  initializeAdmin();
+}
 
-  if(!window.google?.accounts?.id){
-    setTimeout(initializeGoogle,300);
+async function handleGoogleLogin(response) {
+  try {
+    showError("");
+
+    const result = await api("/api/auth/google", {
+      method: "POST",
+      body: { credential: response.credential }
+    });
+
+    showAdmin(result.user || {});
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+function initializeGoogleLogin() {
+  if (!window.google || !google.accounts || !google.accounts.id) {
+    setTimeout(initializeGoogleLogin, 500);
     return;
   }
 
   google.accounts.id.initialize({
-    client_id:GOOGLE_CLIENT_ID,
-    callback:handleGoogleLogin
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleLogin
   });
 
-  google.accounts.id.renderButton(
-    document.getElementById("googleButton"),
-    {
-      theme:"filled_blue",
-      size:"large",
-      shape:"rectangular",
-      text:"signin_with",
-      width:280
-    }
-  );
+  google.accounts.id.renderButton($("google-login"), {
+    theme: "outline",
+    size: "large",
+    shape: "rectangular",
+    text: "signin_with",
+    width: 280
+  });
 }
 
-async function handleGoogleLogin(response){
-
-  loginMessage("Checking administrator account...");
-
-  try{
-
-    await request("/api/auth/google",{
-      method:"POST",
-      body:JSON.stringify({
-        credential:response.credential
-      })
-    });
-
-    await checkLogin();
-
-  }catch(error){
-
-    loginMessage(error.message);
-
+async function checkSession() {
+  try {
+    const result = await api("/api/auth/me");
+    showAdmin(result.user || {});
+  } catch (_) {
+    showLogin();
+    initializeGoogleLogin();
   }
 }
 
-async function checkLogin(){
+/* NAVIGATION */
 
-  try{
+const pageNames = {
+  dashboard:"Dashboard",
+  content:"Activities & Content",
+  settings:"Website Settings",
+  messages:"Messages",
+  donations:"Donations",
+  beneficiaries:"Beneficiaries",
+  assistance:"Assistance Records"
+};
 
-    const data=await request("/api/auth/me");
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.querySelectorAll(".nav-btn[data-page]").forEach(btn => btn.classList.remove("active"));
 
-    document.getElementById("loginScreen").classList.add("hidden");
+  $("page-" + name).classList.add("active");
 
-    document.getElementById("dashboard").classList.remove("hidden");
+  const button = document.querySelector('[data-page="' + name + '"]');
+  if (button) button.classList.add("active");
 
-    document.getElementById("adminEmail").textContent=
-      data.user?.email||"Administrator";
+  $("page-title").textContent = pageNames[name] || "Dashboard";
 
-    closeMenu();
+  if (name === "dashboard") refreshDashboard();
+  if (name === "content") loadContent();
+  if (name === "settings") loadSettings();
+  if (name === "messages") loadMessages();
+  if (name === "donations") loadDonations();
+  if (name === "beneficiaries") loadBeneficiaries();
+  if (name === "assistance") loadAssistance();
+}
 
-    showPage("overview");
+document.querySelectorAll(".nav-btn[data-page]").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+});
 
-    await initializeDashboard();
+/* INITIALIZATION */
 
-  }catch{
+async function initializeAdmin() {
+  await loadMinistryTypes();
+  await refreshDashboard();
+}
 
-    document.getElementById("loginScreen").classList.remove("hidden");
+async function loadMinistryTypes() {
+  try {
+    const result = await api("/api/ministry-types");
+    ministryTypes = result.types || [];
 
-    document.getElementById("dashboard").classList.add("hidden");
+    const options = ministryTypes.map(item =>
+      `<option value="${escapeHTML(item.type)}">${escapeHTML(item.title)}</option>`
+    ).join("");
 
+    $("item-type").innerHTML = options;
+    $("content-filter").innerHTML =
+      '<option value="">All Ministries</option>' + options;
+  } catch (error) {
+    toast("Could not load ministry categories: " + error.message);
+  }
+}
+
+/* DASHBOARD */
+
+async function refreshDashboard() {
+  try {
+    const result = await api("/api/admin/stats");
+    const s = result.stats || {};
+
+    $("stat-content").textContent = s.content ?? 0;
+    $("stat-donations").textContent = s.donations ?? 0;
+    $("stat-amount").textContent =
+      Number(s.donationAmount || 0).toLocaleString("en", {
+        maximumFractionDigits: 2
+      });
+    $("stat-messages").textContent = s.unreadMessages ?? 0;
+  } catch (error) {
+    toast("Dashboard: " + error.message);
+  }
+}
+
+/* CONTENT MANAGEMENT */
+
+async function loadContent() {
+  try {
+    const type = $("content-filter").value;
+    const query = type
+      ? "?admin=1&type=" + encodeURIComponent(type)
+      : "?admin=1";
+
+    const result = await api("/api/items" + query);
+    allItems = result.items || [];
+    renderContentTable(allItems);
+  } catch (error) {
+    $("content-table").innerHTML =
+      `<tr><td colspan="6" class="empty">${escapeHTML(error.message)}</td></tr>`;
+  }
+}
+
+function renderContentTable(items) {
+  if (!items.length) {
+    $("content-table").innerHTML =
+      '<tr><td colspan="6" class="empty">No content found.</td></tr>';
+    return;
+  }
+
+  $("content-table").innerHTML = items.map(item => {
+    const type = ministryTypes.find(t => t.type === item.type);
+    const category = type ? type.title : item.type;
+    const image = item.image_url
+      ? (item.image_url.startsWith("http") ? item.image_url : API + item.image_url)
+      : "";
+
+    return `
+      <tr data-search="${escapeHTML((item.title || "").toLowerCase())}">
+        <td>${image
+          ? `<img class="thumb" src="${escapeHTML(image)}" alt="">`
+          : "—"}</td>
+        <td><strong>${escapeHTML(item.title)}</strong></td>
+        <td>${escapeHTML(category)}</td>
+        <td><span class="status ${escapeHTML(item.status)}">${escapeHTML(item.status)}</span></td>
+        <td>${escapeHTML(item.created_at || "")}</td>
+        <td>
+          <button class="btn btn-light btn-small" onclick="editItem(${Number(item.id)})">Edit</button>
+          <button class="btn btn-danger btn-small" onclick="deleteItem(${Number(item.id)})">Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function filterContentTable() {
+  const search = $("content-search").value.toLowerCase();
+  const filtered = allItems.filter(item =>
+    String(item.title || "").toLowerCase().includes(search)
+  );
+  renderContentTable(filtered);
+}
+
+function openItemModal(item = null) {
+  $("item-modal-title").textContent = item ? "Edit Activity" : "Add Activity";
+  $("item-id").value = item?.id || "";
+  $("item-type").value = item?.type || ministryTypes[0]?.type || "";
+  $("item-title").value = item?.title || "";
+  $("item-description").value = item?.description || "";
+  $("item-content").value = item?.content || "";
+  $("item-status").value = item?.status || "published";
+  $("item-image-url").value = item?.image_url || "";
+  $("item-image-file").value = "";
+
+  const image = item?.image_url
+    ? (item.image_url.startsWith("http") ? item.image_url : API + item.image_url)
+    : "";
+
+  $("item-image-preview").src = image;
+  $("item-image-preview").classList.toggle("hidden", !image);
+
+  showModal("item-modal");
+}
+
+function editItem(id) {
+  const item = allItems.find(x => Number(x.id) === Number(id));
+  if (item) openItemModal(item);
+}
+
+async function uploadItemImage() {
+  const file = $("item-image-file").files[0];
+  if (!file) return $("item-image-url").value.trim();
+
+  const form = new FormData();
+  form.append("file", file);
+
+  const result = await api("/api/admin/upload", {
+    method: "POST",
+    body: form
+  });
+
+  if (!result.url) throw new Error("Upload did not return an image URL");
+
+  return API + result.url;
+}
+
+async function saveItem() {
+  const id = $("item-id").value;
+  const title = $("item-title").value.trim();
+  const type = $("item-type").value;
+
+  if (!title || !type) {
+    toast("Please enter a title and choose a ministry category.");
+    return;
+  }
+
+  try {
+    const imageUrl = await uploadItemImage();
+
+    const payload = {
+      type,
+      title,
+      description: $("item-description").value,
+      content: $("item-content").value,
+      image_url: imageUrl,
+      status: $("item-status").value,
+      metadata: {}
+    };
+
+    if (id) {
+      await api("/api/items/" + encodeURIComponent(id), {
+        method: "PUT",
+        body: payload
+      });
+    } else {
+      await api("/api/items", {
+        method: "POST",
+        body: payload
+      });
+    }
+
+    closeModal("item-modal");
+    toast("Content saved successfully.");
+    await loadContent();
+    await refreshDashboard();
+  } catch (error) {
+    toast("Could not save content: " + error.message);
+  }
+}
+
+async function deleteItem(id) {
+  if (!confirm("Delete this content permanently?")) return;
+
+  try {
+    await api("/api/items/" + encodeURIComponent(id), {
+      method: "DELETE"
+    });
+    toast("Content deleted.");
+    await loadContent();
+    await refreshDashboard();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+/* WEBSITE SETTINGS */
+
+const SETTING_KEYS = [
+  "ministry_name","description","contact_email","contact_phone","whatsapp",
+  "address","facebook","youtube","bank_enabled","bank_name",
+  "bank_account_name","bank_account_number","bank_branch","bank_swift",
+  "bank_currency","payment_enabled","payment_link","payment_link_label",
+  "payhere_enabled","payhere_merchant_id","payhere_mode"
+];
+
+async function loadSettings() {
+  try {
+    const result = await api("/api/admin/settings");
+    allSettings = result.settings || {};
+
+    SETTING_KEYS.forEach(key => {
+      const el = $("s-" + key);
+      if (el) el.value = allSettings[key] ?? "";
+    });
+  } catch (error) {
+    toast("Settings: " + error.message);
+  }
+}
+
+async function saveAllSettings() {
+  try {
+    for (const key of SETTING_KEYS) {
+      const el = $("s-" + key);
+      if (!el) continue;
+
+      await api("/api/admin/settings", {
+        method: "POST",
+        body: {
+          key,
+          value: el.value
+        }
+      });
+    }
+
+    toast("Website settings saved successfully.");
+  } catch (error) {
+    toast("Settings could not be saved: " + error.message);
+  }
+}
+
+/* MESSAGES */
+
+async function loadMessages() {
+  try {
+    const result = await api("/api/messages");
+    const messages = result.messages || [];
+
+    if (!messages.length) {
+      $("messages-table").innerHTML =
+        '<tr><td colspan="6" class="empty">No messages received.</td></tr>';
+      return;
+    }
+
+    $("messages-table").innerHTML = messages.map(m => `
+      <tr>
+        <td><strong>${escapeHTML(m.name)}</strong></td>
+        <td>${escapeHTML(m.email)}<br>${escapeHTML(m.phone)}</td>
+        <td>${escapeHTML(m.subject)}</td>
+        <td>${escapeHTML(m.message)}</td>
+        <td><span class="status ${escapeHTML(m.status)}">${escapeHTML(m.status)}</span></td>
+        <td>
+          ${m.status === "unread"
+            ? `<button class="btn btn-light btn-small" onclick="markMessageRead(${Number(m.id)})">Mark Read</button>`
+            : ""}
+          <button class="btn btn-danger btn-small" onclick="deleteMessage(${Number(m.id)})">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+  } catch (error) {
+    $("messages-table").innerHTML =
+      `<tr><td colspan="6" class="empty">${escapeHTML(error.message)}</td></tr>`;
+  }
+}
+
+async function markMessageRead(id) {
+  try {
+    await api("/api/messages/" + id, {
+      method: "PATCH",
+      body: { status: "read" }
+    });
+    toast("Message marked as read.");
+    loadMessages();
+    refreshDashboard();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function deleteMessage(id) {
+  if (!confirm("Delete this message?")) return;
+
+  try {
+    await api("/api/messages/" + id, { method: "DELETE" });
+    toast("Message deleted.");
+    loadMessages();
+    refreshDashboard();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+/* DONATIONS */
+
+async function loadDonations() {
+  try {
+    const result = await api("/api/admin/donations");
+    const donations = result.donations || [];
+
+    if (!donations.length) {
+      $("donations-table").innerHTML =
+        '<tr><td colspan="7" class="empty">No donation records found.</td></tr>';
+      return;
+    }
+
+    $("donations-table").innerHTML = donations.map(d => `
+      <tr>
+        <td>${escapeHTML(d.donation_date)}</td>
+        <td>${escapeHTML(d.donor_name)}</td>
+        <td>${escapeHTML(d.donor_email)}</td>
+        <td><strong>${escapeHTML(d.currency)} ${Number(d.amount || 0).toLocaleString()}</strong></td>
+        <td>${escapeHTML(d.project)}</td>
+        <td>${escapeHTML(d.reference)}</td>
+        <td><button class="btn btn-danger btn-small" onclick="deleteDonation(${Number(d.id)})">Delete</button></td>
+      </tr>
+    `).join("");
+  } catch (error) {
+    $("donations-table").innerHTML =
+      `<tr><td colspan="7" class="empty">${escapeHTML(error.message)}</td></tr>`;
+  }
+}
+
+async function deleteDonation(id) {
+  if (!confirm("Delete this donation record?")) return;
+
+  try {
+    await api("/api/admin/donations?id=" + encodeURIComponent(id), {
+      method: "DELETE"
+    });
+    toast("Donation record deleted.");
+    loadDonations();
+    refreshDashboard();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+/* BENEFICIARIES */
+
+async function loadBeneficiaries() {
+  try {
+    const result = await api("/api/beneficiaries");
+    allBeneficiaries = result.beneficiaries || [];
+
+    renderBeneficiaries();
+    updateBeneficiaryOptions();
+  } catch (error) {
+    $("beneficiaries-table").innerHTML =
+      `<tr><td colspan="6" class="empty">${escapeHTML(error.message)}</td></tr>`;
+  }
+}
+
+function renderBeneficiaries() {
+  if (!allBeneficiaries.length) {
+    $("beneficiaries-table").innerHTML =
+      '<tr><td colspan="6" class="empty">No beneficiaries found.</td></tr>';
+    return;
+  }
+
+  $("beneficiaries-table").innerHTML = allBeneficiaries.map(b => `
+    <tr>
+      <td><strong>${escapeHTML(b.name)}</strong></td>
+      <td>${escapeHTML(b.location)}</td>
+      <td>${escapeHTML(b.phone)}</td>
+      <td>${escapeHTML(b.category)}</td>
+      <td><span class="status ${escapeHTML(b.status)}">${escapeHTML(b.status)}</span></td>
+      <td>
+        <button class="btn btn-light btn-small" onclick="editBeneficiary(${Number(b.id)})">Edit</button>
+        <button class="btn btn-danger btn-small" onclick="deleteBeneficiary(${Number(b.id)})">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+function updateBeneficiaryOptions() {
+  $("a-beneficiary").innerHTML =
+    '<option value="">Not specified</option>' +
+    allBeneficiaries.map(b =>
+      `<option value="${Number(b.id)}">${escapeHTML(b.name)}</option>`
+    ).join("");
+}
+
+function openBeneficiaryModal(item = null) {
+  $("beneficiary-modal-title").textContent = item ? "Edit Beneficiary" : "Add Beneficiary";
+  $("beneficiary-id").value = item?.id || "";
+  $("b-name").value = item?.name || "";
+  $("b-location").value = item?.location || "";
+  $("b-phone").value = item?.phone || "";
+  $("b-category").value = item?.category || "";
+  $("b-status").value = item?.status || "active";
+  $("b-notes").value = item?.notes || "";
+  showModal("beneficiary-modal");
+}
+
+function editBeneficiary(id) {
+  const item = allBeneficiaries.find(b => Number(b.id) === Number(id));
+  if (item) openBeneficiaryModal(item);
+}
+
+async function saveBeneficiary() {
+  const id = $("beneficiary-id").value;
+  const payload = {
+    name: $("b-name").value.trim(),
+    location: $("b-location").value,
+    phone: $("b-phone").value,
+    category: $("b-category").value,
+    status: $("b-status").value,
+    notes: $("b-notes").value
+  };
+
+  if (!payload.name) {
+    toast("Beneficiary name is required.");
+    return;
+  }
+
+  try {
+    await api(id ? "/api/beneficiaries/" + id : "/api/beneficiaries", {
+      method: id ? "PUT" : "POST",
+      body: payload
+    });
+
+    closeModal("beneficiary-modal");
+    toast("Beneficiary saved.");
+    await loadBeneficiaries();
+    await refreshDashboard();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function deleteBeneficiary(id) {
+  if (!confirm("Delete this beneficiary and their assistance records?")) return;
+
+  try {
+    await api("/api/beneficiaries/" + id, { method: "DELETE" });
+    toast("Beneficiary deleted.");
+    await loadBeneficiaries();
+    await loadAssistance();
+    await refreshDashboard();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+/* ASSISTANCE RECORDS */
+
+function openAssistanceModal() {
+  $("a-type").value = "";
+  $("a-amount").value = "";
+  $("a-currency").value = "LKR";
+  $("a-description").value = "";
+  $("a-date").value = new Date().toISOString().slice(0,10);
+  showModal("assistance-modal");
+}
+
+async function saveAssistance() {
+  const payload = {
+    beneficiary_id: $("a-beneficiary").value || null,
+    assistance_type: $("a-type").value,
+    amount: Number($("a-amount").value || 0),
+    currency: $("a-currency").value || "LKR",
+    description: $("a-description").value,
+    assistance_date: $("a-date").value || new Date().toISOString()
+  };
+
+  try {
+    await api("/api/assistance-records", {
+      method: "POST",
+      body: payload
+    });
+
+    closeModal("assistance-modal");
+    toast("Assistance record saved.");
+    loadAssistance();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function loadAssistance() {
+  try {
+    const result = await api("/api/assistance-records");
+    const records = result.records || [];
+
+    if (!records.length) {
+      $("assistance-table").innerHTML =
+        '<tr><td colspan="5" class="empty">No assistance records found.</td></tr>';
+      return;
+    }
+
+    $("assistance-table").innerHTML = records.map(r => `
+      <tr>
+        <td>${escapeHTML(r.assistance_date)}</td>
+        <td>${escapeHTML(r.beneficiary_name || "Not specified")}</td>
+        <td>${escapeHTML(r.assistance_type)}</td>
+        <td>${escapeHTML(r.description)}</td>
+        <td>${escapeHTML(r.currency)} ${Number(r.amount || 0).toLocaleString()}</td>
+      </tr>
+    `).join("");
+  } catch (error) {
+    $("assistance-table").innerHTML =
+      `<tr><td colspan="5" class="empty">${escapeHTML(error.message)}</td></tr>`;
   }
 }
 
 /* LOGOUT */
 
-async function logout(){
-
-  try{
-    await request("/api/auth/logout",{
-      method:"POST",
-      body:"{}"
-    });
-  }catch{}
-
-  location.reload();
-}
-
-document.getElementById("logoutBtn").addEventListener(
-  "click",
-  logout
-);
-
-/* PAGE NAVIGATION */
-
-const pageTitles={
-  overview:"Dashboard",
-  content:"Content Manager",
-  settings:"Website Settings",
-  donations:"Donation Ledger",
-  messages:"Messages",
-  samaritan:"GOH Samaritan Club"
-};
-
-function showPage(page){
-
-  const validPages=[
-    "overview",
-    "content",
-    "settings",
-    "donations",
-    "messages",
-    "samaritan"
-  ];
-
-  if(!validPages.includes(page)){
-    page="overview";
-  }
-
-  document.querySelectorAll(".page").forEach(el=>{
-    el.classList.remove("active");
-  });
-
-  document.getElementById("page-"+page)?.classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(el=>{
-    el.classList.toggle(
-      "active",
-      el.dataset.page===page
-    );
-  });
-
-  document.getElementById("pageTitle").textContent=
-    pageTitles[page]||"Dashboard";
-
-  closeMenu();
-
-  if(page==="messages")loadMessages();
-
-  if(page==="donations")loadDonations();
-
-  if(page==="samaritan")loadSamaritan();
-
-  if(page==="content")loadItems();
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-}
-
-document.querySelectorAll(".nav button").forEach(button=>{
-
-  button.addEventListener("click",()=>{
-    showPage(button.dataset.page);
-  });
-
+$("logout-btn").addEventListener("click", async () => {
+  try {
+    await api("/api/auth/logout", { method: "POST" });
+  } catch (_) {}
+  showLogin();
+  initializeGoogleLogin();
 });
 
-/* INITIALIZE DASHBOARD */
-
-async function initializeDashboard(){
-
-  await Promise.allSettled([
-    loadTypes(),
-    loadSettings(),
-    loadStats(),
-    loadItems(),
-    loadDonations(),
-    loadMessages(),
-    loadSamaritan()
-  ]);
-
-}
-
-/* MINISTRY TYPES */
-
-async function loadTypes(){
-
-  const data=await request("/api/ministry-types");
-
-  ministryTypes=data.types||[];
-
-  const options=ministryTypes.map(t=>
-    `<option value="${escapeHTML(t.type)}">${escapeHTML(t.title)}</option>`
-  ).join("");
-
-  document.getElementById("itemType").innerHTML=options;
-
-  document.getElementById("contentFilter").innerHTML=
-    `<option value="">All Ministry Types</option>`+options;
-
-}
-
-/* DASHBOARD STATS */
-
-async function loadStats(){
-
-  try{
-
-    const data=await request("/api/admin/stats");
-
-    const s=data.stats||{};
-
-    document.getElementById("statContent").textContent=
-      s.content??0;
-
-    document.getElementById("statDonations").textContent=
-      s.donations??0;
-
-    document.getElementById("statAmount").textContent=
-      "LKR "+Number(s.donationAmount||0).toLocaleString();
-
-    document.getElementById("statMessages").textContent=
-      s.unreadMessages??0;
-
-  }catch(error){
-
-    console.error(error);
-
-  }
-}
-
-/* CONTENT MANAGER */
-
-function imagesFor(item){
-
-  const images=Array.isArray(item.metadata?.images)
-    ?item.metadata.images
-    :[];
-
-  const all=[...images];
-
-  if(item.image_url&&!all.includes(item.image_url)){
-    all.unshift(item.image_url);
-  }
-
-  return all.filter(Boolean);
-}
-
-async function loadItems(){
-
-  try{
-
-    const type=document.getElementById("contentFilter").value;
-
-    const query="?admin=1"+
-      (type?"&type="+encodeURIComponent(type):"");
-
-    const data=await request("/api/items"+query);
-
-    items=data.items||[];
-
-    const tbody=document.getElementById("itemsTable");
-
-    if(!items.length){
-
-      tbody.innerHTML=
-        '<tr><td colspan="5">No content has been added yet.</td></tr>';
-
-      return;
-    }
-
-    tbody.innerHTML=items.map(item=>{
-
-      const count=imagesFor(item).length;
-
-      return `
-        <tr>
-
-          <td>
-            <strong>${escapeHTML(item.title)}</strong>
-            <br>
-            <span class="small">#${item.id}</span>
-          </td>
-
-          <td>${escapeHTML(item.type)}</td>
-
-          <td>
-            <span class="pill ${item.status==="published"?"green":"red"}">
-              ${escapeHTML(item.status)}
-            </span>
-          </td>
-
-          <td>${count}</td>
-
-          <td>
-
-            <button class="btn btn-blue"
-                    onclick="editItem(${item.id})">
-              Edit
-            </button>
-
-            <button class="btn btn-red"
-                    onclick="deleteItem(${item.id})">
-              Delete
-            </button>
-
-          </td>
-
-        </tr>
-      `;
-
-    }).join("");
-
-  }catch(error){
-
-    document.getElementById("itemsTable").innerHTML=
-      `<tr><td colspan="5">${escapeHTML(error.message)}</td></tr>`;
-
-  }
-}
-
-document.getElementById("contentFilter").addEventListener(
-  "change",
-  loadItems
-);
-
-/* IMAGE PREVIEW */
-
-function renderImagePreview(){
-
-  document.getElementById("imagePreview").innerHTML=
-    currentImages.map((src,index)=>`
-
-      <div>
-
-        <img src="${escapeHTML(mediaURL(src))}"
-             alt="Content image ${index+1}">
-
-        <button type="button"
-                class="btn btn-red"
-                style="padding:5px 8px;margin-top:5px"
-                onclick="removeImage(${index})">
-          Remove
-        </button>
-
-      </div>
-
-    `).join("");
-
-}
-
-function removeImage(index){
-
-  currentImages.splice(index,1);
-
-  renderImagePreview();
-
-}
-
-/* MULTIPLE IMAGE UPLOAD */
-
-document.getElementById("itemImages").addEventListener(
-  "change",
-  async event=>{
-
-    const files=Array.from(event.target.files||[]);
-
-    const status=document.getElementById("itemStatusText");
-
-    if(!files.length)return;
-
-    const input=event.target;
-
-    input.disabled=true;
-
-    status.textContent="Uploading "+files.length+" image(s)...";
-
-    try{
-
-      for(const file of files){
-
-        if(!file.type.startsWith("image/")){
-          throw new Error(file.name+" is not an image.");
-        }
-
-        if(file.size>10*1024*1024){
-          throw new Error(file.name+" is larger than 10 MB.");
-        }
-
-        const form=new FormData();
-
-        form.append("file",file);
-
-        const result=await request("/api/admin/upload",{
-          method:"POST",
-          body:form
-        });
-
-        currentImages.push(result.url);
-
-        renderImagePreview();
-
-      }
-
-      status.textContent="Images uploaded successfully.";
-
-    }catch(error){
-
-      status.textContent=error.message;
-
-    }finally{
-
-      input.disabled=false;
-
-      input.value="";
-
-    }
-
-  }
-);
-
-/* SAVE CONTENT */
-
-document.getElementById("itemForm").addEventListener(
-  "submit",
-  async event=>{
-
-    event.preventDefault();
-
-    const button=document.getElementById("saveItemBtn");
-
-    const status=document.getElementById("itemStatusText");
-
-    button.disabled=true;
-
-    status.textContent="Saving content...";
-
-    const body={
-
-      type:document.getElementById("itemType").value,
-
-      title:document.getElementById("itemTitle").value.trim(),
-
-      description:document.getElementById("itemDescription").value.trim(),
-
-      content:document.getElementById("itemContent").value.trim(),
-
-      image_url:currentImages[0]||"",
-
-      metadata:{
-        images:currentImages
-      },
-
-      status:document.getElementById("itemStatus").value
-
-    };
-
-    const id=document.getElementById("itemId").value;
-
-    try{
-
-      await request(
-        id?"/api/items/"+id:"/api/items",
-        {
-          method:id?"PUT":"POST",
-          body:JSON.stringify(body)
-        }
-      );
-
-      status.textContent="Content saved successfully.";
-
-      resetItemForm();
-
-      await loadItems();
-
-      await loadStats();
-
-    }catch(error){
-
-      status.textContent=error.message;
-
-    }finally{
-
-      button.disabled=false;
-
-    }
-
-  }
-);
-
-/* EDIT CONTENT */
-
-function editItem(id){
-
-  const item=items.find(
-    x=>Number(x.id)===Number(id)
-  );
-
-  if(!item)return;
-
-  document.getElementById("itemId").value=item.id;
-
-  document.getElementById("itemType").value=item.type;
-
-  document.getElementById("itemTitle").value=item.title||"";
-
-  document.getElementById("itemDescription").value=
-    item.description||"";
-
-  document.getElementById("itemContent").value=
-    item.content||"";
-
-  document.getElementById("itemStatus").value=
-    item.status||"published";
-
-  currentImages=imagesFor(item);
-
-  renderImagePreview();
-
-  document.getElementById("itemFormTitle").textContent=
-    "Edit Ministry Content";
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
-}
-
-/* DELETE CONTENT */
-
-async function deleteItem(id){
-
-  if(!confirm("Delete this content permanently?"))return;
-
-  try{
-
-    await request("/api/items/"+id,{
-      method:"DELETE"
-    });
-
-    await loadItems();
-
-    await loadStats();
-
-  }catch(error){
-
-    alert(error.message);
-
-  }
-
-}
-
-/* RESET CONTENT FORM */
-
-function resetItemForm(){
-
-  document.getElementById("itemForm").reset();
-
-  document.getElementById("itemId").value="";
-
-  document.getElementById("itemFormTitle").textContent=
-    "Add Ministry Content";
-
-  currentImages=[];
-
-  renderImagePreview();
-
-  document.getElementById("itemStatusText").textContent="";
-
-}
-
-/* WEBSITE SETTINGS */
-
-const settingFields=[
-
-  "ministry_name",
-  "description",
-  "contact_email",
-  "contact_phone",
-  "whatsapp",
-  "address",
-  "facebook",
-  "youtube",
-  "bank_name",
-  "bank_account_name",
-  "bank_account_number",
-  "bank_branch",
-  "bank_swift",
-  "bank_currency",
-  "payment_link",
-  "payment_link_label",
-  "payhere_merchant_id",
-  "payhere_mode"
-
-];
-
-async function loadSettings(){
-
-  const data=await request("/api/admin/settings");
-
-  const s=data.settings||{};
-
-  settingFields.forEach(key=>{
-
-    const el=document.getElementById("s_"+key);
-
-    if(el){
-      el.value=s[key]??"";
-    }
-
-  });
-
-  document.getElementById("s_bank_account_name").value=
-    s.bank_account_name||s.bank_account_holder||"";
-
-  document.getElementById("s_payment_link").value=
-    s.payment_link||s.donation_url||"";
-
-  document.getElementById("s_bank_enabled").checked=
-    s.bank_enabled==="1";
-
-  document.getElementById("s_payment_enabled").checked=
-    (s.payment_enabled||s.donation_link_enabled)==="1";
-
-  document.getElementById("s_payhere_enabled").checked=
-    s.payhere_enabled==="1";
-
-}
-
-/* SAVE WEBSITE SETTINGS */
-
-async function saveSettings(){
-
-  const button=document.getElementById("saveSettingsBtn");
-
-  const status=document.getElementById("settingsStatus");
-
-  const payload={};
-
-  settingFields.forEach(key=>{
-
-    payload[key]=document.getElementById("s_"+key).value;
-
-  });
-
-  payload.bank_enabled=
-    document.getElementById("s_bank_enabled").checked?"1":"0";
-
-  payload.payment_enabled=
-    document.getElementById("s_payment_enabled").checked?"1":"0";
-
-  payload.payhere_enabled=
-    document.getElementById("s_payhere_enabled").checked?"1":"0";
-
-  if(
-    payload.payment_enabled==="1" &&
-    payload.payment_link &&
-    !/^https:\/\//i.test(payload.payment_link)
-  ){
-
-    status.textContent=
-      "Online payment URL must start with https://";
-
-    return;
-
-  }
-
-  if(
-    payload.bank_enabled==="1" &&
-    (
-      !payload.bank_name||
-      !payload.bank_account_name||
-      !payload.bank_account_number
-    )
-  ){
-
-    status.textContent=
-      "Please enter bank name, account holder and account number.";
-
-    return;
-
-  }
-
-  button.disabled=true;
-
-  status.textContent="Saving settings...";
-
-  try{
-
-    // The Worker expects one key/value pair per request.
-
-    for(const [key,value] of Object.entries(payload)){
-
-      await request("/api/admin/settings",{
-        method:"PUT",
-        body:JSON.stringify({
-          key,
-          value:String(value??"")
-        })
-      });
-
-    }
-
-    // Save compatibility aliases for older website versions.
-
-    await request("/api/admin/settings",{
-      method:"PUT",
-      body:JSON.stringify({
-        key:"bank_account_holder",
-        value:payload.bank_account_name
-      })
-    });
-
-    await request("/api/admin/settings",{
-      method:"PUT",
-      body:JSON.stringify({
-        key:"donation_url",
-        value:payload.payment_link
-      })
-    });
-
-    await request("/api/admin/settings",{
-      method:"PUT",
-      body:JSON.stringify({
-        key:"donation_link_enabled",
-        value:payload.payment_enabled
-      })
-    });
-
-    status.textContent=
-      "All website settings saved successfully.";
-
-  }catch(error){
-
-    status.textContent=
-      "Could not save settings: "+error.message;
-
-  }finally{
-
-    button.disabled=false;
-
-  }
-
-}
-
-/* DONATIONS */
-
-async function loadDonations(){
-
-  try{
-
-    const data=await request("/api/admin/donations");
-
-    donations=data.donations||[];
-
-    const tbody=document.getElementById("donationsTable");
-
-    if(!donations.length){
-
-      tbody.innerHTML=
-        '<tr><td colspan="7">No donations recorded yet.</td></tr>';
-
-      return;
-
-    }
-
-    tbody.innerHTML=donations.map(d=>`
-
-      <tr>
-
-        <td>
-          ${escapeHTML((d.donation_date||"").slice(0,10))}
-        </td>
-
-        <td>
-          ${escapeHTML(d.donor_name)}
-        </td>
-
-        <td>
-          ${escapeHTML(d.donor_email)}
-        </td>
-
-        <td>
-          <strong>
-            ${escapeHTML(d.currency)}
-            ${Number(d.amount||0).toLocaleString()}
-          </strong>
-        </td>
-
-        <td>
-          ${escapeHTML(d.project)}
-        </td>
-
-        <td>
-          ${escapeHTML(d.reference)}
-        </td>
-
-        <td>
-          <button class="btn btn-red"
-                  onclick="deleteDonation(${d.id})">
-            Delete
-          </button>
-        </td>
-
-      </tr>
-
-    `).join("");
-
-  }catch(error){
-
-    document.getElementById("donationsTable").innerHTML=
-      `<tr><td colspan="7">${escapeHTML(error.message)}</td></tr>`;
-
-  }
-
-}
-
-/* ADD DONATION */
-
-document.getElementById("donationForm").addEventListener(
-  "submit",
-  async event=>{
-
-    event.preventDefault();
-
-    const status=document.getElementById("donationStatus");
-
-    const button=document.getElementById("donationSaveBtn");
-
-    button.disabled=true;
-
-    const body={
-
-      donor_name:document.getElementById("d_name").value.trim(),
-
-      donor_email:document.getElementById("d_email").value.trim(),
-
-      amount:Number(document.getElementById("d_amount").value),
-
-      currency:document.getElementById("d_currency").value,
-
-      project:document.getElementById("d_project").value.trim(),
-
-      reference:document.getElementById("d_reference").value.trim(),
-
-      donation_date:
-        document.getElementById("d_date").value||
-        new Date().toISOString(),
-
-      notes:document.getElementById("d_notes").value.trim()
-
-    };
-
-    try{
-
-      await request("/api/admin/donations",{
-        method:"POST",
-        body:JSON.stringify(body)
-      });
-
-      event.target.reset();
-
-      status.textContent="Donation record added.";
-
-      await loadDonations();
-
-      await loadStats();
-
-    }catch(error){
-
-      status.textContent=error.message;
-
-    }finally{
-
-      button.disabled=false;
-
-    }
-
-  }
-);
-
-/* DELETE DONATION */
-
-async function deleteDonation(id){
-
-  if(!confirm("Delete this donation record?"))return;
-
-  try{
-
-    await request("/api/admin/donations?id="+id,{
-      method:"DELETE"
-    });
-
-    await loadDonations();
-
-    await loadStats();
-
-  }catch(error){
-
-    alert(error.message);
-
-  }
-
-}
-
-/* EXPORT DONATIONS CSV */
-
-function exportDonations(){
-
-  if(!donations.length){
-
-    alert("There are no donation records to export.");
-
-    return;
-
-  }
-
-  const columns=[
-    "donation_date",
-    "donor_name",
-    "donor_email",
-    "amount",
-    "currency",
-    "project",
-    "reference",
-    "notes"
-  ];
-
-  const csv=[
-
-    columns.join(","),
-
-    ...donations.map(d=>
-      columns.map(key=>
-        '"'+String(d[key]??"").replace(/"/g,'""')+'"'
-      ).join(",")
-    )
-
-  ].join("\n");
-
-  const blob=new Blob(
-    ["\uFEFF"+csv],
-    {type:"text/csv;charset=utf-8"}
-  );
-
-  const url=URL.createObjectURL(blob);
-
-  const a=document.createElement("a");
-
-  a.href=url;
-
-  a.download="GOH-Ministries-Donations.csv";
-
-  a.click();
-
-  URL.revokeObjectURL(url);
-
-}
-
-/* MESSAGES */
-
-async function loadMessages(){
-
-  try{
-
-    const data=await request("/api/messages");
-
-    messages=data.messages||[];
-
-    const target=document.getElementById("messagesList");
-
-    if(!messages.length){
-
-      target.innerHTML=
-        '<p class="muted">No messages received yet.</p>';
-
-      return;
-
-    }
-
-    target.innerHTML=messages.map(m=>`
-
-      <div class="message">
-
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-
-          <strong>${escapeHTML(m.name)}</strong>
-
-          <span class="pill ${m.status==="read"?"green":"red"}">
-            ${escapeHTML(m.status||"unread")}
-          </span>
-
-        </div>
-
-        <div class="small">
-          ${escapeHTML(m.email)}
-          ·
-          ${escapeHTML(m.phone)}
-          ·
-          ${escapeHTML(m.created_at)}
-        </div>
-
-        <h4>
-          ${escapeHTML(m.subject||"No subject")}
-        </h4>
-
-        <p>
-          ${escapeHTML(m.message)}
-        </p>
-
-        <div class="actions">
-
-          ${
-            m.status!=="read"
-            ?`<button class="btn btn-green"
-                      onclick="markMessageRead(${m.id})">
-                Mark Read
-              </button>`
-            :""
-          }
-
-          ${
-            m.email
-            ?`<a class="btn btn-blue"
-                 href="mailto:${escapeHTML(m.email)}">
-                Reply
-              </a>`
-            :""
-          }
-
-          <button class="btn btn-red"
-                  onclick="deleteMessage(${m.id})">
-            Delete
-          </button>
-
-        </div>
-
-      </div>
-
-    `).join("");
-
-  }catch(error){
-
-    document.getElementById("messagesList").textContent=
-      error.message;
-
-  }
-
-}
-
-/* MARK MESSAGE READ */
-
-async function markMessageRead(id){
-
-  try{
-
-    await request("/api/messages/"+id,{
-      method:"PUT",
-      body:JSON.stringify({
-        status:"read"
-      })
-    });
-
-    await loadMessages();
-
-    await loadStats();
-
-  }catch(error){
-
-    alert(error.message);
-
-  }
-
-}
-
-/* DELETE MESSAGE */
-
-async function deleteMessage(id){
-
-  if(!confirm("Delete this message?"))return;
-
-  try{
-
-    await request("/api/messages/"+id,{
-      method:"DELETE"
-    });
-
-    await loadMessages();
-
-    await loadStats();
-
-  }catch(error){
-
-    alert(error.message);
-
-  }
-
-}
-
-/* SAMARITAN CLUB */
-
-async function loadSamaritan(){
-
-  try{
-
-    const data=await request("/api/beneficiaries");
-
-    beneficiaries=data.beneficiaries||[];
-
-    const tbody=document.getElementById("beneficiariesTable");
-
-    const select=document.getElementById("a_beneficiary");
-
-    select.innerHTML=
-      '<option value="">General assistance</option>'+
-      beneficiaries.map(b=>
-        `<option value="${b.id}">${escapeHTML(b.name)}</option>`
-      ).join("");
-
-    tbody.innerHTML=beneficiaries.length
-      ?beneficiaries.map(b=>`
-
-        <tr>
-
-          <td>${escapeHTML(b.name)}</td>
-
-          <td>${escapeHTML(b.location)}</td>
-
-          <td>${escapeHTML(b.phone)}</td>
-
-          <td>${escapeHTML(b.category)}</td>
-
-          <td>
-            <span class="pill ${b.status==="active"?"green":"red"}">
-              ${escapeHTML(b.status)}
-            </span>
-          </td>
-
-          <td>
-            <button class="btn btn-red"
-                    onclick="deleteBeneficiary(${b.id})">
-              Delete
-            </button>
-          </td>
-
-        </tr>
-
-      `).join("")
-      :'<tr><td colspan="6">No beneficiary records yet.</td></tr>';
-
-    const recordData=await request("/api/assistance-records");
-
-    assistanceRecords=recordData.records||[];
-
-    document.getElementById("assistanceTable").innerHTML=
-      assistanceRecords.length
-      ?assistanceRecords.map(r=>`
-
-        <tr>
-
-          <td>
-            ${escapeHTML((r.assistance_date||"").slice(0,10))}
-          </td>
-
-          <td>
-            ${escapeHTML(r.beneficiary_name||"General")}
-          </td>
-
-          <td>
-            ${escapeHTML(r.assistance_type)}
-          </td>
-
-          <td>
-            ${escapeHTML(r.description)}
-          </td>
-
-          <td>
-            ${escapeHTML(r.currency)}
-            ${Number(r.amount||0).toLocaleString()}
-          </td>
-
-        </tr>
-
-      `).join("")
-      :'<tr><td colspan="5">No assistance records yet.</td></tr>';
-
-  }catch(error){
-
-    console.error("Samaritan Club:",error);
-
-  }
-
-}
-
-/* ADD BENEFICIARY */
-
-document.getElementById("beneficiaryForm").addEventListener(
-  "submit",
-  async event=>{
-
-    event.preventDefault();
-
-    const status=document.getElementById("beneficiaryStatus");
-
-    const body={
-
-      name:document.getElementById("b_name").value.trim(),
-
-      location:document.getElementById("b_location").value.trim(),
-
-      phone:document.getElementById("b_phone").value.trim(),
-
-      category:document.getElementById("b_category").value.trim(),
-
-      notes:document.getElementById("b_notes").value.trim()
-
-    };
-
-    try{
-
-      await request("/api/beneficiaries",{
-        method:"POST",
-        body:JSON.stringify(body)
-      });
-
-      event.target.reset();
-
-      status.textContent="Beneficiary added successfully.";
-
-      await loadSamaritan();
-
-      await loadStats();
-
-    }catch(error){
-
-      status.textContent=error.message;
-
-    }
-
-  }
-);
-
-/* DELETE BENEFICIARY */
-
-async function deleteBeneficiary(id){
-
-  if(!confirm("Delete this beneficiary and their assistance records?"))return;
-
-  try{
-
-    await request("/api/beneficiaries/"+id,{
-      method:"DELETE"
-    });
-
-    await loadSamaritan();
-
-    await loadStats();
-
-  }catch(error){
-
-    alert(error.message);
-
-  }
-
-}
-
-/* ADD ASSISTANCE RECORD */
-
-document.getElementById("assistanceForm").addEventListener(
-  "submit",
-  async event=>{
-
-    event.preventDefault();
-
-    const status=document.getElementById("assistanceStatus");
-
-    const body={
-
-      beneficiary_id:
-        document.getElementById("a_beneficiary").value,
-
-      assistance_type:
-        document.getElementById("a_type").value.trim(),
-
-      amount:
-        Number(document.getElementById("a_amount").value||0),
-
-      currency:
-        document.getElementById("a_currency").value,
-
-      assistance_date:
-        document.getElementById("a_date").value||
-        new Date().toISOString(),
-
-      description:
-        document.getElementById("a_description").value.trim()
-
-    };
-
-    try{
-
-      await request("/api/assistance-records",{
-        method:"POST",
-        body:JSON.stringify(body)
-      });
-
-      event.target.reset();
-
-      status.textContent="Assistance record saved.";
-
-      await loadSamaritan();
-
-    }catch(error){
-
-      status.textContent=error.message;
-
-    }
-
-  }
-);
-
-/* DEFAULT DATES */
-
-document.getElementById("d_date").value=
-  new Date().toISOString().slice(0,10);
-
-document.getElementById("a_date").value=
-  new Date().toISOString().slice(0,10);
-
-/* START APPLICATION */
-
-initializeGoogle();
-
-checkLogin();
-
+checkSession();
 </script>
 
 </body>
