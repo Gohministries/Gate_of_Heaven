@@ -1,517 +1,1203 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#091426">
-<meta name="description" content="GOH Ministries — Sharing God's love through children’s ministry, humanitarian support, church construction and community projects.">
-<title>GOH Ministries | Sharing God's Love</title>
+
+<title>GOH Ministries | Gate of Heaven Ministries</title>
+
+<meta name="description" content="Gate of Heaven Ministries — Daily devotional, prayer, Bible teaching, Christian encouragement and ministry resources in English, Tamil and Sinhala.">
+<meta name="theme-color" content="#111827">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png">
 
 <style>
-:root{
-  --bg:#091426;
-  --panel:#12233b;
-  --panel2:#172b46;
-  --gold:#e7b84b;
-  --blue:#2458a6;
-  --text:#f5f7fb;
-  --muted:#aebbd0;
-  --line:rgba(255,255,255,.11);
-  --radius:18px;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:80px;
+}
+
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.65
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+    line-height:1.6;
 }
-a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit}
-.container{width:min(1160px,92%);margin:auto}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(1100px,92%);
+    margin:auto;
+}
+
+/* HEADER */
+
 header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(9,20,38,.96);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #e5e7eb;
+    box-shadow:0 3px 15px #00000008;
 }
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800}
+
+.nav{
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
 .logo{
-  width:44px;height:44px;border-radius:13px;
-  display:grid;place-items:center;background:linear-gradient(135deg,#e7b84b,#a87920);
-  color:#101d35;font-size:23px
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
 }
-.navlinks{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.navlinks a{font-size:14px;color:var(--muted)}
-.navlinks a:hover{color:var(--gold)}
-.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
+
+.logo img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border-radius:10px;
+}
+
+.logo-title{
+    font-size:15px;
+    font-weight:900;
+    color:#111827;
+}
+
+.logo-sub{
+    font-size:9px;
+    color:#6b7280;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.nav-links a{
+    padding:9px 11px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.nav-links a:hover{
+    background:#f1f5f9;
+    color:#4f46e5;
+}
+
+.nav-links .nav-donate{
+    background:#059669;
+    color:#fff;
+}
+
+.nav-links .nav-donate:hover{
+    background:#047857;
+    color:#fff;
+}
+
+.menu{
+    display:none;
+    width:42px;
+    height:42px;
+    border:1px solid #e5e7eb;
+    background:#fff;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu{
+    display:none;
+}
+
+.mobile-menu.show{
+    display:block;
+    position:fixed;
+    top:72px;
+    left:0;
+    right:0;
+    z-index:999;
+    background:#fff;
+    padding:12px 4%;
+    border-bottom:1px solid #e5e7eb;
+    box-shadow:0 12px 25px #0002;
+    max-height:calc(100vh - 72px);
+    overflow-y:auto;
+}
+
+.mobile-menu a{
+    display:block;
+    padding:12px;
+    margin-bottom:3px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.mobile-menu a:hover{
+    background:#f3f4f6;
+}
+
+.mobile-menu .mobile-donate{
+    background:#059669;
+    color:#fff;
+}
+
+/* HERO */
+
 .hero{
-  min-height:570px;display:flex;align-items:center;
-  background:
-  linear-gradient(90deg,rgba(5,13,27,.96),rgba(5,13,27,.72),rgba(5,13,27,.45)),
-  url("https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1800&q=85") center/cover
+    padding:24px 0 14px;
 }
-.hero-content{max-width:720px;padding:90px 0}
-.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:16px 0}
-h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 15px}
-h3{margin:0 0 8px}
-p{color:var(--muted)}
-.hero p{font-size:18px;max-width:650px}
+
+.hero-card{
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 90% 10%,#6366f155,transparent 30%),
+        radial-gradient(circle at 10% 90%,#fbbf2430,transparent 30%),
+        linear-gradient(135deg,#111827,#29364d);
+    color:#fff;
+    border-radius:24px;
+    padding:45px 25px;
+    text-align:center;
+    box-shadow:0 15px 35px #11182722;
+}
+
+.hero-logo{
+    width:75px;
+    height:75px;
+    background:#fff;
+    border-radius:17px;
+    padding:6px;
+    object-fit:contain;
+    margin-bottom:15px;
+}
+
+.label{
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.5px;
+    color:#fbbf24;
+}
+
+.hero h1{
+    font-size:clamp(32px,7vw,52px);
+    line-height:1.12;
+    margin:10px auto 15px;
+    letter-spacing:-1px;
+    max-width:750px;
+}
+
+.hero h1 span{
+    color:#fbbf24;
+}
+
+.hero-text{
+    max-width:650px;
+    margin:auto;
+    color:#d1d5db;
+    font-size:14px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:23px;
+    flex-wrap:wrap;
+}
+
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 20px;border-radius:11px;border:1px solid transparent;
-  background:var(--gold);color:#101d35;font-weight:800;cursor:pointer
+    min-width:165px;
+    min-height:45px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:10px 18px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:900;
+    transition:.2s;
 }
-.btn:hover{filter:brightness(1.08)}
-.btn-outline{background:transparent;border-color:var(--gold);color:var(--gold)}
-.btn-blue{background:var(--blue);color:white}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-section{padding:76px 0}
-.section-head{max-width:720px;margin-bottom:30px}
-.section-head.center{text-align:center;margin-left:auto;margin-right:auto}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:var(--radius);overflow:hidden
+
+.btn:hover{
+    transform:translateY(-2px);
 }
-.card-body{padding:22px}
-.card p{margin:8px 0}
-.card-img{width:100%;height:220px;object-fit:cover;display:block;background:#20334d}
-.placeholder{
-  height:170px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#172b46,#0d1b30);font-size:45px
+
+.primary{
+    background:#fbbf24;
+    color:#111827;
 }
-.tag{display:inline-block;color:var(--gold);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.feature-box{padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-.feature-box li{color:var(--muted);margin:9px 0}
-.dark-section{background:#0d1c31}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:14px}
-.donation-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.info-panel{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-.info-row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.info-row span:first-child{color:var(--muted)}
-.copy-value{overflow-wrap:anywhere;text-align:right}
-form{display:grid;gap:13px}
-input,textarea,select{
-  width:100%;padding:13px 14px;border:1px solid var(--line);
-  border-radius:10px;background:#0b192c;color:white;outline:none
+
+.white{
+    background:#fff;
+    color:#111827;
 }
-input:focus,textarea:focus{border-color:var(--gold)}
-textarea{min-height:130px;resize:vertical}
-.notice{padding:14px;border-radius:10px;background:rgba(231,184,75,.1);color:#f4d991;margin:14px 0}
-.status{font-size:14px;min-height:22px;color:var(--gold)}
-footer{padding:40px 0;background:#06101f;border-top:1px solid var(--line)}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
-.footer-links{display:grid;gap:8px;color:var(--muted);font-size:14px}
-.social{display:flex;gap:12px;flex-wrap:wrap}
-.social a{color:var(--gold)}
-.hidden{display:none!important}
+
+/* TOP CARDS */
+
+.top-cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin-top:12px;
+}
+
+.top-card{
+    min-height:180px;
+    padding:23px;
+    border-radius:18px;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:0 8px 20px #00000012;
+    transition:.2s;
+}
+
+.top-card:hover{
+    transform:translateY(-3px);
+}
+
+.devotional-card{
+    background:linear-gradient(135deg,#7c3aed,#4f46e5);
+}
+
+.donate-card{
+    background:linear-gradient(135deg,#059669,#047857);
+}
+
+.card-icon{
+    font-size:32px;
+}
+
+.top-card h2{
+    font-size:20px;
+    margin-top:6px;
+}
+
+.top-card p{
+    font-size:12px;
+    color:#e5e7eb;
+    margin-top:5px;
+}
+
+.card-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:36px;
+    width:max-content;
+    padding:0 15px;
+    margin-top:15px;
+    background:#fff;
+    color:#111827;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:900;
+    transition:.2s;
+}
+
+.card-btn:hover{
+    background:#fef3c7;
+}
+
+/* SECTIONS */
+
+section{
+    padding:17px 0;
+}
+
+.section-card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 7px 25px #0f172a0a;
+}
+
+.section-head{
+    text-align:center;
+    margin-bottom:23px;
+}
+
+.section-head h2{
+    font-size:27px;
+    margin:7px 0;
+    color:#111827;
+}
+
+.section-head p{
+    font-size:12px;
+    color:#6b7280;
+}
+
+/* RESOURCE CARDS */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+}
+
+.feature-card{
+    min-height:165px;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    transition:.2s;
+}
+
+.feature-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px #0000000c;
+}
+
+.feature-card:nth-child(1){background:#eff6ff;}
+.feature-card:nth-child(2){background:#fefce8;}
+.feature-card:nth-child(3){background:#fdf2f8;}
+.feature-card:nth-child(4){background:#ecfdf5;}
+.feature-card:nth-child(5){background:#fff7ed;}
+.feature-card:nth-child(6){background:#f5f3ff;}
+
+.feature-icon{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.feature-card h3{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.feature-card p{
+    font-size:11px;
+    color:#6b7280;
+}
+
+/* MINISTRY */
+
+.ministry-card{
+    background:
+        radial-gradient(circle at 90% 10%,#6366f133,transparent 30%),
+        linear-gradient(135deg,#111827,#334155);
+    color:#fff;
+}
+
+.ministry-card .label{
+    color:#fbbf24;
+}
+
+.ministry-card h2{
+    font-size:28px;
+    margin:7px 0 12px;
+}
+
+.ministry-card p{
+    font-size:13px;
+    color:#cbd5e1;
+    max-width:750px;
+}
+
+.ministry-btn{
+    display:inline-flex;
+    min-height:42px;
+    align-items:center;
+    justify-content:center;
+    padding:0 17px;
+    margin-top:18px;
+    background:#fbbf24;
+    color:#111827;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:900;
+}
+
+/* LANGUAGE */
+
+.language-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+}
+
+.language-card{
+    padding:22px;
+    text-align:center;
+    border:1px solid #e5e7eb;
+    border-radius:15px;
+    background:#f8fafc;
+    transition:.2s;
+}
+
+.language-card:hover{
+    background:#eef2ff;
+    transform:translateY(-2px);
+}
+
+.language-card .flag{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.language-card strong{
+    display:block;
+    font-size:17px;
+}
+
+.language-card span{
+    font-size:11px;
+    color:#6b7280;
+}
+
+/* CTA */
+
+.cta-card{
+    background:linear-gradient(135deg,#fff7ed,#fff);
+    border:1px solid #fed7aa;
+    border-radius:20px;
+    padding:35px 22px;
+    text-align:center;
+}
+
+.cta-card h2{
+    font-size:27px;
+    margin:7px 0;
+}
+
+.cta-card p{
+    font-size:12px;
+    color:#6b7280;
+    margin-bottom:17px;
+}
+
+.contact-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:0 20px;
+    background:#111827;
+    color:#fff;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:900;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:20px;
+    background:#0b1120;
+    color:#fff;
+    padding:35px 0 20px;
+}
+
+.footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+
+.footer-brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.footer-brand img{
+    width:45px;
+    height:45px;
+    background:#fff;
+    border-radius:9px;
+    padding:3px;
+}
+
+.footer-brand strong{
+    display:block;
+    font-size:15px;
+}
+
+.footer-brand span{
+    display:block;
+    font-size:10px;
+    color:#94a3b8;
+}
+
+.footer-links{
+    display:flex;
+    gap:17px;
+    flex-wrap:wrap;
+}
+
+.footer-links a{
+    font-size:11px;
+    color:#cbd5e1;
+}
+
+.footer-links a:hover{
+    color:#fbbf24;
+}
+
+.copy{
+    text-align:center;
+    border-top:1px solid #ffffff18;
+    margin-top:23px;
+    padding-top:15px;
+    font-size:10px;
+    color:#64748b;
+}
+
+/* WHATSAPP FLOATING BUTTON */
+
+.whatsapp-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:0 19px;
+    background:#25D366;
+    color:#fff;
+    border-radius:50px;
+    font-size:14px;
+    font-weight:900;
+    z-index:9999;
+    box-shadow:0 6px 22px #0003;
+    transition:all .25s ease;
+}
+
+.whatsapp-btn:hover{
+    background:#1ebe5d;
+    transform:translateY(-3px);
+    box-shadow:0 9px 25px #0004;
+}
+
+.whatsapp-btn svg{
+    width:25px;
+    height:25px;
+    fill:currentColor;
+    flex-shrink:0;
+}
+
+.whatsapp-btn span{
+    white-space:nowrap;
+}
+
+/* RESPONSIVE */
+
 @media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .navlinks{display:none;position:absolute;left:0;right:0;top:76px;background:#091426;padding:18px 5%;border-bottom:1px solid var(--line)}
-  .navlinks.open{display:grid;gap:15px}
-  .menu-btn{display:block}
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .card-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
 }
+
 @media(max-width:600px){
-  section{padding:55px 0}
-  .grid,.split,.donation-grid,.footer-grid{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:repeat(2,1fr)}
-  .gallery-grid img{height:160px}
-  .hero{min-height:520px}
-  .hero-content{padding:70px 0}
-  .info-row{display:block}
-  .copy-value{text-align:left}
+
+    .container{
+        width:92%;
+    }
+
+    .nav{
+        min-height:65px;
+    }
+
+    .mobile-menu.show{
+        top:65px;
+        max-height:calc(100vh - 65px);
+    }
+
+    .hero{
+        padding-top:15px;
+    }
+
+    .hero-card{
+        padding:32px 18px;
+        border-radius:18px;
+    }
+
+    .hero-logo{
+        width:65px;
+        height:65px;
+    }
+
+    .hero-text{
+        font-size:12px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .top-cards{
+        grid-template-columns:1fr;
+    }
+
+    .top-card{
+        min-height:165px;
+    }
+
+    .section-card{
+        padding:21px 16px;
+    }
+
+    .section-head h2{
+        font-size:23px;
+    }
+
+    .card-grid,
+    .language-grid{
+        grid-template-columns:1fr;
+    }
+
+    .feature-card{
+        min-height:130px;
+    }
+
+    .footer{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .footer-brand{
+        justify-content:center;
+    }
+
+    .footer-links{
+        justify-content:center;
+        gap:13px;
+    }
+
+    .whatsapp-btn{
+        right:14px;
+        bottom:14px;
+        min-height:52px;
+        padding:0 16px;
+        font-size:13px;
+    }
 }
+
+@media(max-width:350px){
+
+    .whatsapp-btn{
+        min-height:48px;
+        padding:0 13px;
+        font-size:12px;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
+
 <header>
-  <div class="container nav">
-    <a class="brand" href="#home">
-      <span class="logo">✝</span>
-      <span id="brandName">GOH Ministries</span>
-    </a>
-    <nav class="navlinks" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#ministries">Ministries</a>
-      <a href="#projects">Projects</a>
-      <a href="#samaritan">Samaritan Club</a>
-      <a href="#donate">Donate</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" type="button">☰ Menu</button>
-  </div>
+<div class="container nav">
+
+<a href="index.html" class="logo">
+    <img
+        src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
+        alt="GOH Ministries">
+
+    <div>
+        <div class="logo-title">GOH Ministries</div>
+        <div class="logo-sub">Gate of Heaven Ministries</div>
+    </div>
+</a>
+
+<nav class="nav-links">
+    <a href="#devotional">📖 Devotional</a>
+    <a href="#ministry">⛪ Ministry</a>
+    <a href="about.html">ℹ️ About</a>
+    <a href="contact.html">💬 Contact</a>
+    <a href="donate.html" class="nav-donate">❤️ Donate</a>
+</nav>
+
+<button
+    class="menu"
+    id="menuBtn"
+    aria-label="Open menu"
+    aria-expanded="false">
+    ☰
+</button>
+
+</div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <div class="eyebrow">Faith • Love • Service</div>
-    <h1>Sharing God's Love.<br><span style="color:var(--gold)">Changing Lives.</span></h1>
-    <p id="heroDescription">Serving communities through children's ministry, humanitarian support, church construction and practical expressions of God's love.</p>
-    <div class="actions">
-      <a class="btn" href="#ministries">Explore Our Ministries</a>
-      <a class="btn btn-outline" href="#donate">Support Our Work</a>
-    </div>
-  </div>
+
+<!-- MOBILE MENU -->
+
+<nav class="mobile-menu" id="mobileMenu">
+    <a href="#devotional">📖 Daily Devotional</a>
+    <a href="#ministry">⛪ Our Ministry</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">💬 Contact Us</a>
+    <a href="donate.html" class="mobile-donate">❤️ Donate</a>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="container">
+
+<div class="hero-card">
+
+<img
+    class="hero-logo"
+    src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
+    alt="Gate of Heaven Ministries">
+
+<div class="label">
+GATE OF HEAVEN MINISTRIES
+</div>
+
+<h1>
+Grow in Faith.<br>
+<span>Walk With Christ.</span>
+</h1>
+
+<p class="hero-text">
+Daily biblical encouragement, prayer, Bible teaching
+and Christian ministry resources to help you grow
+in God's Word.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#devotional" class="btn primary">
+📖 Today's Devotional
+</a>
+
+<a href="#ministry" class="btn white">
+⛪ Our Ministry
+</a>
+
+</div>
+</div>
+</div>
 </section>
 
-<section id="about">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">Welcome to GOH Ministries</div>
-      <h2>Faith expressed through love and service</h2>
-      <p id="aboutDescription">GOH Ministries is committed to sharing God's love through practical care, Christian ministry, community support and projects that bring hope to people.</p>
-      <p>We believe every person deserves dignity, compassion, encouragement and the opportunity to experience hope.</p>
-      <a href="#contact" class="btn btn-outline">Connect With Us</a>
-    </div>
-    <div class="feature-box">
-      <h3>✝ Our Mission</h3>
-      <p>To share God's love through faith, compassion, service and practical support.</p>
-      <ul>
-        <li>Encouraging and supporting children and families</li>
-        <li>Helping people facing difficult circumstances</li>
-        <li>Supporting church construction and ministry projects</li>
-        <li>Building stronger and caring communities</li>
-      </ul>
-    </div>
-  </div>
+
+<!-- TWO MAIN CARDS -->
+
+<section>
+<div class="container">
+
+<div class="top-cards">
+
+<div class="top-card devotional-card">
+
+<div>
+    <div class="card-icon">📖</div>
+
+    <h2>Today's Message & Prayer</h2>
+
+    <p>
+    Daily biblical encouragement and prayer
+    in English, Tamil and Sinhala.
+    </p>
+</div>
+
+<a href="devotional.html" class="card-btn">
+Read Today's Devotional →
+</a>
+
+</div>
+
+
+<div class="top-card donate-card">
+
+<div>
+    <div class="card-icon">❤️</div>
+
+    <h2>Support Our Ministry</h2>
+
+    <p>
+    Help us continue sharing God's Word
+    and serving people.
+    </p>
+</div>
+
+<a href="donate.html" class="card-btn">
+Support Us →
+</a>
+
+</div>
+
+</div>
+</div>
 </section>
 
-<section class="dark-section" id="ministries">
-  <div class="container">
-    <div class="section-head center">
-      <div class="eyebrow">What We Do</div>
-      <h2>Our Ministries</h2>
-      <p>Discover the different areas of ministry and service.</p>
-    </div>
-    <div class="grid" id="ministryCards">
-      <article class="card"><div class="placeholder">👧</div><div class="card-body"><h3>Children's Ministry</h3><p>Supporting and encouraging children through care, learning and faith.</p></div></article>
-      <article class="card"><div class="placeholder">🤝</div><div class="card-body"><h3>Humanitarian Assistance</h3><p>Practical support for individuals and families in need.</p></div></article>
-      <article class="card"><div class="placeholder">⛪</div><div class="card-body"><h3>Church Construction</h3><p>Supporting places of worship and community ministry.</p></div></article>
-    </div>
-  </div>
+
+<!-- DEVOTIONAL -->
+
+<section id="devotional">
+<div class="container">
+
+<div class="section-card">
+
+<div class="section-head">
+
+<div class="label">DAILY DEVOTIONAL</div>
+
+<h2>Today's Word & Prayer</h2>
+
+<p>
+One devotional page can serve all three languages.
+</p>
+
+</div>
+
+<div class="language-grid">
+
+<a class="language-card" href="devotional.html?lang=en">
+    <div class="flag">🇬🇧</div>
+    <strong>English</strong>
+    <span>Read today's devotional</span>
+</a>
+
+<a class="language-card" href="devotional.html?lang=ta">
+    <div class="flag">🇱🇰</div>
+    <strong>தமிழ்</strong>
+    <span>இன்றைய தியானம்</span>
+</a>
+
+<a class="language-card" href="devotional.html?lang=si">
+    <div class="flag">🇱🇰</div>
+    <strong>සිංහල</strong>
+    <span>අද දින භක්තිමත් පණිවිඩය</span>
+</a>
+
+</div>
+</div>
+</div>
 </section>
 
-<section id="projects">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Our Work</div>
-      <h2>Projects, Activities and Updates</h2>
-      <p>Follow the work and activities of GOH Ministries.</p>
-    </div>
-    <div class="grid" id="projectCards">
-      <p>Loading ministry updates...</p>
-    </div>
-  </div>
+
+<!-- RESOURCES -->
+
+<section>
+<div class="container">
+
+<div class="section-card">
+
+<div class="section-head">
+
+<div class="label">MINISTRY RESOURCES</div>
+
+<h2>Resources for Your Faith Journey</h2>
+
+<p>
+Biblical resources to encourage and strengthen believers.
+</p>
+
+</div>
+
+<div class="card-grid">
+
+<div class="feature-card">
+    <div class="feature-icon">📖</div>
+    <h3>Bible Teaching</h3>
+    <p>Learn God's Word through biblical teaching and study.</p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">🙏</div>
+    <h3>Prayer</h3>
+    <p>Grow in prayer and seek God's presence each day.</p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">❤️</div>
+    <h3>Encouragement</h3>
+    <p>Find hope and encouragement through Scripture.</p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">🌍</div>
+    <h3>Evangelism</h3>
+    <p>Share the Gospel and the hope of Jesus Christ.</p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">🤝</div>
+    <h3>Discipleship</h3>
+    <p>Grow as a faithful follower of Jesus Christ.</p>
+</div>
+
+<div class="feature-card">
+    <div class="feature-icon">⛪</div>
+    <h3>Christian Service</h3>
+    <p>Serve God and people with faith, love and integrity.</p>
+</div>
+
+</div>
+</div>
+</div>
 </section>
 
-<section class="dark-section" id="samaritan">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">GOH Samaritan Club</div>
-      <h2>Compassion in action</h2>
-      <p>The GOH Samaritan Club supports people and families who need practical assistance. Through generosity and community partnership, we aim to bring encouragement and hope.</p>
-      <p>Support may include essential items, family assistance and other humanitarian needs.</p>
-      <a href="#donate" class="btn">Support the Samaritan Club</a>
-    </div>
-    <div class="feature-box">
-      <div style="font-size:48px">🤝</div>
-      <h3>Helping people in need</h3>
-      <p>Every act of kindness can make a meaningful difference in someone's life.</p>
-      <a href="#contact" class="btn btn-outline">Ask About Assistance</a>
-    </div>
-  </div>
+
+<!-- MINISTRY -->
+
+<section id="ministry">
+<div class="container">
+
+<div class="section-card ministry-card">
+
+<div class="label">
+GATE OF HEAVEN MINISTRIES
+</div>
+
+<h2>About Our Ministry</h2>
+
+<p>
+Gate of Heaven Ministries exists to proclaim the Gospel
+of Jesus Christ, teach God's Word, encourage believers
+and serve people with Christian love.
+</p>
+
+<a href="about.html" class="ministry-btn">
+Learn About Our Ministry →
+</a>
+
+</div>
+</div>
 </section>
 
-<section id="gallerySection" class="hidden">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Moments and Memories</div>
-      <h2>Photo Gallery</h2>
-    </div>
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </div>
+
+<!-- LANGUAGES -->
+
+<section>
+<div class="container">
+
+<div class="section-card">
+
+<div class="section-head">
+
+<div class="label">LANGUAGE SUPPORT</div>
+
+<h2>God's Word in Three Languages</h2>
+
+<p>
+Access ministry resources in the language you prefer.
+</p>
+
+</div>
+
+<div class="language-grid">
+
+<div class="language-card">
+    <div class="flag">🇬🇧</div>
+    <strong>English</strong>
+    <span>Christian resources</span>
+</div>
+
+<div class="language-card">
+    <div class="flag">🇱🇰</div>
+    <strong>தமிழ்</strong>
+    <span>கிறிஸ்தவ வளங்கள்</span>
+</div>
+
+<div class="language-card">
+    <div class="flag">🇱🇰</div>
+    <strong>සිංහල</strong>
+    <span>ක්‍රිස්තියානි සම්පත්</span>
+</div>
+
+</div>
+</div>
+</div>
 </section>
 
-<section id="donate" class="dark-section">
-  <div class="container">
-    <div class="section-head center">
-      <div class="eyebrow">Partner With Us</div>
-      <h2>Support GOH Ministries</h2>
-      <p>Your generosity helps support ministry work, humanitarian assistance and community projects.</p>
-    </div>
-    <div class="donation-grid">
-      <div class="info-panel" id="bankPanel">
-        <h3>🏦 Bank Transfer</h3>
-        <p>Use the bank details below to make a donation.</p>
-        <div id="bankDetails">
-          <p>Bank details will be displayed here when available.</p>
-        </div>
-      </div>
-      <div class="info-panel" id="onlinePanel">
-        <h3>💳 Online Donation</h3>
-        <p>Use our secure online payment option.</p>
-        <div id="onlinePayment">
-          <p>Online payment information will be displayed here when available.</p>
-        </div>
-      </div>
-    </div>
-    <p class="notice">Please contact us if you need donation confirmation or would like to support a specific ministry project.</p>
-  </div>
+
+<!-- CONTACT CTA -->
+
+<section>
+<div class="container">
+
+<div class="cta-card">
+
+<div class="label">CONNECT WITH US</div>
+
+<h2>We Would Love to Hear From You</h2>
+
+<p>
+For prayer, ministry information or general enquiries,
+please contact us.
+</p>
+
+<a href="contact.html" class="contact-button">
+💬 Contact Us
+</a>
+
+</div>
+</div>
 </section>
 
-<section id="contact">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">Get In Touch</div>
-      <h2>Contact GOH Ministries</h2>
-      <p>Have a question, want to support a project, or need more information? Send us a message.</p>
-      <div class="info-panel">
-        <div class="info-row"><span>Email</span><strong id="contactEmail">gateofheavensl1@gmail.com</strong></div>
-        <div class="info-row"><span>Phone</span><strong id="contactPhone">—</strong></div>
-        <div class="info-row"><span>Address</span><strong id="contactAddress">—</strong></div>
-        <div class="social" style="margin-top:18px" id="socialLinks"></div>
-      </div>
-    </div>
-    <div class="info-panel">
-      <h3>Send a Message</h3>
-      <form id="contactForm">
-        <input name="name" placeholder="Your name" required maxlength="150">
-        <input name="email" type="email" placeholder="Email address" maxlength="200">
-        <input name="phone" placeholder="Phone number" maxlength="60">
-        <input name="subject" placeholder="Subject" maxlength="250">
-        <textarea name="message" placeholder="Write your message..." required maxlength="10000"></textarea>
-        <button class="btn" type="submit" id="sendBtn">Send Message</button>
-        <div class="status" id="formStatus" role="status"></div>
-      </form>
-    </div>
-  </div>
-</section>
-</main>
+
+<!-- FOOTER -->
 
 <footer>
-  <div class="container footer-grid">
-    <div>
-      <div class="brand"><span class="logo">✝</span><span id="footerName">GOH Ministries</span></div>
-      <p>Sharing God's love through faith, compassion and service.</p>
-      <div class="social" id="footerSocial"></div>
-    </div>
-    <div>
-      <h3>Quick Links</h3>
-      <div class="footer-links">
-        <a href="#about">About Us</a>
-        <a href="#ministries">Our Ministries</a>
-        <a href="#projects">Projects</a>
-        <a href="#donate">Donate</a>
-      </div>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <div class="footer-links">
-        <a href="#contact">Send a Message</a>
-        <a href="mailto:gateofheavensl1@gmail.com" id="footerEmail">gateofheavensl1@gmail.com</a>
-      </div>
-    </div>
-  </div>
-  <div class="container" style="border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--muted);font-size:13px">
-    © <span id="year"></span> GOH Ministries. All rights reserved.
-  </div>
+<div class="container">
+
+<div class="footer">
+
+<div class="footer-brand">
+
+<img
+    src="https://files.gohministries.org/file_00000000f02c82088b7cf2676012b775.png"
+    alt="GOH Ministries">
+
+<div>
+    <strong>GOH Ministries</strong>
+    <span>Gate of Heaven Ministries</span>
+</div>
+
+</div>
+
+
+<nav class="footer-links">
+
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="donate.html">Donate</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+
+</nav>
+
+</div>
+
+<div class="copy">
+© 2026 GOH Ministries. All rights reserved.
+</div>
+
+</div>
 </footer>
 
+
+<!-- WHATSAPP FLOATING BUTTON -->
+
+<a
+    class="whatsapp-btn"
+    href="https://wa.me/94771190395"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact GOH Ministries on WhatsApp">
+
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.01 3C8.84 3 3 8.78 3 15.9c0 2.28.61 4.51 1.77 6.47L3 29l6.83-1.78a13.1 13.1 0 0 0 6.18 1.55h.01C23.18 28.77 29 23 29 15.9 29 8.78 23.18 3 16.01 3zm0 23.55c-1.92 0-3.8-.51-5.44-1.48l-.39-.23-4.05 1.06 1.08-3.93-.25-.4a10.62 10.62 0 0 1-1.65-5.67c0-5.89 4.83-10.68 10.71-10.68 2.85 0 5.53 1.11 7.54 3.13a10.55 10.55 0 0 1 3.13 7.54c0 5.89-4.8 10.66-10.68 10.66zm5.87-7.99c-.32-.16-1.91-.94-2.2-1.05-.3-.1-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.37.24-.69.08-.32-.16-1.36-.5-2.59-1.59-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.53-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.67s1.15 3.1 1.31 3.31c.16.21 2.26 3.44 5.48 4.83.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.54-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+
+    <span>WhatsApp</span>
+
+</a>
+
+
 <script>
-const API = "https://gohm.createlk.workers.dev";
 
-const TYPE_ICONS = {
-  children:"👧",assistance:"🤝",construction:"⛪",projects:"🌱",
-  news:"📰",gallery:"📸",testimonies:"❤️",events:"📅",
-  youth:"🙌",women:"🌷",men:"👨",worship:"🎵",prayer:"🙏",
-  evangelism:"✝",missions:"🌍",pastoral:"📖",
-  "bible-study":"📚","sunday-school":"🧒",
-  "community-outreach":"🏡","samaritan-club":"🤝"
-};
+/* MOBILE MENU */
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
 
-function mediaURL(value){
-  if(!value) return "";
-  if(/^https?:\/\//i.test(value)) return value;
-  return API + (value.startsWith("/") ? value : "/" + value);
-}
+menuBtn.addEventListener("click", function(){
 
-async function api(path, options={}){
-  const response = await fetch(API + path,{
-    ...options,
-    headers:{
-      ...(options.body instanceof FormData ? {} : {"Content-Type":"application/json"}),
-      ...(options.headers || {})
-    }
-  });
-  const data = await response.json().catch(()=>({}));
-  if(!response.ok || data.success === false){
-    throw new Error(data.error || "Request failed");
-  }
-  return data;
-}
+    const open = mobileMenu.classList.toggle("show");
 
-function setText(id,value){
-  const element=document.getElementById(id);
-  if(element && value) element.textContent=value;
-}
+    menuBtn.textContent = open ? "✕" : "☰";
 
-async function loadSettings(){
-  try{
-    const data=await api("/api/settings");
-    const s=data.settings || {};
-    const name=s.ministry_name || "GOH Ministries";
-    setText("brandName",name);
-    setText("footerName",name);
-    setText("heroDescription",s.description || "");
-    setText("aboutDescription",s.description || "");
-    setText("contactEmail",s.contact_email || "");
-    setText("footerEmail",s.contact_email || "");
-    setText("contactPhone",s.contact_phone || "—");
-    setText("contactAddress",s.address || "—");
+    menuBtn.setAttribute(
+        "aria-expanded",
+        open ? "true" : "false"
+    );
 
-    const bank=document.getElementById("bankPanel");
-    const bankDetails=document.getElementById("bankDetails");
-    if(s.bank_enabled === "1" && (s.bank_name || s.bank_account_number)){
-      bank.classList.remove("hidden");
-      const rows=[
-        ["Bank",s.bank_name],
-        ["Account Name",s.bank_account_name || s.bank_account_holder],
-        ["Account Number",s.bank_account_number],
-        ["Branch",s.bank_branch],
-        ["SWIFT Code",s.bank_swift],
-        ["Currency",s.bank_currency || "LKR"]
-      ];
-      bankDetails.innerHTML=rows.filter(r=>r[1]).map(r=>
-        `<div class="info-row"><span>${escapeHTML(r[0])}</span><strong class="copy-value">${escapeHTML(r[1])}</strong></div>`
-      ).join("");
-    }else{
-      bank.classList.add("hidden");
-    }
-
-    const online=document.getElementById("onlinePanel");
-    const onlinePayment=document.getElementById("onlinePayment");
-    const link=s.payment_link || s.donation_url || "";
-    const enabled=(s.payment_enabled || s.donation_link_enabled)==="1";
-    if(enabled && /^https:\/\//i.test(link)){
-      online.classList.remove("hidden");
-      onlinePayment.innerHTML=`<a class="btn" href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.payment_link_label || "Donate Online")}</a>`;
-    }else{
-      online.classList.add("hidden");
-    }
-
-    const socials=[];
-    if(s.facebook) socials.push(["Facebook",s.facebook]);
-    if(s.youtube) socials.push(["YouTube",s.youtube]);
-    if(s.whatsapp) socials.push(["WhatsApp","https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")]);
-    const socialHTML=socials.map(x=>`<a href="${escapeHTML(x[1])}" target="_blank" rel="noopener noreferrer">${escapeHTML(x[0])}</a>`).join("");
-    document.getElementById("socialLinks").innerHTML=socialHTML;
-    document.getElementById("footerSocial").innerHTML=socialHTML;
-  }catch(error){
-    console.error("Settings:",error);
-  }
-}
-
-async function loadMinistryTypes(){
-  try{
-    const data=await api("/api/ministry-types");
-    const types=data.types || [];
-    const target=document.getElementById("ministryCards");
-    target.innerHTML=types.map(item=>`
-      <article class="card">
-        <div class="placeholder">${TYPE_ICONS[item.type] || "✝"}</div>
-        <div class="card-body">
-          <span class="tag">GOH Ministries</span>
-          <h3>${escapeHTML(item.title)}</h3>
-          <p>Discover our work, activities and opportunities to serve in this ministry.</p>
-          <a class="btn btn-outline" href="#projects">Explore Updates</a>
-        </div>
-      </article>
-    `).join("");
-  }catch(error){
-    console.error("Ministry types:",error);
-  }
-}
-
-function itemImages(item){
-  const metadata=item.metadata || {};
-  const images=Array.isArray(metadata.images) ? metadata.images : [];
-  const all=[...images];
-  if(item.image_url && !all.includes(item.image_url)) all.unshift(item.image_url);
-  return all.filter(Boolean);
-}
-
-function renderItem(item){
-  const images=itemImages(item);
-  const image=images[0] ? `<img class="card-img" src="${escapeHTML(mediaURL(images[0]))}" alt="${escapeHTML(item.title)}" loading="lazy">` : `<div class="placeholder">${TYPE_ICONS[item.type] || "✝"}</div>`;
-  const gallery=images.length>1 ? `<div class="social" style="padding:0 20px 15px">${images.slice(1).map(src=>`<a href="${escapeHTML(mediaURL(src))}" target="_blank" rel="noopener noreferrer">View photo</a>`).join("")}</div>` : "";
-  return `<article class="card">${image}<div class="card-body"><span class="tag">${escapeHTML(item.type || "Ministry")}</span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description || item.content || "")}</p></div>${gallery}</article>`;
-}
-
-async function loadItems(){
-  try{
-    const data=await api("/api/items");
-    const items=data.items || [];
-    const galleryItems=items.filter(x=>x.type==="gallery");
-    const projects=items.filter(x=>x.type!=="gallery");
-    document.getElementById("projectCards").innerHTML=projects.length
-      ? projects.map(renderItem).join("")
-      : `<div class="feature-box"><h3>Ministry updates coming soon</h3><p>We will share our latest activities and projects here.</p></div>`;
-
-    const gallery=document.getElementById("galleryGrid");
-    const photos=galleryItems.flatMap(itemImages);
-    if(photos.length){
-      document.getElementById("gallerySection").classList.remove("hidden");
-      gallery.innerHTML=photos.map(src=>`<a href="${escapeHTML(mediaURL(src))}" target="_blank" rel="noopener noreferrer"><img src="${escapeHTML(mediaURL(src))}" alt="GOH Ministries activity" loading="lazy"></a>`).join("");
-    }
-  }catch(error){
-    document.getElementById("projectCards").innerHTML="<p>Ministry updates are temporarily unavailable.</p>";
-    console.error("Items:",error);
-  }
-}
-
-document.getElementById("contactForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  const form=event.currentTarget;
-  const button=document.getElementById("sendBtn");
-  const status=document.getElementById("formStatus");
-  const body=Object.fromEntries(new FormData(form).entries());
-  button.disabled=true;
-  button.textContent="Sending...";
-  status.textContent="";
-  try{
-    await api("/api/messages",{method:"POST",body:JSON.stringify(body)});
-    form.reset();
-    status.textContent="Thank you. Your message has been sent successfully.";
-  }catch(error){
-    status.textContent=error.message || "Unable to send your message. Please try again.";
-  }finally{
-    button.disabled=false;
-    button.textContent="Send Message";
-  }
 });
 
-document.getElementById("menuBtn").addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.toggle("open");
-});
-document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.remove("open");
-}));
-document.getElementById("year").textContent=new Date().getFullYear();
 
-Promise.allSettled([loadSettings(),loadMinistryTypes(),loadItems()]);
+/* CLOSE AFTER LINK CLICK */
+
+mobileMenu.querySelectorAll("a").forEach(function(link){
+
+    link.addEventListener("click", function(){
+
+        mobileMenu.classList.remove("show");
+
+        menuBtn.textContent = "☰";
+
+        menuBtn.setAttribute("aria-expanded","false");
+
+    });
+
+});
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(e){
+
+    if(
+        mobileMenu.classList.contains("show") &&
+        !mobileMenu.contains(e.target) &&
+        !menuBtn.contains(e.target)
+    ){
+
+        mobileMenu.classList.remove("show");
+
+        menuBtn.textContent = "☰";
+
+        menuBtn.setAttribute("aria-expanded","false");
+
+    }
+
+});
+
 </script>
+
 </body>
 </html>
