@@ -48,22 +48,6 @@
       margin: auto;
     }
 
-    .topbar {
-      background: var(--green-dark);
-      color: #e8eee9;
-      font-size: 12px;
-      padding: 9px 0;
-    }
-
-    .topbar-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .topbar a { color: #f0d49c; }
-
     header {
       background: rgba(255,255,255,.96);
       border-bottom: 1px solid var(--border);
@@ -761,8 +745,6 @@
 
     @media (max-width: 700px) {
       .container { width: min(100% - 30px, 560px); }
-      .topbar-inner { justify-content: center; text-align: center; }
-      .topbar .topbar-extra { display: none; }
 
       .nav-wrap {
         min-height: 69px;
@@ -884,13 +866,6 @@
 </head>
 
 <body>
-
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <span id="top-description">Sharing God's love through ministry and service</span>
-      <span class="topbar-extra">Faith • Love • Service</span>
-    </div>
-  </div>
 
   <header>
     <div class="container nav-wrap">
@@ -1342,7 +1317,6 @@
       setText("hero-description", description);
       setText("about-description", description);
       setText("footer-description", description);
-      setText("top-description", description);
 
       if (settings.contact_email) {
         $("contact-email").textContent = "Email: " + settings.contact_email;
