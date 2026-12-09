@@ -48,35 +48,36 @@
       margin: auto;
     }
 
-    /* TOP DONATE ANNOUNCEMENT BAR */
-    .top-donate-bar {
-      min-height: 35px;
+    /* DONATE ANNOUNCEMENT BAR - BELOW HEADER */
+    .donate-strip {
+      min-height: 38px;
       padding: 6px 15px;
-      background: #10251c;
+      background: #153d2b;
       color: #ffffff;
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: .3px;
       text-align: center;
+      letter-spacing: .3px;
     }
 
-    .top-donate-bar span {
+    .donate-strip span {
       color: #ffffff;
     }
 
-    .top-donate-bar a {
-      color: #ff7777;
+    .donate-strip a {
+      color: #f5c879;
       font-weight: 800;
       text-decoration: none;
-      transition: color .2s;
       white-space: nowrap;
+      transition: color .2s;
     }
 
-    .top-donate-bar a:hover {
+    .donate-strip a:hover {
       color: #ffffff;
       text-decoration: underline;
     }
@@ -761,7 +762,7 @@
     @media (max-width: 700px) {
       .container { width: min(100% - 30px, 560px); }
 
-      .top-donate-bar {
+      .donate-strip {
         font-size: 10px;
         gap: 6px;
         padding: 6px 8px;
@@ -888,12 +889,6 @@
 
 <body>
 
-  <!-- TOP DONATE ANNOUNCEMENT BAR -->
-  <div class="top-donate-bar">
-    <span>❤️ Together, We Can Make a Difference</span>
-    <a href="donate.html">Donate Now →</a>
-  </div>
-
   <header>
     <div class="container nav-wrap">
 
@@ -924,7 +919,6 @@
         </a>
       </nav>
 
-      <!-- REAL FACEBOOK AND YOUTUBE BRAND LOGOS -->
       <div class="header-social-links" id="header-social-links">
         <!-- Automatically populated from public settings -->
       </div>
@@ -934,6 +928,12 @@
 
     </div>
   </header>
+
+  <!-- DONATE ANNOUNCEMENT BAR: DIRECTLY BELOW HEADER -->
+  <div class="donate-strip">
+    <span>❤️ Together, We Can Make a Difference</span>
+    <a href="donate.html">Donate Now →</a>
+  </div>
 
   <main>
 
@@ -1168,7 +1168,6 @@
 
     const DEFAULT_WHATSAPP = "94771190395";
 
-    // Facebook personal profile supplied by the website owner.
     const DEFAULT_FACEBOOK = "https://www.facebook.com/gohmofficial";
 
     const FALLBACK_MINISTRIES = [
@@ -1281,10 +1280,6 @@
       return number;
     }
 
-    /*
-      Official-style Facebook and YouTube SVG brand marks.
-      YouTube uses the URL saved in the existing public settings.
-    */
     function createSocialLinks(settings) {
       const links = [];
 
@@ -1482,8 +1477,6 @@
     async function initializeWebsite() {
       $("year").textContent = new Date().getFullYear();
 
-      // Show the known Facebook profile immediately.
-      // The YouTube link is added from the existing public settings.
       renderSocialLinks({ facebook: DEFAULT_FACEBOOK });
 
       try {
