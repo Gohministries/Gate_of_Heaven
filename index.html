@@ -115,7 +115,7 @@
       gap: 23px;
     }
 
-    .nav-links > a:not(.nav-bible) {
+    .nav-links > a:not(.nav-bible):not(.nav-donate) {
       font-size: 13px;
       font-weight: 700;
       color: #46534b;
@@ -147,6 +147,36 @@
 
     .nav-bible svg { width: 17px; height: 17px; }
 
+    /* NEW DONATE BUTTON */
+
+    .nav-donate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 17px;
+      border-radius: 10px;
+      color: white !important;
+      background: linear-gradient(135deg, #153d2b, #247346);
+      box-shadow: 0 5px 15px rgba(21,61,43,.2);
+      font-size: 12px !important;
+      font-weight: 800;
+      letter-spacing: .5px;
+      white-space: nowrap;
+      transition: .2s;
+    }
+
+    .nav-donate:hover {
+      transform: translateY(-2px);
+      background: #247346;
+      box-shadow: 0 8px 20px rgba(21,61,43,.3);
+    }
+
+    .nav-donate svg {
+      width: 17px;
+      height: 17px;
+    }
+
     /* HEADER SOCIAL MEDIA BRAND ICONS */
 
     .header-social-links {
@@ -173,13 +203,8 @@
       box-shadow: 0 5px 13px rgba(0,0,0,.13);
     }
 
-    .header-social-links .facebook-icon {
-      color: #1877F2;
-    }
-
-    .header-social-links .youtube-icon {
-      color: #FF0000;
-    }
+    .header-social-links .facebook-icon { color: #1877F2; }
+    .header-social-links .youtube-icon { color: #FF0000; }
 
     .header-social-links svg {
       width: 22px;
@@ -727,17 +752,16 @@
     }
 
     .whatsapp-float:hover { transform: scale(1.09); }
-
     .whatsapp-float svg { width: 32px; height: 32px; }
-
     .whatsapp-float span { display: none; }
 
     /* MOBILE */
 
     @media (max-width: 900px) {
       .nav-links { gap: 13px; }
-      .nav-links > a:not(.nav-bible) { font-size: 11px; }
+      .nav-links > a:not(.nav-bible):not(.nav-donate) { font-size: 11px; }
       .nav-bible { padding: 10px 12px; font-size: 10px; }
+      .nav-donate { padding: 10px 12px; font-size: 10px !important; }
       .ministry-grid, .activity-grid { grid-template-columns: repeat(2, 1fr); }
       .bible-inner { gap: 30px; }
       .brand { min-width: 160px; }
@@ -793,7 +817,7 @@
 
       .nav-links.open { display: flex; }
 
-      .nav-links > a:not(.nav-bible) {
+      .nav-links > a:not(.nav-bible):not(.nav-donate) {
         font-size: 14px;
         padding: 12px 4px;
         border-bottom: 1px solid #f0f2f0;
@@ -804,6 +828,13 @@
         margin-top: 14px;
         min-height: 46px;
         font-size: 12px;
+      }
+
+      .nav-donate {
+        justify-content: center;
+        margin-top: 10px;
+        min-height: 46px;
+        font-size: 13px !important;
       }
 
       .hero { min-height: 550px; }
@@ -895,11 +926,20 @@
           </svg>
           BIBLE SCHOOL
         </a>
+
+        <!-- DONATE BUTTON -->
+        <a class="nav-donate" href="donate.html">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+          </svg>
+          DONATE
+        </a>
       </nav>
 
-      <!-- REAL FACEBOOK AND YOUTUBE BRAND LOGOS -->
       <div class="header-social-links" id="header-social-links">
-        <!-- Automatically populated from public settings -->
       </div>
 
       <button class="menu-toggle" id="menu-toggle"
@@ -949,7 +989,7 @@
       </div>
     </section>
 
-    <!-- SEPARATE BIBLE SCHOOL FEATURE -->
+    <!-- BIBLE SCHOOL -->
     <section class="bible-feature" id="bible-school">
       <div class="container bible-inner">
         <div class="bible-copy">
@@ -1049,6 +1089,9 @@
           communities and sharing God's love.
         </p>
         <a href="#contact" class="btn btn-gold">Contact Our Ministry →</a>
+        <a href="donate.html" class="btn btn-gold" style="margin-left:8px;">
+          ♥ Donate Now
+        </a>
       </div>
     </section>
 
@@ -1084,7 +1127,6 @@
           </p>
 
           <div class="social-links" id="social-links">
-            <!-- Social links are inserted from public settings -->
           </div>
         </div>
 
@@ -1097,6 +1139,7 @@
             <a href="#events">Events</a>
             <a href="#about">About Us</a>
             <a href="bible-school.html">Bible School</a>
+            <a href="donate.html">♥ Donate</a>
           </div>
         </div>
 
@@ -1105,6 +1148,7 @@
           <div class="footer-links">
             <a href="#contact">Contact Us</a>
             <a href="#support">Support Our Ministry</a>
+            <a href="donate.html">Donate to GOH Ministries</a>
             <a href="#activities">Latest Updates</a>
           </div>
         </div>
@@ -1118,7 +1162,7 @@
     </div>
   </footer>
 
-  <!-- WHATSAPP: OFFICIAL ICON ONLY, NO TEXT -->
+  <!-- WHATSAPP -->
   <a class="whatsapp-float"
      id="whatsapp-float"
      href="https://wa.me/94771190395"
@@ -1141,7 +1185,6 @@
 
     const DEFAULT_WHATSAPP = "94771190395";
 
-    // Facebook personal profile supplied by the website owner.
     const DEFAULT_FACEBOOK = "https://www.facebook.com/gohmofficial";
 
     const FALLBACK_MINISTRIES = [
@@ -1175,7 +1218,7 @@
       prayer: "Prayer, encouragement and spiritual support.",
       evangelism: "Sharing the Gospel and reaching people with the message of Christ.",
       missions: "Mission work and Gospel outreach.",
-      pastoral: "Pastoral care, support and Christian ministry.",
+      pastoral: "Pastoral care and Christian ministry.",
       "bible-study": "Bible study and learning from God's Word.",
       "sunday-school": "Bible teaching and activities for children.",
       "community-outreach": "Serving and connecting with local communities.",
@@ -1254,10 +1297,6 @@
       return number;
     }
 
-    /*
-      Official-style Facebook and YouTube SVG brand marks.
-      YouTube uses the URL saved in the existing public settings.
-    */
     function createSocialLinks(settings) {
       const links = [];
 
@@ -1455,8 +1494,6 @@
     async function initializeWebsite() {
       $("year").textContent = new Date().getFullYear();
 
-      // Show the known Facebook profile immediately.
-      // The YouTube link is added from the existing public settings.
       renderSocialLinks({ facebook: DEFAULT_FACEBOOK });
 
       try {
@@ -1478,6 +1515,7 @@
     }
 
     /* Mobile navigation */
+
     const menuToggle = $("menu-toggle");
     const navLinks = $("nav-links");
 
