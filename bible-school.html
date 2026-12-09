@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b40">
+<meta name="description" content="GOH International Bible School - Online Bible education and examinations.">
+<title>GOH International Bible School</title>
+
+<style>
+:root{
+  --navy:#142b40;
+  --green:#174a38;
+  --gold:#d9b96e;
+  --bg:#f3f6f8;
+  --white:#fff;
+  --text:#263442;
+  --muted:#74808b;
+  --border:#e0e6eb;
+  --danger:#b42318;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:.3px;
+}
+.brand span{color:var(--gold)}
+nav{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+nav button{
+  background:transparent;
+  color:white;
+  border:0;
+  padding:9px;
+  cursor:pointer;
+  font-size:14px;
+}
+nav button:hover{color:var(--gold)}
+main{
+  max-width:1150px;
+  margin:25px auto;
+  padding:15px;
+  min-height:70vh;
+}
+.hero{
+  background:linear-gradient(130deg,#142b40,#205542);
+  color:white;
+  text-align:center;
+  padding:65px 20px;
+  border-radius:17px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,50px);
+  margin:10px 0;
+}
+.hero h2{color:var(--gold)}
+.hero p{
+  line-height:1.8;
+  max-width:650px;
+  margin:15px auto;
+}
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  border:0;
+  border-radius:8px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 3px;
+}
+.btn:hover{opacity:.88}
+.gold{background:var(--gold);color:#142b40}
+.light{background:#e8edf1;color:#142b40}
+.red{background:#a83232}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:13px;
+  margin:15px 0;
+  box-shadow:0 3px 12px rgba(0,0,0,.035);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+h1,h2,h3{color:inherit}
+.card h2,.card h3{color:var(--navy)}
+input,textarea,select{
+  width:100%;
+  padding:13px;
+  margin:7px 0 15px;
+  border:1px solid #cbd4dc;
+  border-radius:8px;
+  font:inherit;
+  background:white;
+}
+textarea{min-height:100px;resize:vertical}
+label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin-top:8px;
+}
+.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.hidden{display:none!important}
+.tag{
+  display:inline-block;
+  background:#e7f5ec;
+  color:#17623c;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+}
+.locked{background:#fff1e6;color:#9a4c0b}
+.progress{
+  height:10px;
+  background:#e5e9ed;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress div{
+  height:100%;
+  width:0;
+  background:var(--green);
+}
+.lesson-content{
+  line-height:1.9;
+  font-size:16px;
+}
+.option{
+  display:block;
+  background:#f6f8fa;
+  padding:13px;
+  margin:9px 0;
+  border-radius:8px;
+  cursor:pointer;
+}
+.option input{
+  width:auto;
+  margin:0 8px 0 0;
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:10px 0;
+}
+.toolbar button{padding:8px}
+#editor{
+  background:white;
+  border:1px solid #ccd4dc;
+  min-height:220px;
+  padding:15px;
+  border-radius:8px;
+}
+table{width:100%;border-collapse:collapse}
+td,th{
+  padding:11px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+footer{
+  background:#e8edf1;
+  text-align:center;
+  padding:25px 15px;
+  color:#65717b;
+  line-height:1.8;
+}
+footer button{
+  border:0;
+  background:none;
+  color:#355b75;
+  cursor:pointer;
+  padding:6px;
+}
+.notice{
+  padding:13px;
+  background:#fff8e8;
+  border-left:4px solid var(--gold);
+  border-radius:6px;
+  line-height:1.6;
+}
+.error{color:var(--danger)}
+@media(max-width:600px){
+  header{padding:13px}
+  .brand{font-size:16px}
+  nav{width:100%}
+  nav button{padding:7px 5px}
+  main{padding:10px;margin:12px auto}
+  .hero{padding:45px 15px}
+  .card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">GOH <span>INTERNATIONAL BIBLE SCHOOL</span></div>
+
+  <nav>
+    <button onclick="home()">Home</button>
+    <button onclick="showCourses()">Courses</button>
+    <button onclick="showTerms()">Terms</button>
+    <button onclick="showPrivacy()">Privacy</button>
+    <button id="loginNav" onclick="loginPage()">Login</button>
+    <button id="dashboardNav" class="hidden" onclick="dashboard()">Dashboard</button>
+    <button id="logoutNav" class="hidden" onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<main id="app">
+  <div class="card">Loading Bible School...</div>
+</main>
+
+<footer>
+  <strong>GOH International Bible School</strong>
+  <p>Learn the Word. Grow in Faith. Live for Christ.</p>
+  <button onclick="showTerms()">Terms & Conditions</button>
+  <button onclick="showPrivacy()">Privacy Policy</button>
+  <p class="muted">Independent Bible Education Programme. Certificate does not represent government or university accreditation.</p>
+</footer>
+
+<script>
+"use strict";
+
+/* CONNECT TO YOUR SEPARATE CLOUDFLARE WORKER */
+const API = "https://goh-bible-school.createlk.workers.dev";
+
+/* COURSE DETAILS */
+const COURSE_PRICE = 3000;
+const PASS_MARK = 35;
+const TOTAL_QUESTIONS = 50;
+
+const LESSONS = [
+"Introduction to the Bible",
+"The Origin and Creation",
+"The Nature and Character of God",
+"Understanding the Old Testament",
+"Understanding the New Testament",
+"The Life and Teachings of Jesus Christ",
+"Sin, Salvation and Grace",
+"The Holy Spirit",
+"Prayer and Christian Living",
+"The Church and Christian Fellowship",
+"Christian Discipleship and Leadership",
+"Sharing the Gospel and Christian Mission"
+];
+
+let me = null;
+let currentLesson = null;
+let examQuestions = [];
+let examAnswers = {};
+let examStarted = false;
+
+/* HELPERS */
+const $ = id => document.getElementById(id);
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+function message(text){
+ alert(text);
+}
+
+async function api(path,options={}){
+ const headers={...(options.headers||{})};
+
+ if(!(options.body instanceof FormData)){
+  headers["Content-Type"]="application/json";
+ }
+
+ let response;
+
+ try{
+  response=await fetch(API+path,{
+   ...options,
+   headers,
+   credentials:"include"
+  });
+ }catch(error){
+  throw new Error("Cannot connect to the Bible School server. Please check your connection.");
+ }
+
+ let data={};
+ try{
+  data=await response.json();
+ }catch(e){}
+
+ if(!response.ok){
+  throw new Error(data.error||"Server request failed.");
+ }
+
+ return data;
+}
+
+function setNavigation(){
+ $("loginNav").classList.toggle("hidden",!!me);
+ $("dashboardNav").classList.toggle("hidden",!me);
+ $("logoutNav").classList.toggle("hidden",!me);
+}
+
+function loading(){
+ $("app").innerHTML='<div class="card">Please wait...</div>';
+}
+
+/* HOME */
+function home(){
+ $("app").innerHTML=`
+  <section class="hero">
+   <p style="color:#e5c77d;font-weight:bold">ONLINE BIBLE EDUCATION</p>
+   <h1>GOH International Bible School</h1>
+   <h2>Learn. Understand. Grow.</h2>
+   <p>Build a stronger foundation in God's Word through structured Bible lessons, online examinations and personal learning progress.</p>
+   <button class="btn gold" onclick="registerPage()">Start Learning</button>
+   <button class="btn light" onclick="showCourses()">Explore Courses</button>
+  </section>
+
+  <div class="grid">
+   <div class="card">
+    <h3>12 Bible Lessons</h3>
+    <p class="muted">A structured journey through important biblical teachings.</p>
+   </div>
+   <div class="card">
+    <h3>Online Examinations</h3>
+    <p class="muted">50 multiple-choice questions for each lesson.</p>
+   </div>
+   <div class="card">
+    <h3>Student Dashboard</h3>
+    <p class="muted">Follow your results and course progress.</p>
+   </div>
+   <div class="card">
+    <h3>Course Certificate</h3>
+    <p class="muted">Earn a course completion certificate after passing all lessons.</p>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>Complete Bible Course</h2>
+   <h1 style="color:#174a38">LKR 3,000</h1>
+   <p>One-time payment for lifetime premium course access after administrator verification.</p>
+   <button class="btn" onclick="registerPage()">Register Now</button>
+  </div>
+ `;
+}
+
+/* REGISTRATION */
+function registerPage(){
+ $("app").innerHTML=`
+  <div class="card" style="max-width:550px;margin:auto">
+   <h2>Create Student Account</h2>
+   <p class="muted">Register to begin your Bible learning journey.</p>
+
+   <form onsubmit="register(event)">
+    <label>Full Name</label>
+    <input id="regName" required maxlength="100">
+
+    <label>Email Address</label>
+    <input id="regEmail" type="email" required>
+
+    <label>Mobile Number</label>
+    <input id="regMobile" type="tel" required>
+
+    <label>Password</label>
+    <input id="regPassword" type="password" minlength="8" required>
+
+    <label>Confirm Password</label>
+    <input id="regConfirm" type="password" minlength="8" required>
+
+    <label class="option">
+     <input type="checkbox" id="agreeTerms" required>
+     I agree to the Terms and Conditions.
+    </label>
+
+    <button class="btn" type="submit">Create Account</button>
+   </form>
+   <p>Already registered? <button class="btn light" onclick="loginPage()">Login</button></p>
+   <p id="regError" class="error"></p>
+  </div>`;
+}
+
+async function register(event){
+ event.preventDefault();
+
+ const password=$("regPassword").value;
+ const confirm=$("regConfirm").value;
+
+ if(password!==confirm){
+  message("Passwords do not match.");
+  return;
+ }
+
+ try{
+  const data=await api("/api/register",{
+   method:"POST",
+   body:JSON.stringify({
+    name:$("regName").value.trim(),
+    email:$("regEmail").value.trim(),
+    mobile:$("regMobile").value.trim(),
+    password
+   })
+  });
+
+  message(data.message||"Registration successful. Please login.");
+  loginPage();
+ }catch(error){
+  $("regError").textContent=error.message;
+ }
+}
+
+/* LOGIN */
+function loginPage(){
+ $("app").innerHTML=`
+  <div class="grid">
+   <div class="card">
+    <h2>Student Login</h2>
+
+    <form onsubmit="login(event)">
+     <label>Email Address</label>
+     <input id="loginEmail" type="email" required>
+
+     <label>Password</label>
+     <input id="loginPassword" type="password" required>
+
+     <button class="btn" type="submit">Login</button>
+    </form>
+
+    <p id="loginError" class="error"></p>
+    <button class="btn light" onclick="registerPage()">Create New Account</button>
+   </div>
+
+   <div class="card">
+    <h2>Google Login</h2>
+    <p class="muted">Continue using your Google account.</p>
+    <button class="btn" onclick="googleLogin()">Continue with Google</button>
+   </div>
+  </div>`;
+}
+
+async function login(event){
+ if(event)event.preventDefault();
+
+ try{
+  await api("/api/login",{
+   method:"POST",
+   body:JSON.stringify({
+    email:$("loginEmail").value.trim(),
+    password:$("loginPassword").value
+   })
+  });
+
+  await checkSession();
+  dashboard();
+
+ }catch(error){
+  $("loginError").textContent=error.message;
+ }
+}
+
+function googleLogin(){
+ location.href=API+"/auth/google";
+}
+
+async function logout(){
+ try{
+  await api("/api/logout",{method:"POST"});
+ }catch(e){}
+
+ me=null;
+ setNavigation();
+ home();
+}
+
+/* SESSION */
+async function checkSession(){
+ try{
+  const data=await api("/api/me");
+  me=data.user||null;
+ }catch(e){
+  me=null;
+ }
+
+ setNavigation();
+}
+
+/* COURSES */
+function showCourses(){
+ $("app").innerHTML=`
+  <div class="card">
+   <h1>Our Bible Course</h1>
+   <p class="muted">12 lessons designed to develop a biblical foundation.</p>
+  </div>
+
+  <div class="grid">
+   ${LESSONS.map((lesson,index)=>`
+    <div class="card">
+     <span class="tag">Lesson ${index+1}</span>
+     <h3>${esc(lesson)}</h3>
+     <p class="muted">${index===0?"Free introductory lesson":"Premium lesson"}</p>
+     <button class="btn" onclick="openLesson(${index+1})">
+      ${index===0?"View Free Lesson":"View Lesson"}
+     </button>
+    </div>
+   `).join("")}
+  </div>
+ `;
+}
+
+/* LESSON */
+async function openLesson(number){
+ if(number>1 && !me){
+  message("Please login to access this lesson.");
+  loginPage();
+  return;
+ }
+
+ loading();
+
+ try{
+  const data=await api("/api/lessons/"+number);
+  currentLesson=data.lesson;
+
+  $("app").innerHTML=`
+   <div class="card">
+    <span class="tag">Lesson ${number}</span>
+    <h1>${esc(currentLesson.title)}</h1>
+    <div class="lesson-content">
+     ${currentLesson.content||"<p>Lesson content will be published by the administrator.</p>"}
+    </div>
+    <p class="muted">Bible References: ${esc(currentLesson.references||"See lesson notes")}</p>
+    <button class="btn" onclick="startExam(${number})">Start Examination</button>
+    <button class="btn light" onclick="dashboard()">Back to Dashboard</button>
+   </div>
+  `;
+ }catch(error){
+  $("app").innerHTML=`
+   <div class="card">
+    <h2>Lesson unavailable</h2>
+    <p>${esc(error.message)}</p>
+    <button class="btn" onclick="dashboard()">Back</button>
+   </div>`;
+ }
+}
+
+/* EXAMINATION */
+async function startExam(number){
+ if(!me){
+  loginPage();
+  return;
+ }
+
+ loading();
+
+ try{
+  const data=await api("/api/exams/start",{
+   method:"POST",
+   body:JSON.stringify({lesson_id:number})
+  });
+
+  examQuestions=data.questions||[];
+  examAnswers={};
+  examStarted=true;
+
+  renderExam(number);
+
+ }catch(error){
+  $("app").innerHTML=`
+   <div class="card">
+    <h2>Examination unavailable</h2>
+    <p>${esc(error.message)}</p>
+    <button class="btn" onclick="dashboard()">Dashboard</button>
+   </div>`;
+ }
+}
+
+function renderExam(number){
+ if(!examQuestions.length){
+  message("No examination questions are available.");
+  dashboard();
+  return;
+ }
+
+ $("app").innerHTML=`
+  <div class="card">
+   <h1>Lesson ${number} Examination</h1>
+   <p>50 questions. Pass mark: 35/50 (70%).</p>
+   <div id="questionList"></div>
+   <button class="btn" onclick="submitExam(${number})">Submit Examination</button>
+  </div>
+ `;
+
+ $("questionList").innerHTML=examQuestions.map((q,index)=>`
+  <div class="card">
+   <h3>${index+1}. ${esc(q.question)}</h3>
+   ${q.options.map((option,optionIndex)=>`
+    <label class="option">
+     <input type="radio"
+      name="q${index}"
+      value="${optionIndex}"
+      onchange="examAnswers[${index}]=${optionIndex}">
+     ${esc(option)}
+    </label>
+   `).join("")}
+  </div>
+ `).join("");
+}
+
+async function submitExam(number){
+ if(Object.keys(examAnswers).length!==examQuestions.length){
+  message("Please answer every question before submitting.");
+  return;
+ }
+
+ if(!confirm("Submit your examination?")){
+  return;
+ }
+
+ try{
+  const answers=examQuestions.map((q,index)=>({
+   question_id:q.id,
+   answer:examAnswers[index]
+  }));
+
+  const data=await api("/api/exams/submit",{
+   method:"POST",
+   body:JSON.stringify({
+    lesson_id:number,
+    answers
+   })
+  });
+
+  examStarted=false;
+
+  $("app").innerHTML=`
+   <div class="card" style="text-align:center">
+    <h1>Examination Result</h1>
+    <h2>${esc(data.score)} / 50</h2>
+    <h2 style="color:${data.passed?"#17623c":"#b42318"}">
+     ${data.passed?"PASSED":"NOT PASSED"}
+    </h2>
+    <p>Required Pass Mark: 35/50</p>
+    <button class="btn" onclick="dashboard()">Return to Dashboard</button>
+   </div>
+  `;
+ }catch(error){
+  message(error.message);
+ }
+}
+
+/* STUDENT DASHBOARD */
+async function dashboard(){
+ if(!me){
+  loginPage();
+  return;
+ }
+
+ loading();
+
+ try{
+  const data=await api("/api/dashboard");
+
+  const progress=data.progress||{};
+  const lessons=data.lessons||[];
+
+  $("app").innerHTML=`
+   <div class="card">
+    <h1>Welcome, ${esc(me.name||"Student")}</h1>
+    <p class="muted">Your Bible School learning dashboard.</p>
+    <span class="tag">${data.premium?"Premium Access":"Free Account"}</span>
+   </div>
+
+   <div class="grid">
+    <div class="card">
+     <h3>Course Progress</h3>
+     <h1>${progress.completed||0}/12</h1>
+     <div class="progress">
+      <div style="width:${Math.min(100,(progress.completed||0)/12*100)}%"></div>
+     </div>
+    </div>
+
+    <div class="card">
+     <h3>Membership</h3>
+     <h2>${data.premium?"Premium":"Free"}</h2>
+     <p class="muted">${data.premium?"Lifetime access activated":"LKR 3,000 one-time payment"}</p>
+     ${data.premium?"":'<button class="btn" onclick="paymentPage()">Activate Full Course</button>'}
+    </div>
+
+    <div class="card">
+     <h3>Certificate</h3>
+     <p>${progress.completed===12?"Course completion requirements met.":"Complete all 12 lessons and pass the examinations."}</p>
+     <button class="btn" onclick="certificate()">View Certificate</button>
+    </div>
+   </div>
+
+   <div class="card">
+    <h2>Your Lessons</h2>
+    ${lessons.map((lesson,index)=>`
+     <div class="card">
+      <span class="tag">Lesson ${index+1}</span>
+      <h3>${esc(lesson.title||LESSONS[index])}</h3>
+      <p class="muted">${lesson.completed?"Completed":"Not completed"}</p>
+      <button class="btn" onclick="openLesson(${lesson.id||index+1})">Open Lesson</button>
+     </div>
+    `).join("")}
+   </div>
+
+   <div class="card">
+    <h2>Payment</h2>
+    <p>Payment Status: ${esc(data.payment_status||"Not submitted")}</p>
+    <button class="btn" onclick="paymentPage()">Payment Details</button>
+   </div>
+
+   ${me.role==="admin"?'<div class="card"><h2>Administration</h2><button class="btn gold" onclick="adminPage()">Open Admin Panel</button></div>':""}
+  `;
+ }catch(error){
+  $("app").innerHTML=`
+   <div class="card">
+    <h2>Dashboard unavailable</h2>
+    <p>${esc(error.message)}</p>
+    <button class="btn" onclick="loginPage()">Login Again</button>
+   </div>`;
+ }
+}
+
+/* PAYMENT */
+async function paymentPage(){
+ if(!me){
+  loginPage();
+  return;
+ }
+
+ let bank={};
+
+ try{
+  const data=await api("/api/payment/details");
+  bank=data.details||{};
+ }catch(e){}
+
+ $("app").innerHTML=`
+  <div class="card">
+   <h1>Full Course Payment</h1>
+   <h2 style="color:#174a38">LKR 3,000</h2>
+   <p>One-time payment for lifetime premium access.</p>
+
+   <div class="notice">
+    Your premium access will be activated after the administrator verifies your bank transfer receipt.
+   </div>
+
+   <h3>Bank Transfer Details</h3>
+   <p><strong>Bank:</strong> ${esc(bank.bank_name||"Please contact administration")}</p>
+   <p><strong>Account Name:</strong> ${esc(bank.account_name||"")}</p>
+   <p><strong>Account Number:</strong> ${esc(bank.account_number||"")}</p>
+   <p><strong>Branch:</strong> ${esc(bank.branch||"")}</p>
+
+   <form onsubmit="uploadSlip(event)">
+    <label>Upload Payment Receipt</label>
+    <input id="slip" type="file" accept="image/*,application/pdf" required>
+    <label>Transfer Reference</label>
+    <input id="reference" required>
+    <button class="btn" type="submit">Submit Payment Receipt</button>
+   </form>
+
+   <p id="paymentError" class="error"></p>
+   <button class="btn light" onclick="dashboard()">Back to Dashboard</button>
+  </div>`;
+}
+
+async function uploadSlip(event){
+ event.preventDefault();
+
+ const file=$("slip").files[0];
+
+ if(!file)return;
+
+ if(file.size>5*1024*1024){
+  message("Maximum file size is 5 MB.");
+  return;
+ }
+
+ const form=new FormData();
+ form.append("slip",file);
+ form.append("reference",$("reference").value);
+
+ try{
+  await api("/api/payment/submit",{
+   method:"POST",
+   body:form
+  });
+
+  message("Payment receipt submitted for administrator verification.");
+  dashboard();
+
+ }catch(error){
+  $("paymentError").textContent=error.message;
+ }
+}
+
+/* CERTIFICATE */
+async function certificate(){
+ try{
+  const data=await api("/api/certificate");
+
+  if(!data.eligible){
+   message("Complete and pass all 12 lessons before receiving your certificate.");
+   return;
+  }
+
+  $("app").innerHTML=`
+   <div class="card" id="certificateCard" style="text-align:center;padding:45px;border:5px double #c3a45b">
+    <h2 style="color:#174a38">GOH INTERNATIONAL BIBLE SCHOOL</h2>
+    <p>COURSE COMPLETION CERTIFICATE</p>
+    <h1 style="font-family:Georgia,serif;color:#142b40">Certificate of Achievement</h1>
+    <p>This certificate is presented to</p>
+    <h1>${esc(data.student_name||me.name)}</h1>
+    <p>For successfully completing the 12-lesson Bible Education Programme.</p>
+    <p>Certificate Number: ${esc(data.certificate_number||"")}</p>
+    <p>Date: ${esc(data.date||"")}</p>
+    <p class="muted">GOH International Bible School</p>
+   </div>
+   <button class="btn" onclick="window.print()">Print Certificate</button>
+   <button class="btn light" onclick="dashboard()">Back</button>
+  `;
+ }catch(error){
+  message(error.message);
+ }
+}
+
+/* ADMIN */
+async function adminPage(){
+ if(!me||me.role!=="admin"){
+  message("Administrator access required.");
+  return;
+ }
+
+ loading();
+
+ try{
+  const data=await api("/api/admin/overview");
+
+  $("app").innerHTML=`
+   <div class="card">
+    <h1>Administrator Dashboard</h1>
+    <p>GOH International Bible School Management</p>
+   </div>
+
+   <div class="grid">
+    <div class="card"><h3>Students</h3><h1>${esc(data.students||0)}</h1></div>
+    <div class="card"><h3>Pending Payments</h3><h1>${esc(data.pending_payments||0)}</h1></div>
+    <div class="card"><h3>Premium Students</h3><h1>${esc(data.premium_students||0)}</h1></div>
+   </div>
+
+   <div class="card">
+    <h2>Manage Lessons</h2>
+    <button class="btn" onclick="adminLessons()">Manage Lessons</button>
+   </div>
+
+   <div class="card">
+    <h2>Payment Verification</h2>
+    <button class="btn" onclick="adminPayments()">Review Payments</button>
+   </div>
+
+   <div class="card">
+    <h2>Student Management</h2>
+    <button class="btn" onclick="adminStudents()">View Students</button>
+   </div>
+  `;
+ }catch(error){
+  $("app").innerHTML=`
+   <div class="card">
+    <h2>Admin panel unavailable</h2>
+    <p>${esc(error.message)}</p>
+   </div>`;
+ }
+}
+
+async function adminLessons(){
+ try{
+  const data=await api("/api/admin/lessons");
+
+  $("app").innerHTML=`
+   <div class="card">
+    <h1>Manage Lessons</h1>
+    <p class="muted">Create and edit Bible lesson content.</p>
+    <label>Lesson</label>
+    <select id="adminLesson">
+     ${data.lessons.map(l=>`<option value="${l.id}">${esc(l.title)}</option>`).join("")}
+    </select>
+    <label>Lesson Content</label>
+    <div class="toolbar">
+     <button class="btn light" onclick="formatText('bold')">Bold</button>
+     <button class="btn light" onclick="formatText('italic')">Italic</button>
+     <button class="btn light" onclick="formatText('insertUnorderedList')">Bullet List</button>
+    </div>
+    <div id="editor" contenteditable="true"></div>
+    <label>Bible References</label>
+    <input id="adminReferences">
+    <label>Published</label>
+    <select id="adminPublished">
+     <option value="1">Published</option>
+     <option value="0">Unpublished</option>
+    </select>
+    <button class="btn" onclick="saveLesson()">Save Lesson</button>
+   </div>
+  `;
+
+  $("adminLesson").onchange=async()=>{
+   const l=data.lessons.find(x=>String(x.id)===$("adminLesson").value);
+   $("editor").innerHTML=l?.content||"";
+   $("adminReferences").value=l?.references||"";
+   $("adminPublished").value=l?.published?"1":"0";
+  };
+
+  $("adminLesson").dispatchEvent(new Event("change"));
+
+ }catch(error){
+  message(error.message);
+ }
+}
+
+function formatText(command){
+ document.execCommand(command,false,null);
+}
+
+async function saveLesson(){
+ try{
+  await api("/api/admin/lessons/save",{
+   method:"POST",
+   body:JSON.stringify({
+    id:Number($("adminLesson").value),
+    content:$("editor").innerHTML,
+    references:$("adminReferences").value,
+    published:Number($("adminPublished").value)
+   })
+  });
+
+  message("Lesson saved.");
+ }catch(error){
+  message(error.message);
+ }
+}
+
+async function adminPayments(){
+ try{
+  const data=await api("/api/admin/payments");
+
+  $("app").innerHTML=`
+   <div class="card">
+    <h1>Payment Verification</h1>
+    <div style="overflow-x:auto">
+     <table>
+      <thead><tr><th>Student</th><th>Reference</th><th>Receipt</th><th>Action</th></tr></thead>
+      <tbody>
+       ${data.payments.map(p=>`
+        <tr>
+         <td>${esc(p.student_name)}</td>
+         <td>${esc(p.reference)}</td>
+         <td><a href="${esc(p.slip_url||"#")}" target="_blank" rel="noopener">View</a></td>
+         <td>
+          <button class="btn" onclick="approvePayment(${p.id})">Approve</button>
+          <button class="btn red" onclick="rejectPayment(${p.id})">Reject</button>
+         </td>
+        </tr>
+       `).join("")}
+      </tbody>
+     </table>
+    </div>
+   </div>
+  `;
+ }catch(error){
+  message(error.message);
+ }
+}
+
+async function approvePayment(id){
+ if(!confirm("Approve this payment and activate lifetime premium access?"))return;
+
+ try{
+  await api("/api/admin/payments/approve",{
+   method:"POST",
+   body:JSON.stringify({payment_id:id})
+  });
+  message("Payment approved.");
+  adminPayments();
+ }catch(error){
+  message(error.message);
+ }
+}
+
+async function rejectPayment(id){
+ if(!confirm("Reject this payment?"))return;
+
+ try{
+  await api("/api/admin/payments/reject",{
+   method:"POST",
+   body:JSON.stringify({payment_id:id})
+  });
+  message("Payment rejected.");
+  adminPayments();
+ }catch(error){
+  message(error.message);
+ }
+}
+
+async function adminStudents(){
+ try{
+  const data=await api("/api/admin/students");
+
+  $("app").innerHTML=`
+   <div class="card">
+    <h1>Registered Students</h1>
+    <div style="overflow-x:auto">
+     <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Premium</th></tr></thead>
+      <tbody>
+       ${data.students.map(s=>`
+        <tr>
+         <td>${esc(s.name)}</td>
+         <td>${esc(s.email)}</td>
+         <td>${esc(s.mobile)}</td>
+         <td>${s.premium?"Yes":"No"}</td>
+        </tr>
+       `).join("")}
+      </tbody>
+     </table>
+    </div>
+   </div>
+  `;
+ }catch(error){
+  message(error.message);
+ }
+}
+
+/* TERMS */
+function showTerms(){
+ $("app").innerHTML=`
+  <div class="card">
+   <h1>Terms and Conditions</h1>
+   <p>Welcome to GOH International Bible School.</p>
+   <h3>1. Registration</h3>
+   <p>Students must provide accurate registration information.</p>
+   <h3>2. Course Fee</h3>
+   <p>The full course fee is LKR 3,000 as a one-time payment. Premium access is activated after payment verification.</p>
+   <h3>3. Course Access</h3>
+   <p>Lesson 1 is available as a free introductory lesson. Lessons 2 to 12 require premium access.</p>
+   <h3>4. Examinations</h3>
+   <p>Each lesson examination contains 50 multiple-choice questions. A minimum of 35 correct answers is required to pass.</p>
+   <h3>5. Certificate</h3>
+   <p>A course completion certificate is issued after all 12 lessons are successfully completed. This is an independent Bible education certificate and is not a government or university qualification.</p>
+   <h3>6. Acceptable Use</h3>
+   <p>Students must not share accounts, cheat in examinations or misuse course materials.</p>
+   <h3>7. Administration</h3>
+   <p>GOH International Bible School may update course materials and policies when necessary.</p>
+  </div>`;
+}
+
+/* PRIVACY */
+function showPrivacy(){
+ $("app").innerHTML=`
+  <div class="card">
+   <h1>Privacy Policy</h1>
+   <p>GOH International Bible School respects student privacy.</p>
+   <h3>Information Collected</h3>
+   <p>We may collect student names, email addresses, mobile numbers, examination results and payment verification records.</p>
+   <h3>Use of Information</h3>
+   <p>Information is used for account management, course delivery, examinations, payment verification and certificates.</p>
+   <h3>Payment Receipts</h3>
+   <p>Payment receipts are accessible only to authorized administrators for verification.</p>
+   <h3>Security</h3>
+   <p>Reasonable security measures are used to protect student information.</p>
+   <h3>Contact</h3>
+   <p>Contact GOH International Bible School for privacy-related questions.</p>
+  </div>`;
+}
+
+/* STARTUP */
+async function init(){
+ await checkSession();
+
+ // Google OAuth callback handling is completed by the Worker.
+ if(new URLSearchParams(location.search).has("login")){
+  history.replaceState({},document.title,location.pathname);
+  await checkSession();
+ }
+
+ if(me){
+  dashboard();
+ }else{
+  home();
+ }
+}
+
+init();
+</script>
+</body>
+</html>
