@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOOM 회의 관리 및 출석 보고서 완벽 가이드</title>
+<style>
+:root {
+  --navy:#10243e;
+  --blue:#1769aa;
+  --gold:#e8b84b;
+  --bg:#f3f6fa;
+  --text:#263449;
+  --muted:#64748b;
+  --green:#16794e;
+  --red:#b93838;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  line-height:1.8;
+}
+header{
+  background:linear-gradient(135deg,#10243e,#205083);
+  color:white;
+  padding:45px 20px;
+  text-align:center;
+}
+header h1{font-size:30px;line-height:1.4;margin:0 0 12px}
+header p{max-width:780px;margin:auto;color:#e7edf6}
+.container{max-width:950px;margin:auto;padding:18px}
+.card{
+  background:white;
+  border:1px solid #e0e7ef;
+  border-radius:14px;
+  padding:23px;
+  margin:18px 0;
+  box-shadow:0 4px 15px #10243e0b;
+}
+h2{color:var(--navy);font-size:23px;margin-top:0}
+h3{color:#174b7b;font-size:18px;margin-bottom:8px}
+p{margin:8px 0}
+.step{
+  border-bottom:1px solid #e7ebf0;
+  padding:20px 0;
+}
+.step:last-child{border-bottom:0}
+.number{
+  display:inline-grid;
+  place-items:center;
+  width:34px;height:34px;
+  border-radius:50%;
+  background:var(--navy);
+  color:white;
+  font-weight:bold;
+  margin-right:8px;
+}
+.note,.warning,.success{
+  padding:14px 16px;
+  border-radius:9px;
+  margin:14px 0;
+}
+.note{background:#fff8e8;border-left:4px solid var(--gold)}
+.warning{background:#fff0ef;border-left:4px solid var(--red)}
+.success{background:#eaf7ef;border-left:4px solid var(--green)}
+a.button{
+  display:inline-block;
+  padding:10px 15px;
+  margin:7px 5px 7px 0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+a.textlink{color:#075ca8;font-weight:bold;overflow-wrap:anywhere}
+ul,ol{padding-left:25px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #dce4ed;padding:11px;text-align:left;vertical-align:top}
+th{background:#edf2f7;color:var(--navy)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:600px){
+ header h1{font-size:24px}
+ .card{padding:16px}
+ table{font-size:13px}
+}
+@media print{
+ body{background:white}
+ .card{box-shadow:none;break-inside:avoid}
+ a.button{background:white;color:#075ca8;border:1px solid #075ca8}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ZOOM 회의 관리 및 출석 보고서<br>완벽 단계별 안내서</h1>
+  <p>
+    목회자 및 교회 관리자용 공식 안내서<br>
+    회의 예약 · 대체 호스트 · 일정 예약 권한 · 화면 공유 · 출석 보고서
+  </p>
+</header>
+
+<div class="container">
+
+<section class="card">
+<h2>1. 이 안내서의 목적</h2>
+<p>
+이 안내서는 교회 Zoom 회의를 보다 체계적으로 관리하기 위한 안내서입니다.
+담당자가 매번 다른 사람에게 도움을 요청하지 않고도,
+허용된 권한 범위 안에서 회의를 시작하고 관리하며 출석 보고서를 확인할 수 있도록 설명합니다.
+</p>
+
+<div class="success">
+<strong>목표</strong>
+<ul>
+<li>회의를 시작하고 진행하기</li>
+<li>참가자 관리하기</li>
+<li>PDF, 문서, PowerPoint 및 동영상 공유하기</li>
+<li>회의 참가자와 참석 시간 확인하기</li>
+<li>출석 보고서 다운로드하기</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>2. 먼저 알아야 할 Zoom 권한의 차이</h2>
+
+<table>
+<tr>
+<th>권한</th>
+<th>주요 기능</th>
+</tr>
+<tr>
+<td><strong>Alternative Host<br>(대체 호스트)</strong></td>
+<td>지정된 회의를 주최자 대신 시작하고 관리할 수 있습니다.</td>
+</tr>
+<tr>
+<td><strong>Scheduling Privilege<br>(일정 예약 권한)</strong></td>
+<td>다른 사용자를 대신하여 회의를 예약하고, 허용된 경우 해당 회의의 보고서에 접근할 수 있습니다.</td>
+</tr>
+<tr>
+<td><strong>Reports Access<br>(보고서 접근 권한)</strong></td>
+<td>권한이 부여된 위임 회의의 출석 및 회의 보고서를 확인할 수 있습니다.</td>
+</tr>
+<tr>
+<td><strong>Account Admin<br>(계정 관리자)</strong></td>
+<td>Zoom 계정 전체의 사용자, 설정 및 관리 기능을 관리하는 별도의 권한입니다.</td>
+</tr>
+</table>
+
+<div class="warning">
+<strong>중요한 안내</strong><br>
+대체 호스트와 일정 예약 권한을 부여한다고 해서 해당 사용자가 Zoom 계정의 전체 관리자가 되는 것은 아닙니다.
+계정 전체의 관리 권한이 필요하다면 계정 소유자 또는 관리자가 별ியாக Admin 또는 적절한 Custom Role 권한을 부여해야 합니다.
+</div>
+
+<p><strong>공식 Zoom 안내:</strong></p>
+<a class="button" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067150" target="_blank">Zoom 공식 권한 안내</a>
+</section>
+
+<section class="card">
+<h2>3. 준비 사항</h2>
+<p>설정을 시작하기 전에 다음 사항을 확인해 주십시오.</p>
+<ul>
+<li>Pastor의 Zoom 계정 로그인 이메일</li>
+<li>권한을 받을 담당자의 Zoom 로그인 이메일</li>
+<li>Pastor 계정의 관리자 접근 권한</li>
+<li>두 계정이 일정 예약 권한의 계정 및 라이선스 요건을 충족하는지 여부</li>
+<li>Zoom 웹 포털에 로그인할 수 있는 컴퓨터 또는 노트북</li>
+</ul>
+
+<div class="warning">
+Zoom의 Scheduling Privilege는 일반적으로 같은 Zoom 계정에 속한 Licensed 사용자 간에 제공됩니다. 별도 계정인 경우에는 연결된 계க்குகளுக்கான தகுதி விதிகள் பொருந்தலாம். இலவச அல்லது வேறு நிறுவனக் கணக்குகளுக்கு இது தானாகச் செயல்படும் என்று கருத வேண்டாம்.
+</div>
+
+<a class="button" href="https://zoom.com/signin" target="_blank">Zoom 공식 로그인 페이지</a>
+</section>
+
+<section class="card">
+<h2>4. 1단계 – Zoom 계정에 로그인하기</h2>
+
+<div class="step">
+<h3><span class="number">1</span>Zoom 공식 웹사이트 열기</h3>
+<ol>
+<li>인터넷 브라우저를 실행합니다.</li>
+<li>주소창에 <strong>https://zoom.com</strong>을 입력합니다.</li>
+<li>오른쪽 위의 Sign In을 클릭합니다.</li>
+<li>Pastor의 Zoom 계정 이메일과 비밀번호로 로그인합니다.</li>
+</ol>
+<a class="button" href="https://zoom.com/signin" target="_blank">공식 로그인 페이지 열기</a>
+</div>
+
+<div class="step">
+<h3><span class="number">2</span>Admin Center 확인하기</h3>
+<ol>
+<li>로그인 후 프로필 사진 또는 계정 메뉴를 클릭합니다.</li>
+<li>Admin Center 메뉴가 있는지 확인합니다.</li>
+<li>해당 메뉴가 보이면 클릭합니다.</li>
+</ol>
+<div class="warning">
+Admin Center가 보이지 않는다면 현재 로그인한 계정에 관리자 권한이 없을 수 있습니다. 계정 소유자 또는 관리자에게 도움을 요청하십시오.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. 2단계 – Scheduling Privilege 기능 활성화하기</h2>
+
+<div class="step">
+<h3><span class="number">3</span>관리자 설정으로 이동하기</h3>
+<ol>
+<li>Admin Center를 엽니다.</li>
+<li>Settings를 선택합니다.</li>
+<li>Meeting을 선택합니다.</li>
+<li>More Settings 또는 추가 설정 영역으로 이동합니다.</li>
+</ol>
+<a class="button" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067150" target="_blank">공식 설정 안내 및 화면 참조</a>
+</div>
+
+<div class="step">
+<h3><span class="number">4</span>일정 예약 권한 활성화하기</h3>
+<ol>
+<li>Allow users to assign scheduling privileges to others 항목을 찾습니다.</li>
+<li>해당 기능을 ON으로 변경합니다.</li>
+<li>확인 창이 나타나면 Enable을 선택합니다.</li>
+<li>Reports 접근 관련 옵션이 표시되면 필요한 보고서 접근을 허용합니다.</li>
+<li>변경 사항을 저장합니다.</li>
+</ol>
+<div class="note">
+계정 관리자 설정에 따라 메뉴 이름이나 표시 위치가 다를 수 있습니다. 화면에 해당 옵션이 보이지 않는 경우 계정 소유자 또는 Zoom 관리자에게 확인하십시오.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>6. 3단계 – 담당자에게 Scheduling Privilege 부여하기</h2>
+
+<div class="step">
+<h3><span class="number">5</span>Pastor의 Zoom 설정 열기</h3>
+<ol>
+<li>Zoom 웹 포털에 Pastor 계정으로 로그인합니다.</li>
+<li>프로필 메뉴에서 Settings를 선택합니다.</li>
+<li>Meeting을 선택합니다.</li>
+<li>Other 항목으로 이동합니다.</li>
+<li>Schedule Privilege 영역을 찾습니다.</li>
+</ol>
+<a class="button" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061749" target="_blank">Zoom 공식 Scheduling Privilege 안내</a>
+</div>
+
+<div class="step">
+<h3><span class="number">6</span>담당자의 이메일 추가하기</h3>
+<ol>
+<li>Assign scheduling privilege to 항목을 찾습니다.</li>
+<li>Add 버튼을 클릭합니다.</li>
+<li>권한을 받을 담당자의 Zoom 로그인 이메일을 입력합니다.</li>
+<li>검색 결과에서 올바른 사용자를 선택합니다.</li>
+<li>Reports 접근 옵션이 있다면 선택합니다.</li>
+<li>Save 버튼을 클릭합니다.</li>
+</ol>
+
+<div class="success">
+설정이 성공하면 해당 담당자는 허용된 범위 안에서 Pastor를 대신하여 회의를 예약하고, 보고서 접근 권한이 부여된 회의의 보고서를 확인할 수 있습니다.
+</div>
+
+<div class="warning">
+Reports 권한은 모든 Zoom 회의의 보고서를 볼 수 있는 무제限 அதிகாரம் அல்ல. 위임 관계와 Zoom கணக்கு தகுதி நிபந்தனைகளுக்கு உட்பட்டது.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>7. 4단계 – 담당자를 Alternative Host로 지정하기</h2>
+
+<div class="step">
+<h3><span class="number">7</span>회의 예약 메뉴 열기</h3>
+<ol>
+<li>Zoom 웹 포털에서 Meetings를 클릭합니다.</li>
+<li>Schedule a Meeting을 선택합니다.</li>
+<li>회의 제목을 입력합니다.</li>
+<li>날짜와 시작 시간을 설정합니다.</li>
+<li>필요한 회의 옵션을 설정합니다.</li>
+</ol>
+</div>
+
+<div class="step">
+<h3><span class="number">8</span>Alternative Host 이메일 추가하기</h3>
+<ol>
+<li>회의 예약 화면에서 Options 또는 Show 옵션을 확인합니다.</li>
+<li>Alternative Hosts 항목을 찾습니다.</li>
+<li>담당자의 Zoom 이메일을 입력합니다.</li>
+<li>Save 버튼을 클릭합니다.</li>
+</ol>
+<a class="button" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067027" target="_blank">공식 Alternative Host 안내</a>
+
+<div class="note">
+Alternative Host는 각 회의에 지정해야 합니다. 이 설정이 모든 எதிர்கால கூட்டங்களுக்கும் நிரந்தரமாக தானாகப் பொருந்தும் என்று கருத வேண்டாம். Zoom கணக்கு மற்றும் உரிமத் தகுதிகள் பொருந்த வேண்டும்.
+</div>
+</div>
+
+<div class="step">
+<h3><span class="number">9</span>담당자가 회의 시작하기</h3>
+<ol>
+<li>담당자는 자신의 Zoom 계정으로 로그인합니다.</li>
+<li>Zoom 앱 또는 웹 포털에서 지정된 회의를 확인합니다.</li>
+<li>회의 시작 시간이 되면 Start를 클릭합니다.</li>
+<li>Host 컨트롤이 표시되는지 확인합니다.</li>
+</ol>
+<p>이제 해당 담당자는 지정된 회의에서 대체 호스트 권한으로 회의를 진행할 수 있습니다.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>8. 5단계 – PDF, PowerPoint 및 동영상 공유하기</h2>
+
+<div class="step">
+<h3><span class="number">10</span>PDF 파일 공유하기</h3>
+<ol>
+<li>회의 전에 컴퓨터에서 PDF 파일을 엽니다.</li>
+<li>Zoom 회의에 입장합니다.</li>
+<li>화면 아래의 Share 버튼을 클릭합니다.</li>
+<li>PDF가 열려 있는 창을 선택하거나 화면 전체를 선택합니다.</li>
+<li>Share를 클릭합니다.</li>
+<li>공유를 끝내려면 Stop Share를 클릭합니다.</li>
+</ol>
+<div class="note">
+개인 정보가 포함된 다른 창을 공유하지 않도록 주의하십시오. 필요한 PDF 파일만 공유하는 것이 좋습니다.
+</div>
+</div>
+
+<div class="step">
+<h3><span class="number">11</span>PowerPoint 공유하기</h3>
+<ol>
+<li>PowerPoint 파일을 미리 엽니다.</li>
+<li>Zoom에서 Share를 클릭합니다.</li>
+<li>PowerPoint 창을 선택합니다.</li>
+<li>Share를 클릭합니다.</li>
+<li>슬라이드 쇼를 시작합니다.</li>
+<li>발표가 끝나면 Stop Share를 클릭합니다.</li>
+</ol>
+</div>
+
+<div class="step">
+<h3><span class="number">12</span>동영상과 소리 공유하기</h3>
+<ol>
+<li>공유할 동영상을 컴퓨터에서 준비합니다.</li>
+<li>Zoom에서 Share를 클릭합니다.</li>
+<li>동영상이 재생되는 창을 선택합니다.</li>
+<li>가능한 경우 Share sound 옵션을 선택합니다.</li>
+<li>동영상 공유에 적합한 Optimize 옵션이 표시되면 필요에 따라 선택합니다.</li>
+<li>Share를 클릭하고 동영상을 재생합니다.</li>
+<li>끝나면 Stop Share를 클릭합니다.</li>
+</ol>
+</div>
+
+<a class="button" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067488" target="_blank">Zoom 공식 화면 공유 도움말</a>
+</section>
+
+<section class="card">
+<h2>9. 6단계 – 참가자 관리하기</h2>
+
+<div class="step">
+<h3><span class="number">13</span>참가자 목록 확인하기</h3>
+<ol>
+<li>회의 중 Participants 버튼을 클릭합니다.</li>
+<li>현재 참가자 목록을 확인합니다.</li>
+<li>참가자의 이름과 연결 상태를 확인합니다.</li>
+<li>필요한 경우 음소거 또는 참가자 관리 기능을 사용합니다.</li>
+</ol>
+</div>
+
+<div class="step">
+<h3><span class="number">14</span>참가자에게 화면 공유 허용하기</h3>
+<ol>
+<li>Host 컨트롤에서 Share 옆의 화살표 또는 관련 설정을 클릭합니다.</li>
+<li>Who can share? 옵션을 확인합니다.</li>
+<li>필요한 경우 All Participants를 선택합니다.</li>
+<li>보안상 필요한 경우 Host Only로 다시 변경합니다.</li>
+</ol>
+<div class="note">
+회의 진행 중 화면 공유 권한은 회의 설정 및 현재 Host 권한에 따라 달라질 수 있습니다.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>10. 7단계 – 출석 보고서 확인 및 다운로드</h2>
+
+<div class="step">
+<h3><span class="number">15</span>Zoom 보고서 페이지 열기</h3>
+<ol>
+<li>담당자는 자신의 Zoom 계정으로 웹 포털에 로그인합니다.</li>
+<li>Account 메뉴에서 Reports를 선택합니다.</li>
+<li>Meetings & Webinars 영역으로 이동합니다.</li>
+<li>Meeting and webinar history를 선택합니다.</li>
+</ol>
+<a class="button" href="https://support.zoom.com/hc/en/article?ampDeviceId=58fb8291-4163-4238-8403-72efb0172374&ampSessionId=1785446058783&id=zm_kb&sysparm_article=KB0073594" target="_blank">Zoom 공식 출석 보고서 안내</a>
+</div>
+
+<div class="step">
+<h3><span class="number">16</span>회의 검색하기</h3>
+<ol>
+<li>검색할 날짜 범위를 설정합니다.</li>
+<li>필요한 회의를 찾습니다.</li>
+<li>회의 제목과 날짜를 확인합니다.</li>
+<li>해당 회의의 참가자 보고서 또는 상세 정보를 엽니다.</li>
+</ol>
+</div>
+
+<div class="step">
+<h3><span class="number">17</span>참가자 정보 확인하기</h3>
+<p>보고서에서 제공되는 정보에는 다음 항목이 포함될 수 있습니다.</p>
+<ul>
+<li>참가자 이름</li>
+<li>참가한 시간 (Join Time)</li>
+<li>나간 시간 (Leave Time)</li>
+<li>회의 참여 시간 (Duration)</li>
+<li>참가자별 연결 기록</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span class="number">18</span>보고서 다운로드하기</h3>
+<ol>
+<li>참가자 보고서를 엽니다.</li>
+<li>Export 또는 CSV 다운로드 옵션을 선택합니다.</li>
+<li>파일을 컴퓨터에 저장합니다.</li>
+<li>Excel 등에서 파일을 열어 출석 내용을 확인합니다.</li>
+</ol>
+<div class="warning">
+Zoom의 Meeting History 보고서 이용에는 Pro, Business, Education 또는 Enterprise போன்ற தகுதியான திட்டம் தேவைப்படலாம். அறிக்கை உருவாகும் நேரம் மற்றும் அணுகல் கிடைப்பதும் கணக்கு அமைப்புகளுக்கு உட்பட்டது.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>11. முக்கியமான கேள்விகள் மற்றும் தீர்வுகள்</h2>
+
+<h3>Q1. Alternative Host மட்டும் கொடுத்தால் Attendance Report பார்க்க முடியுமா?</h3>
+<p>Alternative Host அதிகாரம் மட்டும் Reports அணுகலை உறுதி செய்யாது. Scheduling Privilege மற்றும் Reports Access தேவையான இடங்களில் தனியாக அமைக்கப்பட வேண்டும்.</p>
+
+<h3>Q2. Scheduling Privilege மட்டும் இருந்தால் Meeting-ஐ Host ஆகத் தொடங்க முடியுமா?</h3>
+<p>Scheduling Privilege என்பது கூட்டங்களை மற்றொருவருக்காகத் திட்டமிடும் அதிகாரம். குறிப்பிட்ட கூட்டத்தை Host ஆகத் தொடங்க Alternative Host நியமனம் தேவைப்படலாம்.</p>
+
+<h3>Q3. PDF பகிர்வதற்கு Co-host தேவையா?</h3>
+<p>இல்லை. Host அனுமதித்தால் சாதாரண Participant கூட Screen Share செய்ய முடியும். ஆனால் Meeting நிர்வாக அதிகாரம் வேறுபட்டது.</p>
+
+<h3>Q4. எனக்கு முழு Zoom Admin அதிகாரம் கிடைக்குமா?</h3>
+<p>இல்லை. Alternative Host மற்றும் Scheduling Privilege ஆகியவை Account Admin அதிகாரத்துக்கு சமமானவை அல்ல. Account முழுவதையும் நிர்வகிக்க தனி Admin அல்லது Custom Role அனுமதி தேவை.</p>
+
+<h3>Q5. எல்லா Meeting-களுக்கும் நிரந்தரமாக Alternative Host ஆக இருக்க முடியுமா?</h3>
+<p>Alternative Host பொதுவாக ஒவ்வொரு Meeting-க்கும் நியமிக்கப்பட வேண்டும். மீண்டும் மீண்டும் நடைபெறும் கூட்டங்களுக்கும் அந்த Meeting அமைப்பைச் சரிபார்க்க வேண்டும்.</p>
+
+<h3>Q6. Reports விருப்பம் தெரியவில்லை என்றால் என்ன செய்வது?</h3>
+<p>Zoom Account Admin அமைப்புகள், கணக்கு வகை, உரிமம் மற்றும் Scheduling Privilege தகுதிகளைச் சரிபார்க்க வேண்டும்.</p>
+</section>
+
+<section class="card">
+<h2>12. அதிகாரப்பூர்வ Zoom ஆதாரங்கள்</h2>
+<p>கீழே உள்ள இணைப்புகள் Zoom-ன் அதிகாரப்பூர்வ Help Center-க்கு செல்கின்றன. ஒவ்வொரு வழிகாட்டியிலும் கிடைக்கும் உண்மையான Zoom திரைக் காட்சிகளைப் பார்த்து அமைப்புகளைச் செய்யலாம்.</p>
+
+<ol>
+<li><a class="textlink" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067150" target="_blank">Managing Scheduling Privilege and Alternative Hosts</a></li>
+<li><a class="textlink" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061749" target="_blank">Using Scheduling Privilege</a></li>
+<li><a class="textlink" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067027" target="_blank">Alternative Host Guide</a></li>
+<li><a class="textlink" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067488" target="_blank">Screen Sharing Help</a></li>
+<li><a class="textlink" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0073594" target="_blank">Meeting and Webinar History Reports</a></li>
+</ol>
+
+<div class="success">
+<strong>보안 안내:</strong> Zoom 로그인 비밀번호나 인증 코드를 மற்றவர்களுடன் பகிர வேண்டாம். தேவையான அதிகாரங்களை மட்டும் வழங்குங்கள். அமைப்புகளை மாற்றுவதற்கு முன் சரியான Zoom கணக்கில் உள்நுழைந்துள்ளீர்கள் என்பதை உறுதிசெய்யவும்.
+</div>
+</section>
+
+<section class="card">
+<h2>13. 최종 확인 체크리스트</h2>
+<ul>
+<li>□ Zoom 계정의 관리자 설정 확인 완료</li>
+<li>□ Scheduling Privilege 활성화 완료</li>
+<li>□ 담당자 이메일 추가 완료</li>
+<li>□ Reports 접근 허용 완료</li>
+<li>□ Alternative Host 지정 완료</li>
+<li>□ 담당자가 회의를 시작할 수 있는지 테스트 완료</li>
+<li>□ PDF 및 동영상 공유 테스트 완료</li>
+<li>□ 참가자 관리 기능 확인 완료</li>
+<li>□ 출석 보고서 조회 및 다운로드 테스트 완료</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<p>ZOOM MEETING MANAGEMENT GUIDE</p>
+<p>이 문서는 교회 회의 운영을 위한 안내 자료입니다.</p>
+<p>Zoom의 기능, 메뉴 이름 및 계정 요건은 요லையின்படி மாறக்கூடும். சமீபத்திய விதிகளுக்கு Zoom அதிகாரப்பூர்வ Help Center-ஐப் பார்க்கவும்.</p>
+</footer>
+
+</body>
+</html>
