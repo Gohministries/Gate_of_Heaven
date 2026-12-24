@@ -3,213 +3,354 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b50">
-<meta name="description" content="교회 목회자를 위한 Zoom 회의 독립 운영, 대체 호스트, 예약 권한, 참가자 관리 및 출석 보고서 다운로드 실무 안내서">
+<meta name="description" content="교회 Zoom 회의 독립 운영 및 권한 설정 완전 안내서">
+<meta name="theme-color" content="#10233f">
 <title>교회 Zoom 회의 독립 운영 및 권한 설정 완전 안내서</title>
+
 <style>
 :root{
-  --navy:#102b50;
-  --blue:#1769aa;
-  --blue2:#eaf4ff;
-  --gold:#bd9954;
-  --ink:#243247;
-  --muted:#65748a;
-  --line:#dce4ee;
-  --bg:#f3f6fa;
-  --white:#fff;
-  --red:#a52b35;
-  --redbg:#fff0f0;
-  --green:#176b4b;
-  --greenbg:#eaf8f0;
-  --shadow:0 5px 22px rgba(16,43,80,.07);
+  --navy:#10233f;
+  --navy2:#18385d;
+  --gold:#c7a45b;
+  --bg:#f3f5f8;
+  --white:#ffffff;
+  --text:#263449;
+  --muted:#68778b;
+  --line:#dce3eb;
+  --blue:#eaf2fb;
+  --green:#eaf7ef;
+  --yellow:#fff7e5;
+  --red:#fff0ef;
+  --shadow:0 8px 30px rgba(16,35,63,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   background:var(--bg);
-  color:var(--ink);
-  font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--text);
+  font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  line-height:1.75;
   font-size:15px;
-  line-height:1.85;
-  word-break:keep-all;
 }
-a{color:#075fa8;text-decoration:none;overflow-wrap:anywhere}
+a{color:#145da0;text-decoration:none}
 a:hover{text-decoration:underline}
-button{font:inherit}
 .topbar{
-  background:linear-gradient(125deg,#0b203c,#174b7d);
-  color:#fff;padding:13px 5%;display:flex;
-  justify-content:space-between;align-items:center;gap:15px;
+  background:var(--navy);
+  color:white;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
 }
-.brand{font-weight:800;letter-spacing:.3px}
-.topbar small{color:#dce9f8}
-.print-btn{
-  background:#fff;color:var(--navy);border:0;border-radius:8px;
-  padding:9px 16px;font-weight:800;cursor:pointer;
+.brand{font-weight:800;letter-spacing:.4px}
+.translate-area{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13px;
+}
+#google_translate_element{
+  background:white;
+  color:#222;
+  border-radius:7px;
+  padding:5px 8px;
+  min-height:35px;
+}
+.goog-te-gadget{font-family:Arial!important;font-size:12px!important}
+.goog-te-gadget .goog-te-combo{
+  margin:0!important;
+  padding:7px;
+  border:1px solid #ccd5df;
+  border-radius:5px;
+  max-width:210px;
+}
+.skip{
+  color:white;
+  border:1px solid rgba(255,255,255,.35);
+  padding:5px 10px;
+  border-radius:6px;
 }
 .hero{
-  background:linear-gradient(135deg,#102b50,#1d5486);
-  color:#fff;padding:65px 22px 58px;text-align:center;
+  background:linear-gradient(135deg,#10233f,#214a70);
+  color:white;
+  padding:58px 22px 48px;
+  text-align:center;
   border-bottom:5px solid var(--gold);
 }
-.hero .eyebrow{color:#e8d29e;font-weight:700;letter-spacing:2px}
-.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.35;margin:15px auto;max-width:950px}
-.hero p{max-width:820px;margin:15px auto;color:#e5eef8;font-size:16px}
-.hero-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:25px}
-.hero-meta span{border:1px solid #7796b5;border-radius:30px;padding:5px 13px;font-size:13px}
-.layout{max-width:1280px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;align-items:start}
-.toc{
-  position:sticky;top:15px;max-height:calc(100vh - 30px);
-  overflow:auto;background:#fff;border:1px solid var(--line);
-  border-radius:13px;padding:20px;box-shadow:var(--shadow);
+.hero .eyebrow{
+  color:#e4c77f;
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:12px;
 }
-.toc h2{font-size:17px;color:var(--navy);margin:0 0 12px}
-.toc ol{padding-left:22px;margin:0}
-.toc li{margin:5px 0;font-size:13px;line-height:1.6}
-.toc a{color:#40536b}
+.hero h1{
+  max-width:900px;
+  margin:12px auto;
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.3;
+}
+.hero p{
+  max-width:800px;
+  margin:15px auto;
+  color:#e4ebf4;
+  font-size:16px;
+}
+.hero-tags{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:25px;
+}
+.hero-tags span{
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.08);
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:12px;
+}
+.layout{
+  max-width:1240px;
+  margin:25px auto;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+.sidebar{
+  position:sticky;
+  top:15px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 30px);
+  overflow:auto;
+}
+.sidebar h3{
+  margin:0 0 12px;
+  color:var(--navy);
+  font-size:16px;
+}
+.sidebar a{
+  display:block;
+  color:#40536b;
+  padding:7px 9px;
+  border-radius:6px;
+  font-size:13px;
+  line-height:1.5;
+}
+.sidebar a:hover{background:var(--blue);text-decoration:none}
 .content{min-width:0}
-.part{
-  background:#fff;border:1px solid var(--line);border-radius:14px;
-  margin-bottom:24px;padding:clamp(19px,3vw,35px);
-  box-shadow:var(--shadow);scroll-margin-top:20px;
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:clamp(19px,3vw,30px);
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
 }
-.part-heading{
-  display:flex;align-items:center;gap:14px;
-  border-bottom:2px solid #e7edf4;padding-bottom:17px;margin-bottom:22px;
+.chapter{scroll-margin-top:20px}
+.chapter-heading{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  border-bottom:1px solid var(--line);
+  padding-bottom:15px;
+  margin-bottom:22px;
 }
-.part-number{
-  flex:none;background:var(--navy);color:#fff;border-radius:9px;
-  min-width:43px;height:43px;display:grid;place-items:center;font-weight:900;
+.chapter-number{
+  flex:0 0 43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:white;
+  border-radius:9px;
+  font-weight:800;
 }
-h2{font-size:23px;line-height:1.45;color:var(--navy);margin:0}
-h3{font-size:19px;color:#174c7d;margin:28px 0 12px}
-h4{font-size:16px;color:#263e5a;margin:20px 0 8px}
-p{margin:10px 0}
-ul,ol{padding-left:24px}
+h2{color:var(--navy);font-size:25px;line-height:1.4;margin:0}
+h3{color:var(--navy2);font-size:18px;margin:25px 0 10px}
+h4{color:#304963;font-size:15px;margin:18px 0 7px}
+p{margin:9px 0}
+ul,ol{padding-left:23px}
 li{margin:6px 0}
-.lead{font-size:16px;color:#465a73}
-.step{
-  border:1px solid #dce6f1;border-left:4px solid var(--blue);
-  border-radius:10px;padding:17px 19px;margin:15px 0;background:#fbfdff;
-}
-.step-title{font-weight:800;color:var(--navy);font-size:16px;margin-bottom:8px}
-.step-no{
-  display:inline-grid;place-items:center;background:#1769aa;color:#fff;
-  width:27px;height:27px;border-radius:50%;font-size:13px;margin-right:7px;
-}
-.instruction{
-  background:var(--blue2);border:1px solid #c8e0f7;
-  border-radius:9px;padding:15px 18px;margin:16px 0;
+.callout{
+  border-left:4px solid #3d79b7;
+  background:var(--blue);
+  padding:14px 16px;
+  border-radius:6px;
+  margin:15px 0;
 }
 .warning{
-  background:var(--redbg);border:1px solid #efc8cc;
-  border-left:5px solid #c33c48;border-radius:9px;padding:15px 18px;margin:17px 0;
+  border-left-color:#d39b32;
+  background:var(--yellow);
 }
 .success{
-  background:var(--greenbg);border:1px solid #c8e8d6;
-  border-left:5px solid #299568;border-radius:9px;padding:15px 18px;margin:17px 0;
+  border-left-color:#39945d;
+  background:var(--green);
 }
-.note{
-  background:#fff8e9;border:1px solid #f0dfb7;
-  border-left:5px solid var(--gold);border-radius:9px;padding:15px 18px;margin:17px 0;
+.danger{
+  border-left-color:#c85a52;
+  background:var(--red);
 }
-.label{font-weight:800;color:var(--navy)}
+.step{
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:15px 17px;
+  margin:12px 0;
+  background:#fff;
+}
+.step strong{color:var(--navy)}
+.step .step-label{
+  color:#9b7734;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.5px;
+}
 .path{
-  display:block;background:#edf2f7;color:#1c3859;border-radius:6px;
-  padding:9px 12px;margin:9px 0;font-weight:800;overflow-wrap:anywhere;
+  display:inline-block;
+  background:#edf2f7;
+  border:1px solid #d8e0e9;
+  border-radius:5px;
+  padding:3px 7px;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  color:#213d5b;
+  margin:2px 0;
 }
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;line-height:1.65}
-th,td{border:1px solid #dce4ee;padding:11px 10px;text-align:left;vertical-align:top}
-th{background:#eaf1f8;color:#153a60;font-weight:800}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:14px 0;
+  font-size:13px;
+}
+th,td{
+  border:1px solid var(--line);
+  padding:10px;
+  text-align:left;
+  vertical-align:top;
+}
+th{background:#eaf0f6;color:var(--navy)}
 tr:nth-child(even) td{background:#fafbfd}
-.table-wrap{overflow-x:auto}
-.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800;background:#e8f0fa;color:#164d80}
-.badge.red{background:#fde8e9;color:#9a2631}
-.badge.green{background:#e3f5eb;color:#176b4b}
-.diagram{
-  padding:18px;background:#f5f8fc;border:1px solid var(--line);
-  border-radius:12px;margin:18px 0;text-align:center;
-}
-.diagram-row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
-.diagram-box{
-  background:#fff;border:2px solid #8daac7;border-radius:9px;
-  padding:12px 15px;min-width:135px;font-weight:800;color:#173b60;
-}
-.diagram-box.primary{background:#e6f2ff;border-color:#2774b7}
-.arrow{font-size:22px;color:#8c9caf;font-weight:900}
-.diagram-caption{font-size:12px;color:var(--muted);margin-top:12px}
-.figure{
-  border:1px dashed #9aafc5;background:#f8fafc;border-radius:10px;
-  padding:16px;margin:15px 0;
-}
-.figure-title{font-weight:800;color:#193e65;margin-bottom:8px}
-.figure img{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:6px}
-.figure figcaption{font-size:13px;color:#52647a}
-.official-link{
-  display:inline-block;margin-top:8px;padding:7px 11px;
-  border-radius:6px;background:#edf5fc;border:1px solid #c9dced;font-size:13px;font-weight:700;
-}
-.image-unavailable{
-  background:#fff8e9;border:1px dashed #c7a866;border-radius:8px;
-  padding:12px;font-size:13px;color:#5b4b2d;
-}
-.checklist{list-style:none;padding-left:0}
-.checklist li{padding:8px 8px 8px 35px;position:relative;border-bottom:1px solid #edf0f4}
-.checklist li::before{content:"□";position:absolute;left:8px;font-size:19px;color:#1769aa;font-weight:900}
 .small{font-size:13px;color:var(--muted)}
-.kbd{display:inline-block;padding:2px 7px;background:#26384e;color:#fff;border-radius:5px;font-size:12px}
-.footer{text-align:center;color:#68788b;padding:28px;font-size:12px}
-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-@media(max-width:900px){
-  .layout{grid-template-columns:1fr}
-  .toc{position:relative;top:auto;max-height:none}
-  .toc ol{columns:2;column-gap:25px}
+.checklist{
+  list-style:none;
+  padding:0;
 }
-@media(max-width:600px){
-  body{font-size:14px;word-break:normal}
-  .hero{padding:42px 17px}
-  .layout{padding:0 10px;margin:15px auto}
-  .part{padding:17px;margin-bottom:15px}
-  h2{font-size:20px}
-  h3{font-size:17px}
-  .toc ol{columns:1}
-  .topbar{padding:11px 13px}
-  table{min-width:690px}
+.checklist li{
+  padding:7px 5px 7px 32px;
+  position:relative;
+  border-bottom:1px solid #edf0f3;
+}
+.checklist li:before{
+  content:"□";
+  position:absolute;
+  left:6px;
+  top:5px;
+  font-size:20px;
+  color:#52769b;
+}
+.button{
+  display:inline-block;
+  border:0;
+  border-radius:7px;
+  background:var(--navy);
+  color:white;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:13px;
+  margin:4px;
+}
+.button.secondary{background:#52657c}
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.official{
+  display:block;
+  border:1px solid var(--line);
+  padding:13px 15px;
+  border-radius:8px;
+  margin:10px 0;
+  background:#fbfcfe;
+}
+.official strong{display:block;color:var(--navy)}
+.official span{font-size:13px;color:var(--muted)}
+.footer{
+  background:var(--navy);
+  color:#dce5ef;
+  text-align:center;
+  padding:30px 18px;
+  margin-top:35px;
+  font-size:13px;
+}
+.backtop{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:var(--gold);
+  color:#172b44;
+  padding:10px 13px;
+  border-radius:50px;
+  font-weight:800;
+  box-shadow:var(--shadow);
+}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:relative;top:auto;max-height:none}
+  .sidebar nav{columns:2}
+}
+@media(max-width:520px){
+  body{font-size:14px}
+  .hero{padding:38px 16px}
+  .sidebar nav{columns:1}
+  table{font-size:12px}
+  th,td{padding:7px}
 }
 @media print{
-  @page{size:A4;margin:14mm}
-  body{background:#fff;font-size:10pt;color:#111}
-  .topbar,.print-btn{display:none!important}
-  .hero{background:#fff!important;color:#102b50!important;padding:20px;border:2px solid #102b50}
-  .hero p,.hero .eyebrow{color:#333}
-  .layout{display:block;margin:0;padding:0;max-width:none}
-  .toc{position:static;max-height:none;box-shadow:none;margin:15px 0;break-inside:avoid}
-  .content{width:100%}
-  .part{box-shadow:none;break-inside:auto;border:1px solid #aaa;margin-bottom:15px;padding:18px}
-  .step,.warning,.instruction,.success,.note,.figure{break-inside:avoid}
-  a{color:#111;text-decoration:underline}
-  .official-link{background:#fff}
-  .diagram{break-inside:avoid}
-  tr{break-inside:avoid}
+  body{background:white;font-size:11pt}
+  .topbar,.sidebar,.toolbar,.backtop,.translate-area{display:none!important}
+  .layout{display:block;max-width:none;margin:0;padding:0}
+  .card{box-shadow:none;border:0;padding:0;margin:0 0 22px;break-inside:avoid}
+  .hero{background:white!important;color:#10233f!important;padding:20px;border-bottom:2px solid #c7a45b}
+  .hero p{color:#333}
+  .hero-tags span{border:1px solid #999;color:#333}
+  a{color:#123d65;text-decoration:none}
+  h2,h3{break-after:avoid}
+  .step{break-inside:avoid}
 }
 </style>
 </head>
-<body>
+
+<body id="top">
 
 <div class="topbar">
-  <div>
-    <div class="brand">교회 온라인 회의 운영 안내</div>
-    <small>목회자 및 회의 운영 담당자용 실무 지침서</small>
+  <div class="brand">CHURCH ZOOM MANAGEMENT GUIDE</div>
+  <div class="translate-area">
+    <span>언어 변경 / Change language / மொழி மாற்றம்</span>
+    <div id="google_translate_element"></div>
+    <a class="skip" href="#contents">목차 / Contents</a>
   </div>
-  <button class="print-btn" onclick="window.print()">인쇄 / PDF 저장</button>
 </div>
 
 <header class="hero">
-  <div class="eyebrow">CHURCH ZOOM MANAGEMENT GUIDE</div>
-  <h1>교회 Zoom 회의 독립 운영 및<br>권한 설정 완전 안내서</h1>
-  <p>담임목회자가 회의에 참석하지 못하는 경우에도 지정된 담당자가 정기 기도회, 예배, 성경공부 및 교회 온라인 모임을 안전하게 운영하고 출석 기록까지 관리할 수 있도록 설명하는 실무 안내서입니다.</p>
-  <div class="hero-meta">
+  <div class="eyebrow">CHURCH ONLINE MEETING OPERATIONS</div>
+  <h1>교회 Zoom 회의 독립 운영 및 권한 설정 완전 안내서</h1>
+  <p>
+    담임목회자가 회의에 참석하지 못하는 경우에도 지정된 담당자가
+    정기 기도회, 예배, 성경공부 및 교회 온라인 모임을 안전하게 운영하고
+    출석 기록까지 관리할 수 있도록 설명하는 실무 안내서입니다.
+  </p>
+  <div class="hero-tags">
     <span>대체 호스트 설정</span>
     <span>예약 권한 설정</span>
     <span>참가자 관리</span>
@@ -219,1102 +360,962 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 </header>
 
 <div class="layout">
-<nav class="toc" aria-label="목차">
-  <h2>전체 목차</h2>
-  <ol>
-    <li><a href="#part1">안내서 소개 및 권한 이해</a></li>
-    <li><a href="#part2">Zoom 접속 및 로그인</a></li>
-    <li><a href="#part3">Zoom 계정 확인</a></li>
-    <li><a href="#part4">첫 번째: 대체 호스트</a></li>
-    <li><a href="#part5">두 번째: 예약 권한</a></li>
-    <li><a href="#part6">관리자 센터 설정</a></li>
-    <li><a href="#part7">권한별 기능 비교</a></li>
-    <li><a href="#part8">회의 진행 및 참가자 관리</a></li>
-    <li><a href="#part9">파일 및 미디어 공유</a></li>
-    <li><a href="#part10">출석 확인 및 보고서 다운로드</a></li>
-    <li><a href="#part11">목회자 부재 시 실제 운영 절차</a></li>
-    <li><a href="#part12">최종 권한 확인표</a></li>
-    <li><a href="#part13">공식 Zoom 참고 자료</a></li>
-  </ol>
-</nav>
+
+<aside class="sidebar" id="contents">
+  <h3>전체 목차</h3>
+  <nav>
+    <a href="#ch1">01. 안내서 소개 및 권한 이해</a>
+    <a href="#ch2">02. Zoom 접속 및 로그인</a>
+    <a href="#ch3">03. 계정 및 라이선스 확인</a>
+    <a href="#ch4">04. 대체 호스트 설정</a>
+    <a href="#ch5">05. 예약 권한 설정</a>
+    <a href="#ch6">06. 관리자 센터 설정</a>
+    <a href="#ch7">07. 권한별 기능 비교</a>
+    <a href="#ch8">08. 회의 진행 및 참가자 관리</a>
+    <a href="#ch9">09. 파일 및 미디어 공유</a>
+    <a href="#ch10">10. 출석 보고서 및 CSV 다운로드</a>
+    <a href="#ch11">11. 목회자 부재 시 실제 운영 절차</a>
+    <a href="#ch12">12. 최종 권한 확인표</a>
+    <a href="#ch13">13. 공식 Zoom 참고 자료</a>
+  </nav>
+</aside>
 
 <main class="content">
 
-<section class="part" id="part1">
-<div class="part-heading"><div class="part-number">01</div><h2>안내서 소개 및 권한 이해</h2></div>
-
-<p class="lead">이 안내서의 목적은 목회자가 모든 회의에 직접 참석하지 않아도 신뢰할 수 있는 담당자에게 필요한 권한을 부여하여 교회 Zoom 모임을 독립적으로 운영하도록 하는 것입니다.</p>
+<section class="card chapter" id="ch1">
+<div class="chapter-heading">
+  <div class="chapter-number">01</div>
+  <div><h2>안내서 소개 및 권한 이해</h2>
+  <div class="small">이 안내서의 목적과 Zoom의 사용자 역할을 이해합니다.</div></div>
+</div>
 
 <h3>1.1 교회에서 필요한 운영 권한</h3>
-<p>예를 들어 목회자가 정기 기도회를 예약했지만 개인 사정으로 참석할 수 없는 경우를 생각해 보겠습니다. 지정된 담당자는 회의를 시작하고, 참가자를 입장시키고, 마이크를 관리하고, 설교 자료를 공유하고, 회의 종료 후 출석 기록을 확인해야 합니다.</p>
-<p>이러한 업무를 위해 목회자의 Zoom 계정 비밀번호를 다른 사람에게 알려줄 필요는 없습니다. Zoom에서 제공하는 공식 권한 위임 기능을 사용하는 것이 안전합니다.</p>
+<p>
+예를 들어 목회자가 정기 기도회를 예약했지만 개인 사정으로 참석할 수 없는 경우를 생각해 보겠습니다.
+지정된 담당자는 회의를 시작하고, 참가자를 입장시키고, 마이크를 관리하고,
+설교 자료를 공유하고, 회의 종료 후 출석 기록을 확인해야 합니다.
+</p>
+<p>
+이러한 업무를 위해 목회자의 Zoom 계정 비밀번호를 다른 사람에게 알려줄 필요는 없습니다.
+Zoom에서 제공하는 공식 권한 위임 기능을 사용하는 것이 안전합니다.
+</p>
 
-<div class="diagram">
-<div class="diagram-row">
-<div class="diagram-box">담임목회자<br><small>회의 소유자</small></div>
-<div class="arrow">→</div>
-<div class="diagram-box primary">권한 위임<br><small>대체 호스트 + 예약 권한</small></div>
-<div class="arrow">→</div>
-<div class="diagram-box">지정 담당자<br><small>회의 운영</small></div>
-</div>
-<div class="diagram-caption">계정 비밀번호를 공유하지 않고 필요한 회의 권한만 위임하는 구조</div>
+<div class="callout success">
+<strong>안전한 권한 위임 구조</strong>
+<p>담임목회자 → 권한 위임 → 대체 호스트 및 예약 권한 → 지정 담당자</p>
+<p>계정 비밀번호를 공유하지 않고 필요한 회의 권한만 위임합니다.</p>
 </div>
 
 <h3>1.2 반드시 구분해야 하는 일곱 가지 개념</h3>
 
 <h4>① Meeting Host — 회의 호스트</h4>
-<p>회의를 예약한 사람 또는 회의에서 호스트 권한을 가진 사람입니다. 회의 관리의 중심 역할이며 참가자 통제, 회의 보안, 호스트 전용 기능을 관리합니다.</p>
+<p>회의를 예약한 사람 또는 회의에서 호스트 권한을 가진 사람입니다. 참가자 통제, 회의 보안 및 호스트 전용 기능을 관리합니다.</p>
 
 <h4>② Alternative Host — 대체 호스트</h4>
-<p>원래 호스트가 참석하지 못할 때 지정된 회의를 대신 시작할 수 있도록 사전에 지정된 사용자입니다. 해당 회의에서 호스트와 유사한 관리 권한을 행사할 수 있습니다.</p>
-<div class="success"><strong>교회 운영에서 중요한 기능:</strong> 목회자가 참석하지 못하더라도 대체 호스트로 지정된 담당자가 해당 회의를 시작할 수 있습니다. 다만 일반적으로 동일 계정의 적격 라이선스 사용자여야 하며, 실제 계정 설정과 회의 조건을 확인해야 합니다.</div>
+<p>
+원래 호스트가 참석하지 못할 때 지정된 회의를 대신 시작할 수 있도록 사전에 지정된 사용자입니다.
+대체 호스트는 해당 회의에서 호스트 관리 기능을 사용할 수 있습니다.
+</p>
+<p>
+일반적으로 두 사용자는 같은 Zoom 계정에 속한 Licensed 사용자여야 합니다.
+대체 호스트는 해당 회의를 시작할 수 있지만, 계정 전체 관리자 권한을 얻는 것은 아닙니다.
+</p>
 
 <h4>③ Co-host — 공동 호스트</h4>
-<p>이미 진행 중인 회의에서 호스트가 참가자에게 부여하는 보조 관리 권한입니다. 참가자 관리와 녹화 관리 등 여러 기능을 사용할 수 있지만, 공동 호스트는 회의를 대신 시작할 수 없습니다. 사전에 지정하는 대체 호스트와 다른 개념입니다.</p>
+<p>
+이미 진행 중인 회의에서 호스트가 참가자에게 부여하는 보조 관리 권한입니다.
+참가자 관리 등 여러 기능을 사용할 수 있지만 회의를 대신 시작할 수 없습니다.
+</p>
 
 <h4>④ Scheduling Privilege — 예약 권한</h4>
-<p>다른 사용자를 대신하여 회의를 예약하고 관리할 수 있는 권한입니다. 목회자가 담당자에게 이 권한을 부여하면 담당자는 자신의 Zoom 계정으로 목회자를 대신하여 회의를 예약할 수 있습니다.</p>
-<p>관리자가 허용하고 보고서 접근 권한까지 설정한 경우, 담당자는 자신이 위임받은 회의에 대한 적격 출석 보고서를 확인할 수 있습니다.</p>
+<p>
+다른 사용자를 대신하여 회의를 예약하고 관리할 수 있는 권한입니다.
+위임받은 사용자는 자신의 Zoom 계정으로 회의를 예약할 수 있습니다.
+필요한 보고서 접근 권한이 활성화되어 있다면 위임받은 회의의 적격 출석 보고서도 확인할 수 있습니다.
+</p>
 
 <h4>⑤ Account Owner — 계정 소유자</h4>
-<p>Zoom 계정 전체의 법적·관리적 소유자 역할입니다. 계정의 중요한 설정과 관리 권한을 통제합니다.</p>
+<p>Zoom 계정 전체의 소유자이며 계정의 중요한 관리 권한과 설정을 통제합니다.</p>
 
 <h4>⑥ Account Admin — 계정 관리자</h4>
-<p>계정 소유자가 지정하거나 승인한 관리자입니다. 부여받은 관리 권한 범위 안에서 사용자, 계정 설정 및 보고서 등을 관리합니다. 모든 관리자가 모든 기능을 사용할 수 있는 것은 아니며 역할에 따라 권한이 다를 수 있습니다.</p>
+<p>계정 소유자가 승인한 관리자입니다. 부여받은 범위 안에서 사용자, 계정 설정 및 보고서를 관리합니다.</p>
 
 <h4>⑦ Custom Role — 사용자 지정 역할</h4>
-<p>계정 소유자 또는 적절한 관리자가 특정 관리 기능을 선택하여 만든 역할입니다. 예를 들어 보고서 확인 권한만 필요한 사용자에게 계정 전체 관리 권한을 주지 않고 필요한 권한만 부여하는 방식으로 활용할 수 있습니다.</p>
+<p>필요한 관리 기능만 선택하여 부여하는 역할입니다. 예를 들어 보고서 확인 권한만 필요한 사람에게 계정 전체 관리자 권한을 줄 필요는 없습니다.</p>
 
-<h3>1.3 회의 관리 권한과 계정 전체 관리자 권한의 차이</h3>
-<div class="table-wrap">
+<h3>1.3 회의 관리 권한과 계정 전체 관리 권한의 차이</h3>
 <table>
-<thead><tr><th>구분</th><th>회의 운영 권한</th><th>계정 전체 관리 권한</th></tr></thead>
+<thead><tr><th>역할</th><th>회의 관련 권한</th><th>계정 전체 관리</th></tr></thead>
 <tbody>
 <tr><td>대체 호스트</td><td>지정된 회의 시작 및 관리</td><td>없음</td></tr>
-<tr><td>예약 권한</td><td>위임된 사용자의 회의 예약 및 적격 회의 관리</td><td>없음</td></tr>
-<tr><td>공동 호스트</td><td>진행 중인 회의의 보조 관리</td><td>없음</td></tr>
-<tr><td>계정 관리자</td><td>계정 설정에 따라 회의 관리 가능</td><td>부여된 관리자 범위에서 가능</td></tr>
-<tr><td>사용자 지정 역할</td><td>역할에 포함된 기능만 가능</td><td>설정된 범위에 한정</td></tr>
+<tr><td>예약 권한</td><td>위임된 사용자를 대신한 회의 예약 및 적격 관리</td><td>없음</td></tr>
+<tr><td>공동 호스트</td><td>진행 중인 회의 보조 관리</td><td>없음</td></tr>
+<tr><td>계정 관리자</td><td>설정에 따라 회의 관리</td><td>부여된 관리자 범위</td></tr>
+<tr><td>사용자 지정 역할</td><td>역할에 포함된 기능</td><td>설정된 범위에 한정</td></tr>
 </tbody>
 </table>
-</div>
 
-<div class="warning"><strong>중요한 보안 원칙:</strong> 교회 회의 담당자에게 필요한 권한은 대체 호스트와 예약 권한입니다. 회의 운영을 위해 계정 소유자 비밀번호를 공유하거나 계정 전체 관리자 권한을 무조건 부여할 필요는 없습니다.</div>
+<div class="callout warning">
+<strong>중요한 보안 원칙</strong>
+<p>교회 회의 담당자에게 필요한 권한은 대체 호스트와 예약 권한입니다. 회의 운영을 위해 계정 소유자의 비밀번호를 공유하거나 계정 전체 관리자 권한을 무조건 부여하지 마십시오.</p>
+</div>
 
 <h3>1.4 담당자가 받을 수 있는 권한과 받을 수 없는 권한</h3>
-<p>담당자는 지정된 회의에서 참가자 음소거, 대기실 입장 관리, 화면 공유, 회의 진행 및 기타 호스트 제어 기능을 사용할 수 있습니다. 다만 녹화, AI 회의 요약, 설문, 보고서 등의 일부 기능은 별도의 설정이나 권한이 필요합니다.</p>
-<p>계정 사용자 추가·삭제, 결제, 계정 보안 정책 변경, 조직 전체 보고서 열람 등은 대체 호스트 또는 예약 권한만으로 자동 허용되지 않습니다.</p>
-
+<p>
+담당자는 지정된 회의에서 참가자 음소거, 대기실 입장 관리, 화면 공유 및 호스트 제어 기능을 사용할 수 있습니다.
+다만 녹화, AI 회의 요약, 설문, 보고서 등의 일부 기능은 별도 설정이나 권한이 필요합니다.
+</p>
+<p>
+계정 사용자 추가·삭제, 결제, 계정 보안 정책 변경, 조직 전체 보고서 열람은 대체 호스트 또는 예약 권한만으로 자동 허용되지 않습니다.
+</p>
 </section>
 
-<section class="part" id="part2">
-<div class="part-heading"><div class="part-number">02</div><h2>Zoom 접속 및 로그인</h2></div>
-<p class="lead">모든 권한 설정은 인터넷 브라우저에서 Zoom 웹 포털에 로그인한 후 진행합니다. 휴대전화 앱만으로 설정하지 말고 가능하면 컴퓨터의 Chrome 브라우저를 사용하십시오.</p>
-
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>Google Chrome 실행</div>
-<p><strong>어디를 클릭합니까?</strong> 컴퓨터 화면 아래쪽 작업 표시줄 또는 바탕 화면에서 Chrome 아이콘을 찾습니다.</p>
-<p><strong>무엇을 합니까?</strong> Chrome 아이콘을 두 번 클릭하여 인터넷 브라우저를 엽니다.</p>
-<p><strong>왜 필요합니까?</strong> Zoom의 계정 설정과 권한 위임 기능은 웹 포털에서 확인하는 것이 가장 편리하기 때문입니다.</p>
-<p><strong>정상 확인:</strong> 화면에 주소를 입력할 수 있는 긴 주소 표시줄이 나타나면 준비된 것입니다.</p>
+<section class="card chapter" id="ch2">
+<div class="chapter-heading">
+  <div class="chapter-number">02</div>
+  <div><h2>Zoom 접속 및 로그인</h2>
+  <div class="small">컴퓨터의 Chrome 브라우저를 사용하여 Zoom 웹 포털에 로그인합니다.</div></div>
 </div>
 
+<h3>2.1 Google Chrome 실행</h3>
 <div class="step">
-<div class="step-title"><span class="step-no">2</span>Zoom 로그인 페이지 열기</div>
-<p>브라우저 맨 위의 주소 표시줄을 한 번 클릭하고 다음 주소를 입력합니다.</p>
-<a class="path" href="https://zoom.us/signin" target="_blank" rel="noopener">https://zoom.us/signin</a>
-<p>키보드의 <span class="kbd">Enter</span> 키를 누릅니다. Zoom 로그인 화면이 열립니다.</p>
-<p><strong>정상 확인:</strong> Zoom 로고와 로그인 방법이 화면에 표시되는지 확인합니다.</p>
-<figure class="figure">
-<div class="figure-title">공식 로그인 화면 참고</div>
-<div class="image-unavailable">이 안내서 작성 시점에 현재 로그인 화면과 동일한 공식 정적 스크린샷의 직접 이미지 주소를 검증하지 못했습니다. 잘못된 화면을 실제 Zoom 화면처럼 표시하지 않기 위해 임의 이미지를 넣지 않았습니다.</div>
-<figcaption>화면에서 Zoom 로그인 페이지인지 확인하십시오. 로그인 버튼이나 입력란의 위치는 화면 크기와 Zoom 업데이트에 따라 달라질 수 있습니다.</figcaption>
-<a class="official-link" href="https://zoom.us/signin" target="_blank" rel="noopener">공식 Zoom 로그인 페이지 열기</a>
-</figure>
+<div class="step-label">STEP 1</div>
+<strong>컴퓨터에서 Chrome을 엽니다.</strong>
+<p>화면 아래쪽 작업 표시줄 또는 바탕 화면에서 Google Chrome 아이콘을 찾아 두 번 클릭합니다.</p>
+<p><strong>정상 확인:</strong> 주소를 입력할 수 있는 긴 주소 표시줄이 화면 위쪽에 나타납니다.</p>
 </div>
 
+<h3>2.2 Zoom 로그인 페이지 열기</h3>
 <div class="step">
-<div class="step-title"><span class="step-no">3</span>목회자의 Zoom 이메일 주소와 비밀번호 입력</div>
-<p><strong>Email Address</strong> 또는 이메일 입력란을 클릭합니다.</p>
-<p>목회자가 실제로 Zoom 계정에 등록한 이메일 주소를 입력합니다. 교회에서 사용하는 일반 이메일 주소가 아니라 Zoom에 등록된 계정 주소인지 확인해야 합니다.</p>
-<p>그 아래 <strong>Password</strong> 입력란을 클릭하고 비밀번호를 입력합니다.</p>
-<p><strong>왜 필요합니까?</strong> 권한을 위임할 계정의 소유자 또는 승인된 사용자로 로그인해야 하기 때문입니다.</p>
-<p><strong>정상 확인:</strong> 이메일 주소가 정확하고 비밀번호 입력란에 입력한 내용이 표시되지 않는 점을 확인합니다.</p>
+<div class="step-label">STEP 2</div>
+<strong>공식 로그인 페이지로 이동합니다.</strong>
+<p>주소 표시줄을 클릭하고 아래 주소를 입력한 후 Enter 키를 누릅니다.</p>
+<p><a href="https://zoom.us/signin" target="_blank" rel="noopener">https://zoom.us/signin</a></p>
+<p><strong>정상 확인:</strong> Zoom 로고와 로그인 방법이 표시됩니다.</p>
 </div>
 
+<h3>2.3 이메일과 비밀번호 입력</h3>
 <div class="step">
-<div class="step-title"><span class="step-no">4</span>Sign In 클릭</div>
-<p><strong>Sign In</strong> 버튼을 클릭합니다.</p>
-<p>로그인 정보가 맞으면 Zoom 계정 화면으로 이동합니다. 화면 오른쪽 위의 프로필 사진 또는 사용자 이니셜을 클릭하면 현재 로그인된 계정을 확인할 수 있습니다.</p>
-<p><strong>반드시 확인할 사항:</strong> 목회자의 계정인지, 담당자의 계정인지 구분하십시오. 권한을 설정하는 사람의 계정으로 로그인해야 합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">5</span>Google 계정으로 로그인하는 경우</div>
-<p>Zoom 가입 당시 Google 계정을 사용했다면 <strong>Continue with Google</strong>을 선택할 수 있습니다.</p>
+<div class="step-label">STEP 3</div>
+<strong>목회자의 Zoom 등록 이메일 주소를 입력합니다.</strong>
 <ol>
-<li>로그인 페이지에서 <strong>Continue with Google</strong>을 클릭합니다.</li>
-<li>Zoom에 연결된 Google 계정을 선택합니다.</li>
-<li>Google에서 계정 확인 또는 추가 인증을 요구하면 화면 지시에 따릅니다.</li>
-<li>Zoom으로 돌아오면 오른쪽 위 프로필을 클릭합니다.</li>
-<li>표시된 이메일이 실제 목회자의 Zoom 계정 이메일인지 확인합니다.</li>
+<li>Email Address 입력란을 클릭합니다.</li>
+<li>Zoom 계정에 등록된 정확한 이메일을 입력합니다.</li>
+<li>Password 입력란에 비밀번호를 입력합니다.</li>
+<li>비밀번호를 다른 사람과 공유하지 마십시오.</li>
 </ol>
-<div class="warning">Google 로그인과 이메일 비밀번호 로그인은 서로 다른 인증 방식일 수 있습니다. Google 비밀번호를 Zoom 비밀번호로 입력하지 마십시오.</div>
 </div>
 
-<h3>로그인할 수 없는 경우</h3>
+<h3>2.4 Sign In 클릭</h3>
+<div class="step">
+<div class="step-label">STEP 4</div>
+<strong>Sign In 버튼을 클릭합니다.</strong>
+<p>로그인 후 화면 오른쪽 위의 프로필 사진 또는 이니셜을 클릭하여 현재 로그인된 이메일 주소를 확인합니다.</p>
+</div>
+
+<h3>2.5 Google 계정으로 로그인하는 경우</h3>
+<ol>
+<li>로그인 페이지에서 Continue with Google을 클릭합니다.</li>
+<li>Zoom에 연결된 Google 계정을 선택합니다.</li>
+<li>Google에서 인증을 요청하면 화면의 안내를 따릅니다.</li>
+<li>Zoom으로 돌아온 후 프로필에서 이메일 주소를 확인합니다.</li>
+</ol>
+
+<div class="callout warning">
+<strong>주의</strong>
+<p>Google 로그인과 Zoom 이메일·비밀번호 로그인은 서로 다른 인증 방식일 수 있습니다. Google 비밀번호를 Zoom 비밀번호로 입력하지 마십시오.</p>
+</div>
+
+<h3>2.6 로그인할 수 없는 경우</h3>
 <ul>
 <li>이메일 주소의 철자와 앞뒤 공백을 확인합니다.</li>
-<li><strong>Forgot password?</strong>를 선택하여 비밀번호 재설정 절차를 진행합니다. Google로 가입한 계정이라면 Google 로그인 방식을 다시 확인합니다.</li>
-<li>여러 Google 계정을 사용하는 경우 Zoom에 연결된 정확한 계정을 선택합니다.</li>
-<li>조직에서 계정 로그인을 관리하는 경우 교회 계정 관리자에게 문의합니다.</li>
+<li>Forgot password?를 선택하여 비밀번호 재설정 절차를 진행합니다.</li>
+<li>Google로 가입한 계정이라면 Continue with Google을 사용합니다.</li>
+<li>여러 Google 계정을 사용한다면 Zoom에 연결된 계정을 선택합니다.</li>
+<li>조직에서 로그인을 관리한다면 교회 계정 관리자에게 문의합니다.</li>
 </ul>
-<figure class="figure">
-<div class="figure-title">로그인 후 대시보드 확인</div>
-<div class="image-unavailable">현재 Zoom 대시보드의 검증된 공식 직접 이미지가 확보되지 않았습니다. 임의의 대시보드 이미지는 사용하지 않습니다.</div>
-<figcaption>로그인 후 화면의 메뉴에서 Meetings, Settings, Reports 또는 My Account 등의 항목을 찾으십시오. 계정 유형에 따라 메뉴 구성이 다를 수 있습니다.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en" target="_blank" rel="noopener">Zoom 공식 고객지원 센터</a>
-</figure>
-</section>
 
-<section class="part" id="part3">
-<div class="part-heading"><div class="part-number">03</div><h2>Zoom 계정 및 라이선스 확인</h2></div>
-
-<p>권한을 설정하기 전에 목회자와 담당자가 어떤 계정을 사용하고 있는지 확인해야 합니다. 특히 대체 호스트와 예약 권한은 계정 및 라이선스 조건에 영향을 받습니다.</p>
-
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>프로필 열기</div>
-<p>Zoom 웹 포털에 로그인한 후 오른쪽 위 프로필 사진 또는 이니셜을 클릭합니다. <strong>My Account</strong> 또는 <strong>Profile</strong> 항목을 선택합니다.</p>
-<p>이 화면에서 계정에 등록된 이메일 주소, 이름, 기본 계정 정보를 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>계정 유형 및 라이선스 확인</div>
-<p>프로필이나 계정 관리 화면에서 다음 항목을 확인합니다.</p>
+<h3>2.7 로그인 후 대시보드 확인</h3>
+<p>로그인 후 계정 유형에 따라 다음 메뉴가 보일 수 있습니다.</p>
 <ul>
-<li><strong>Account Type:</strong> 무료 계정인지 유료 조직 계정인지 확인합니다.</li>
-<li><strong>User Type / License:</strong> 사용자가 Basic인지 Licensed인지 확인합니다.</li>
-<li><strong>Account Owner:</strong> 계정 소유자 또는 관리 권한이 있는 담당자를 확인합니다.</li>
-<li><strong>Account ID:</strong> 조직 계정이 동일한지 확인할 때 필요한 정보입니다. 외부에 공개하지 마십시오.</li>
+<li>Meetings — 회의 예약 및 관리</li>
+<li>Settings — 개인 회의 설정</li>
+<li>Reports — 출석 및 회의 기록 보고서</li>
+<li>My Account — 계정 정보</li>
+<li>Admin Center — 계정 관리자 전용 메뉴</li>
 </ul>
-<p>메뉴의 명칭과 표시 위치는 계정 유형 및 Zoom 화면 업데이트에 따라 달라질 수 있습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>목회자와 담당자의 계정 관계 확인</div>
-<p>대체 호스트를 지정하려면 일반적으로 두 사용자가 같은 Zoom 계정의 Licensed 사용자여야 합니다. 예약 권한도 계정 내 적격 Licensed 사용자 관계가 중요합니다.</p>
-<p>서로 다른 조직 계정에 속한 경우에는 일반적으로 바로 권한을 위임할 수 없습니다. 다만 연결된 Master/Sub-account 구조에서는 계정 소유자 또는 관리자가 계정을 연결하고 관련 설정을 활성화하는 별도 절차가 있을 수 있습니다.</p>
-</div>
-
-<div class="warning">
-<strong>보고서 이용 조건:</strong> Zoom의 Meeting and webinar history 보고서는 Pro, Business, Education 또는 Enterprise 계정에서 제공되는 기능입니다. 본인이 호스트한 회의 보고서에 접근하려면 적격 Meetings 라이선스가 필요합니다. 위임 회의는 예약 권한과 Reports 접근 설정 등 추가 조건이 필요합니다.
-</div>
-
-<h3>설정 전에 작성할 확인 기록</h3>
-<div class="table-wrap">
-<table>
-<tr><th>확인 항목</th><th>목회자</th><th>담당자</th></tr>
-<tr><td>Zoom 로그인 이메일</td><td>실제 등록 이메일 확인</td><td>실제 등록 이메일 확인</td></tr>
-<tr><td>계정 유형</td><td>확인 필요</td><td>확인 필요</td></tr>
-<tr><td>라이선스</td><td>Licensed 여부 확인</td><td>Licensed 여부 확인</td></tr>
-<tr><td>같은 계정 소속 여부</td><td colspan="2">동일 계정 또는 승인된 연결 계정인지 확인</td></tr>
-<tr><td>보고서 이용 자격</td><td colspan="2">계정 요금제, 라이선스, 위임 및 보고서 권한 확인</td></tr>
-</table>
-</div>
+<p class="small">메뉴의 위치와 이름은 Zoom 업데이트 및 계정 권한에 따라 달라질 수 있습니다.</p>
 </section>
 
-<section class="part" id="part4">
-<div class="part-heading"><div class="part-number">04</div><h2>첫 번째: 대체 호스트 설정</h2></div>
+<section class="card chapter" id="ch3">
+<div class="chapter-heading">
+  <div class="chapter-number">03</div>
+  <div><h2>Zoom 계정 및 라이선스 확인</h2>
+  <div class="small">권한 설정 전에 목회자와 담당자의 계정 조건을 확인합니다.</div></div>
+</div>
 
-<div class="success">
-<strong>가장 먼저 설정할 권한입니다.</strong> 목회자가 회의에 참석하지 못할 때 담당자가 지정된 회의를 직접 시작할 수 있도록 하는 기능입니다.
+<h3>3.1 프로필 열기</h3>
+<ol>
+<li>Zoom 웹 포털에 로그인합니다.</li>
+<li>오른쪽 위 프로필 사진 또는 이니셜을 클릭합니다.</li>
+<li>My Account 또는 Profile을 선택합니다.</li>
+<li>등록 이메일 주소와 계정 정보를 확인합니다.</li>
+</ol>
+
+<h3>3.2 계정 유형 및 라이선스 확인</h3>
+<table>
+<thead><tr><th>항목</th><th>확인할 내용</th></tr></thead>
+<tbody>
+<tr><td>Account Type</td><td>무료 계정인지 유료 조직 계정인지 확인</td></tr>
+<tr><td>User Type / License</td><td>Basic인지 Licensed인지 확인</td></tr>
+<tr><td>Account Owner</td><td>계정 소유자 또는 관리 권한자 확인</td></tr>
+<tr><td>Account ID</td><td>조직 계정 관계를 확인할 때 사용. 공개하지 마십시오.</td></tr>
+</tbody>
+</table>
+
+<h3>3.3 목회자와 담당자의 계정 관계 확인</h3>
+<p>
+대체 호스트로 지정하려면 일반적으로 두 사용자가 같은 Zoom 계정의 Licensed 사용자여야 합니다.
+예약 권한도 두 사용자의 계정 관계와 라이선스 조건에 영향을 받습니다.
+</p>
+<p>
+서로 다른 조직 계정에 속한 경우 일반적으로 바로 권한을 위임할 수 없습니다.
+연결된 Master/Sub-account 구조에서는 계정 소유자 또는 관리자가 별도 설정을 해야 할 수 있습니다.
+</p>
+
+<div class="callout warning">
+<strong>출석 보고서 이용 조건</strong>
+<p>
+Meeting and webinar history 보고서는 Pro, Business, Education 또는 Enterprise 계정에서 제공됩니다.
+본인이 호스트한 회의의 보고서에는 적격 Meetings 라이선스가 필요합니다.
+다른 사용자를 대신해 예약한 회의의 보고서에는 예약 권한과 보고서 접근 권한이 필요합니다.
+</p>
+</div>
+
+<h3>3.4 설정 전에 작성할 확인 기록</h3>
+<table>
+<thead><tr><th>확인 항목</th><th>목회자</th><th>담당자</th></tr></thead>
+<tbody>
+<tr><td>Zoom 로그인 이메일</td><td>확인</td><td>확인</td></tr>
+<tr><td>계정 유형</td><td>확인 필요</td><td>확인 필요</td></tr>
+<tr><td>라이선스</td><td>Licensed 여부</td><td>Licensed 여부</td></tr>
+<tr><td>계정 소속</td><td>동일 또는 허용된 연결 계정인지</td><td>동일 또는 허용된 연결 계정인지</td></tr>
+<tr><td>보고서 이용 자격</td><td>요금제 및 라이선스 확인</td><td>위임 및 보고서 권한 확인</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="card chapter" id="ch4">
+<div class="chapter-heading">
+  <div class="chapter-number">04</div>
+  <div><h2>첫 번째: 대체 호스트 설정</h2>
+  <div class="small">목회자가 참석하지 못할 때 지정된 회의를 담당자가 시작하도록 설정합니다.</div></div>
 </div>
 
 <h3>4.1 대체 호스트란 무엇입니까?</h3>
-<p>Alternative Host는 회의가 시작되기 전에 원래 호스트가 지정하는 대체 운영자입니다. 대체 호스트는 지정된 회의를 시작하고 참가자를 관리할 수 있습니다.</p>
-<p>대체 호스트가 되는 것만으로 목회자의 Zoom 계정 전체에 대한 관리자 권한이 생기는 것은 아닙니다. 또한 모든 회의의 출석 보고서를 자동으로 확인할 수 있는 것도 아닙니다.</p>
+<p>
+Alternative Host는 회의가 시작되기 전에 원래 호스트가 지정하는 대체 운영자입니다.
+대체 호스트는 지정된 회의를 시작하고 참가자를 관리할 수 있습니다.
+</p>
+<p>
+대체 호스트는 계정 전체 관리자 권한을 받는 것이 아닙니다.
+또한 대체 호스트로 지정되었다는 이유만으로 모든 회의의 출석 보고서를 자동으로 볼 수 있는 것도 아닙니다.
+</p>
 
 <h3>4.2 웹 포털에서 회의 예약하기</h3>
 
 <div class="step">
-<div class="step-title"><span class="step-no">1</span>Zoom 웹 포털 로그인</div>
-<p>목회자의 Zoom 계정으로 <a href="https://zoom.us/signin" target="_blank" rel="noopener">Zoom 로그인 페이지</a>를 엽니다.</p>
-<p>로그인 후 오른쪽 위 프로필을 클릭하여 올바른 목회자 계정인지 확인합니다.</p>
+<div class="step-label">STEP 1</div>
+<strong>목회자의 Zoom 계정으로 로그인합니다.</strong>
+<p>프로필에서 올바른 계정 이메일인지 확인합니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">2</span>Meetings 메뉴 클릭</div>
-<p>화면 왼쪽의 <strong>Meetings</strong> 메뉴를 클릭합니다.</p>
-<p>이 메뉴는 예약된 회의, 과거 회의 및 회의 생성 기능을 관리하는 곳입니다.</p>
-<p><strong>정상 확인:</strong> 회의 목록 또는 회의 예약 관련 화면이 나타납니다.</p>
+<div class="step-label">STEP 2</div>
+<strong>Meetings 메뉴를 클릭합니다.</strong>
+<p>왼쪽 메뉴에서 <span class="path">Meetings</span>를 선택합니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">3</span>Schedule a Meeting 클릭</div>
-<p><strong>Schedule a Meeting</strong> 버튼을 클릭합니다. 새로운 회의를 예약하는 입력 화면이 열립니다.</p>
+<div class="step-label">STEP 3</div>
+<strong>Schedule a Meeting을 클릭합니다.</strong>
+<p>새로운 회의를 예약하는 화면이 열립니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">4</span>회의 제목 입력</div>
-<p><strong>Topic</strong> 입력란을 클릭합니다.</p>
-<p>예: 교회 정기 기도회, 주일 온라인 예배, 성경공부 모임 등 실제 회의 목적을 알아보기 쉬운 제목으로 작성합니다.</p>
-<p><strong>왜 필요합니까?</strong> 보고서를 확인할 때 회의를 정확하게 구분할 수 있기 때문입니다.</p>
+<div class="step-label">STEP 4</div>
+<strong>회의 제목을 입력합니다.</strong>
+<p>Topic 입력란에 실제 모임 목적을 알아보기 쉽게 작성합니다.</p>
+<p>예: 교회 정기 기도회, 주일 온라인 예배, 성경공부 모임.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">5</span>회의 설명 입력</div>
-<p><strong>Description</strong> 입력란이 표시되면 모임의 목적이나 안내 사항을 적습니다. 필수 입력이 아닌 경우에는 생략할 수 있습니다.</p>
+<div class="step-label">STEP 5</div>
+<strong>회의 설명을 입력합니다.</strong>
+<p>Description이 표시되면 모임 목적이나 안내 사항을 작성합니다. 필수 항목이 아니라면 생략할 수 있습니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">6</span>날짜 및 시간 설정</div>
+<div class="step-label">STEP 6</div>
+<strong>날짜와 시간 설정</strong>
 <ul>
-<li><strong>When:</strong> 회의 날짜를 선택합니다.</li>
-<li><strong>Start Time:</strong> 회의가 시작될 시간을 입력합니다.</li>
-<li><strong>Duration:</strong> 예상 회의 시간을 선택합니다.</li>
-<li><strong>Time Zone:</strong> 교회가 실제 사용하는 현지 시간대를 확인합니다.</li>
-<li><strong>Recurring Meeting:</strong> 매주 반복하는 모임이면 선택합니다.</li>
+<li>When: 회의 날짜</li>
+<li>Start Time: 시작 시간</li>
+<li>Duration: 예상 회의 시간</li>
+<li>Time Zone: 실제 현지 시간대</li>
+<li>Recurring Meeting: 매주 반복하는 모임이면 선택</li>
 </ul>
 <p>스리랑카에서 진행하는 회의라면 시간대가 스리랑카 표준시로 설정되어 있는지 확인합니다.</p>
-<div class="warning">Duration은 예정 시간입니다. 선택한 시간이 되면 회의가 반드시 자동 종료된다는 뜻은 아닙니다.</div>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">7</span>Meeting ID 및 보안 설정</div>
-<p><strong>Meeting ID</strong>에서 자동 생성 또는 개인 회의 ID 사용 여부를 확인합니다. 정기 교회 모임은 회의 목적과 보안 정책에 따라 적절한 방식을 선택합니다.</p>
-<p><strong>Passcode:</strong> 비밀번호를 사용하면 초대받은 사람이 해당 비밀번호를 입력해야 합니다.</p>
-<p><strong>Waiting Room:</strong> 대기실을 활성화하면 참가자가 바로 회의에 들어오지 않고 호스트의 승인을 기다립니다.</p>
-<p><strong>Require authentication to join:</strong> 계정 인증이 필요한 설정입니다. 모든 교인이 같은 조직 계정을 사용하지 않는다면 참석에 문제가 생길 수 있으므로 신중하게 결정합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">8</span>Options 영역 찾기</div>
-<p>페이지 아래쪽으로 스크롤합니다. <strong>Options</strong> 항목을 찾습니다.</p>
-<p>추가 설정이 접혀 있으면 <strong>Show</strong>를 클릭합니다.</p>
-<p>더 많은 회의 설정이 표시되면 <strong>Alternative Hosts</strong> 항목을 찾습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">9</span>대체 호스트 이메일 입력</div>
-<p><strong>Alternative Hosts</strong> 입력란을 클릭하고 다음 주소 형식에 해당하는 실제 계정 이메일을 입력합니다.</p>
-<span class="path">[위임받을 사용자의 Zoom 이메일 주소]</span>
-<p>위 문구는 입력 예시용 자리표시자입니다. 실제 설정에서는 담당자가 Zoom에 등록한 정확한 이메일 주소로 바꾸어야 합니다.</p>
-<p>이메일을 입력하면 Zoom이 사용자를 검색하거나 해당 계정을 확인합니다. 화면에 사용자가 표시되면 올바른 사람인지 확인합니다.</p>
-<div class="warning">담당자가 동일 계정의 적격 Licensed 사용자가 아니면 오류가 나타나거나 대체 호스트 지정이 거부될 수 있습니다.</div>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">10</span>선택적 회의 자료 관리 권한 확인</div>
-<p>현재 Zoom 화면과 계정에 따라 대체 호스트에게 회의 자료를 관리하도록 허용하는 선택 항목이 나타날 수 있습니다.</p>
+<div class="step-label">STEP 7</div>
+<strong>Meeting ID 및 보안 설정</strong>
 <ul>
-<li><strong>Meeting summary:</strong> 회의 요약 관리 권한입니다.</li>
-<li><strong>Meeting cloud recording:</strong> 해당 회의의 클라우드 녹화 자료 관리 권한입니다.</li>
-<li><strong>Add or edit polls:</strong> 투표 항목을 추가하거나 수정하는 권한입니다.</li>
+<li>Meeting ID: 자동 생성 또는 개인 회의 ID 사용 여부를 확인합니다.</li>
+<li>Passcode: 비밀번호를 사용할지 결정합니다.</li>
+<li>Waiting Room: 참가자가 호스트 승인을 기다리도록 설정합니다.</li>
+<li>Require authentication to join: 계정 인증이 필요한 설정입니다.</li>
 </ul>
-<p>이 항목들은 계정과 기능 조건에 따라 보이지 않을 수 있습니다. 해당 권한이 필요하지 않으면 불필요한 항목을 선택하지 않습니다.</p>
+<p>모든 교인이 같은 조직 계정을 사용하지 않는다면 인증 설정으로 참석이 제한되지 않는지 확인하십시오.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">11</span>Save 클릭</div>
-<p>입력한 회의 제목, 날짜, 시간, 보안 설정, 대체 호스트 이메일을 다시 확인합니다.</p>
-<p><strong>Save</strong>를 클릭합니다.</p>
-<p>정상적으로 저장되면 회의 상세 화면 또는 예약된 회의 목록으로 이동합니다.</p>
+<div class="step-label">STEP 8</div>
+<strong>Options 영역 찾기</strong>
+<p>페이지 아래쪽으로 스크롤하여 Options를 찾습니다. 추가 설정이 접혀 있으면 Show를 클릭합니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">12</span>담당자에게 초대 알림 확인</div>
-<p>대체 호스트로 지정된 담당자는 Zoom 이메일 알림을 받을 수 있습니다. 단, 알림을 받지 않도록 설정한 경우 이메일이 오지 않을 수 있습니다.</p>
-<p>담당자는 자신의 이메일에서 Zoom의 대체 호스트 지정 안내를 확인하고 회의 제목과 날짜가 맞는지 확인합니다.</p>
+<div class="step-label">STEP 9</div>
+<strong>Alternative Hosts 이메일 입력</strong>
+<p>Alternative Hosts 입력란에 담당자가 Zoom에 등록한 정확한 이메일 주소를 입력합니다.</p>
+<p><strong>[위임받을 사용자의 Zoom 이메일 주소]</strong></p>
+<p>위 문구는 예시용 자리표시자입니다. 실제 설정에서는 담당자의 정확한 이메일 주소로 바꾸어야 합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 10</div>
+<strong>선택적 회의 자료 관리 권한 확인</strong>
+<p>현재 계정 및 화면에 따라 다음 항목이 표시될 수 있습니다.</p>
+<ul>
+<li>Meeting summary — 회의 요약 관리</li>
+<li>Meeting cloud recording — 클라우드 녹화 자료 관리</li>
+<li>Add or edit polls — 투표 항목 추가 및 수정</li>
+</ul>
+<p>필요한 항목만 선택합니다. 모든 계정에 동일한 옵션이 표시되는 것은 아닙니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 11</div>
+<strong>Save 클릭</strong>
+<p>회의 제목, 날짜, 시간, 보안 설정 및 대체 호스트 이메일을 다시 확인하고 Save를 클릭합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 12</div>
+<strong>담당자에게 회의 초대 전달</strong>
+<p>담당자는 Zoom의 대체 호스트 안내 이메일 또는 목회자가 전달한 회의 초대장을 확인합니다.</p>
 </div>
 
 <h3>4.3 담당자가 목회자 없이 회의 시작하기</h3>
+
 <div class="step">
-<div class="step-title"><span class="step-no">13</span>Zoom Workplace 앱 실행</div>
-<p>담당자는 자신의 컴퓨터에서 Zoom Workplace 앱을 실행하고 대체 호스트로 지정된 이메일 계정으로 로그인합니다.</p>
-<p>목회자의 계정으로 로그인하지 않습니다. 자신의 계정으로 로그인해야 위임된 권한이 올바르게 적용됩니다.</p>
+<div class="step-label">STEP 13</div>
+<strong>Zoom Workplace 앱 실행</strong>
+<p>담당자는 자신의 컴퓨터에서 Zoom Workplace 앱을 실행하고 본인의 Zoom 계정으로 로그인합니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">14</span>회의 확인 및 시작</div>
-<p>앱의 <strong>Meetings</strong> 또는 회의 목록에서 지정된 회의를 확인합니다. 회의가 보이면 <strong>Start</strong>를 클릭합니다.</p>
-<p>회의가 목록에 표시되지 않으면 이메일 초대 링크를 확인하거나 계정 및 라이선스 조건을 점검합니다.</p>
+<div class="step-label">STEP 14</div>
+<strong>대체 호스트 이메일 또는 초대장 링크로 회의 시작</strong>
+<p>대체 호스트에게 전달된 이메일이나 캘린더 초대장에 있는 Start 링크를 사용합니다.</p>
+<div class="callout warning">
+<strong>중요한 수정 사항</strong>
+<p>Zoom 공식 안내에 따르면 대체 호스트로 지정된 회의가 데스크톱 앱의 예정된 회의 목록에 반드시 표시되는 것은 아닙니다. 목록에서 찾을 수 없다면 대체 호스트 이메일이나 캘린더 초대장의 회의 링크를 사용하십시오.</p>
+</div>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">15</span>호스트 권한 확인</div>
-<p>회의 화면에서 <strong>Participants</strong>를 클릭합니다. 참가자 관리 메뉴와 호스트 제어 기능을 확인합니다.</p>
-<p>대기실 관리, 참가자 음소거, 화면 공유 제어 등 해당 회의에서 사용할 수 있는 호스트 기능이 나타나는지 확인합니다.</p>
-<div class="success">정상 확인: 담당자가 지정된 회의를 시작했고 참가자 목록과 호스트 관리 기능을 사용할 수 있으면 대체 호스트 권한이 적용된 것입니다.</div>
+<div class="step-label">STEP 15</div>
+<strong>호스트 권한 확인</strong>
+<p>회의에 입장한 후 Participants를 클릭합니다. 참가자 관리 메뉴와 호스트 제어 기능을 확인합니다.</p>
+<p>대기실 관리, 참가자 음소거, 화면 공유 제어 등 사용 가능한 호스트 기능이 표시되는지 확인합니다.</p>
 </div>
 
 <h3>4.4 원래 목회자가 나중에 입장하는 경우</h3>
-<p>원래 호스트가 나중에 입장하면 회의의 호스트 권한이 어떻게 처리되는지는 현재 회의 상태와 Zoom의 호스트 관리 절차에 따라 달라질 수 있습니다. 대체 호스트가 이미 회의를 시작했다고 해서 계정 관리자 권한을 얻는 것은 아닙니다.</p>
-<p>목회자와 담당자는 실제 운영 전에 시험 회의를 열어 호스트 권한 이전이나 원래 호스트의 재입장 상황을 확인해야 합니다. 호스트 변경이 필요하면 Zoom의 <strong>Make Host</strong> 기능을 사용할 수 있는지 확인합니다.</p>
+<p>
+원래 호스트가 나중에 입장하면 원래 호스트는 호스트 제어 권한을 다시 가져올지,
+대체 호스트에게 계속 맡길지 선택할 수 있습니다.
+</p>
+<p>목회자와 담당자는 실제 운영 전에 시험 회의를 열어 역할 변경 방법을 확인하는 것이 좋습니다.</p>
 
-<figure class="figure">
-<div class="figure-title">공식 대체 호스트 설정 화면 참고</div>
-<div class="image-unavailable">공식 지원 문서에서 절차를 확인했으나, 각 입력 화면과 동일한 최신 버전의 직접 이미지 URL을 독립적으로 검증하지 못했습니다. 가짜 스크린샷 대신 공식 문서의 실제 절차를 참고하십시오.</div>
-<figcaption>찾아야 할 항목은 Meetings, Schedule a Meeting, Options, Show, Alternative Hosts입니다.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0067027" target="_blank" rel="noopener">Zoom 공식: 대체 호스트 지정 방법</a>
-</figure>
+<div class="callout danger">
+<strong>대체 호스트의 제한</strong>
+<p>대체 호스트는 목회자를 대신하여 새로운 회의를 예약하는 권한을 자동으로 받지 않습니다. 다른 사용자를 대신하여 회의를 예약하려면 Scheduling Privilege를 별도로 설정해야 합니다.</p>
+</div>
 
-<div class="note"><strong>기억하십시오.</strong> 대체 호스트는 지정된 회의를 대신 시작할 수 있는 권한입니다. 목회자의 모든 회의와 모든 출석 보고서를 자동으로 관리하는 권한은 아닙니다. 여러 정기 회의를 지속적으로 운영하려면 다음 장의 예약 권한도 검토해야 합니다.</div>
+<p><strong>공식 Zoom 안내:</strong> <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067027" target="_blank" rel="noopener">Designating an alternative host</a></p>
 </section>
 
-<section class="part" id="part5">
-<div class="part-heading"><div class="part-number">05</div><h2>두 번째: 예약 권한 설정</h2></div>
+<section class="card chapter" id="ch5">
+<div class="chapter-heading">
+  <div class="chapter-number">05</div>
+  <div><h2>두 번째: 예약 권한 설정</h2>
+  <div class="small">담당자가 목회자를 대신하여 회의를 예약하고 위임된 회의를 관리하도록 설정합니다.</div></div>
+</div>
 
-<p class="lead">Scheduling Privilege는 목회자가 담당자에게 회의 예약과 위임된 회의 관리를 맡기는 기능입니다. 대체 호스트와 별도로 설정해야 합니다.</p>
+<h3>5.1 예약 권한이란 무엇입니까?</h3>
+<p>
+Scheduling Privilege는 다른 사용자를 대신하여 회의를 예약하고 관리할 수 있도록 하는 기능입니다.
+이 권한을 받은 담당자는 자신의 계정으로 목회자를 대신하여 회의를 예약할 수 있습니다.
+</p>
+<p>
+Zoom의 공식 설명에 따르면 예약 권한은 위임받은 회의의 보고서 및 클라우드 녹화 자료 접근과도 관련될 수 있습니다.
+실제 접근 여부는 해당 권한과 보고서 설정, 계정 조건에 따라 달라집니다.
+</p>
 
-<h3>5.1 예약 권한을 부여하는 이유</h3>
+<h3>5.2 목회자 계정에서 설정하기</h3>
+
+<div class="step">
+<div class="step-label">STEP 1</div>
+<strong>목회자의 Zoom 웹 포털에 로그인합니다.</strong>
+<p>목회자의 계정 이메일로 로그인했는지 확인합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 2</div>
+<strong>프로필에서 Settings를 클릭합니다.</strong>
+<p>오른쪽 위 프로필 사진 또는 이니셜을 클릭한 다음 Settings를 선택합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 3</div>
+<strong>Meeting 메뉴를 클릭합니다.</strong>
+<p>왼쪽 설정 메뉴에서 Meeting을 선택합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 4</div>
+<strong>Other 항목 찾기</strong>
+<p>Meeting 설정 안에서 Other 영역을 찾습니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 5</div>
+<strong>Schedule Privilege 찾기</strong>
+<p>Schedule Privilege 영역에서 Assign scheduling privilege to 항목을 찾습니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 6</div>
+<strong>Add 클릭</strong>
+<p>Assign scheduling privilege to 옆의 Add 버튼을 클릭합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 7</div>
+<strong>담당자 이메일 입력</strong>
+<p>Users 입력란에 담당자의 Zoom 등록 이메일 주소를 입력합니다.</p>
+<p><strong>[담당자의 Zoom 이메일 주소]</strong></p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 8</div>
+<strong>비공개 일정 관리 옵션 검토</strong>
+<p>Can manage my private events 옵션이 표시되면 담당자가 비공개 일정까지 관리해야 하는지 검토합니다.</p>
+<p>필요하지 않다면 선택하지 마십시오.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 9</div>
+<strong>보고서 및 녹화 자료 접근 확인</strong>
+<p>계정에서 보고서 접근과 클라우드 녹화 접근에 관한 별도 설정이 제공되는 경우 필요한 권한만 검토합니다.</p>
+<p>화면에 표시되지 않는 항목을 임의로 찾거나 활성화하려고 하지 마십시오. 계정 유형과 기능에 따라 설정 화면이 다를 수 있습니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 10</div>
+<strong>저장 및 지정 사용자 확인</strong>
+<p>화면의 저장 절차를 완료하고 담당자의 이메일이 지정된 사용자 목록에 표시되는지 확인합니다.</p>
+</div>
+
+<h3>5.3 담당자 계정에서 확인하기</h3>
+<ol>
+<li>담당자는 Zoom Workplace 앱을 엽니다.</li>
+<li>본인의 계정으로 로그인합니다.</li>
+<li>목회자를 대신하여 회의를 예약할 수 있는지 확인합니다.</li>
+<li>회의를 예약할 때 Schedule For 또는 이에 해당하는 위임 대상 선택 기능이 표시되는지 확인합니다.</li>
+<li>목회자를 선택하고 회의 정보를 입력합니다.</li>
+<li>저장한 후 회의가 목회자를 위한 일정으로 생성되었는지 확인합니다.</li>
+</ol>
+
+<h3>5.4 예약 권한으로 가능한 업무</h3>
 <ul>
-<li>담당자가 자신의 계정으로 목회자를 대신하여 회의를 예약할 수 있습니다.</li>
-<li>위임받은 회의를 관리할 수 있습니다.</li>
-<li>관리자가 허용하고 Reports 접근이 설정되면 적격 위임 회의의 보고서를 확인할 수 있습니다.</li>
-<li>예약 권한이 적용되는 회의에서는 Zoom의 요건에 따라 대체 호스트 역할과 연결될 수 있습니다.</li>
+<li>목회자를 대신하여 회의 예약</li>
+<li>위임받은 회의의 일정 관리</li>
+<li>해당 회의의 대체 호스트 역할 수행</li>
+<li>필요한 권한이 활성화된 경우 위임 회의 보고서 접근</li>
+<li>필요한 권한이 활성화된 경우 클라우드 녹화 자료 접근</li>
 </ul>
 
-<div class="warning"><strong>중요:</strong> 예약 권한은 모든 회의에 대한 영구 호스트 권한이 아닙니다. 위임받은 회의 또는 해당 예약 권한에 포함되는 회의에 한정됩니다. 계정 전체 보고서 권한도 자동으로 주어지지 않습니다.</div>
-
-<h3>5.2 목회자 계정에서 예약 권한 설정</h3>
-
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>목회자 계정으로 웹 포털 로그인</div>
-<p><a href="https://zoom.us/signin" target="_blank" rel="noopener">Zoom 로그인 페이지</a>를 열고 목회자의 계정으로 로그인합니다.</p>
+<div class="callout warning">
+<strong>주의</strong>
+<p>예약 권한은 계정 전체 관리자 권한이 아닙니다. 다른 사용자의 계정 관리, 결제, 전체 조직 사용자 관리 권한이 자동으로 주어지지 않습니다.</p>
 </div>
 
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>프로필 메뉴 열기</div>
-<p>화면 오른쪽 위 프로필 사진 또는 이니셜을 클릭합니다.</p>
-<p>메뉴에서 <strong>My Account</strong> 또는 계정 설정으로 이동하는 항목을 선택합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>Settings 열기</div>
-<p>계정 화면의 왼쪽 메뉴에서 <strong>Settings</strong>를 클릭합니다.</p>
-<p>일부 화면에서는 계정 설정과 개인 설정이 구분될 수 있으므로 목회자 개인 사용자 설정인지 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">4</span>Meeting 선택</div>
-<p>설정 메뉴에서 <strong>Meeting</strong> 탭을 클릭합니다. 회의 관련 설정 페이지가 표시됩니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">5</span>Other 항목 찾기</div>
-<p>페이지 아래로 스크롤하여 <strong>Other</strong> 영역을 찾습니다.</p>
-<p>그 안에서 <strong>Schedule Privilege</strong> 항목을 찾습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">6</span>Assign scheduling privilege to 찾기</div>
-<p><strong>Assign scheduling privilege to</strong> 항목 옆의 <strong>Add</strong> 버튼을 클릭합니다.</p>
-<p>새 사용자 이메일 주소를 입력할 수 있는 입력 영역이 나타납니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">7</span>담당자 이메일 입력</div>
-<p>Users 입력란에 다음 자리표시자 대신 실제 담당자의 Zoom 등록 이메일을 입력합니다.</p>
-<span class="path">[위임받을 사용자의 Zoom 이메일 주소]</span>
-<p>이메일이 정확한지 확인하고 화면에 표시되는 사용자 계정이 맞는지 확인합니다.</p>
-<p>여러 명을 위임하려면 추가 입력 행을 사용할 수 있습니다. 사용자 목록이 길면 아래로 스크롤하여 나머지 행을 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">8</span>Can manage my private events 확인</div>
-<p><strong>Can manage my private events</strong> 체크박스는 담당자가 목회자의 비공개 일정까지 관리하고 세부 내용을 볼 수 있도록 허용하는 선택 사항입니다.</p>
-<p>이 항목을 선택하지 않으면 비공개 일정은 표시되더라도 세부 내용이 숨겨질 수 있습니다.</p>
-<p>교회 회의만 관리하게 할 목적이라면 이 항목을 반드시 선택할 필요는 없습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">9</span>Allows access to the following data for scheduled meetings 확인</div>
-<p>이 영역은 위임된 회의의 자료 접근 권한을 정하는 부분입니다. 계정 관리자가 관련 설정을 허용해야 선택할 수 있는 항목이 있습니다.</p>
-
-<h4>Reports</h4>
-<p><strong>Reports</strong>를 선택하면 예약 권한을 받은 담당자가 자신이 위임받은 회의에서 생성된 보고서에 접근할 수 있도록 허용합니다.</p>
-<p>이 설정은 계정 전체 보고서를 열람할 권한과 다릅니다. 목회자 계정의 모든 사용자 회의 보고서를 보는 권한을 주지 않습니다.</p>
-
-<h4>Cloud Recording</h4>
-<p><strong>Cloud Recording</strong>을 선택하면 해당 권한 범위 안에서 클라우드 녹화 자료에 접근하고 관리할 수 있도록 허용합니다.</p>
-<p>현재 화면에서 다음과 같은 범위 선택 항목이 표시될 수 있습니다.</p>
-<ul>
-<li><strong>Meetings they schedule:</strong> 담당자 본인이 예약한 회의</li>
-<li><strong>Meetings any delegates schedules:</strong> 다른 위임 담당자가 예약한 회의</li>
-<li><strong>All meetings:</strong> 화면에 표시되는 허용 범위에 따른 모든 회의</li>
-</ul>
-<p>실제로 표시되는 범위와 선택 가능 여부를 확인하십시오. 필요하지 않은 녹화 접근은 허용하지 않는 것이 좋습니다.</p>
-
-<h4>Recordings for simulive</h4>
-<p>이 항목은 해당 기능을 사용하는 웨비나 운영과 관련된 녹화 자료 접근 설정입니다. 일반적인 교회 기도회 운영에는 필요하지 않을 수 있습니다.</p>
-
-<h4>Meeting summaries</h4>
-<p>AI 회의 요약 기능이 계정에서 제공되고 활성화된 경우, 담당자가 위임된 회의의 요약을 확인하거나 수정하고 공유할 수 있도록 하는 선택 항목입니다. 일반적인 출석 관리에 필수인 설정은 아닙니다.</p>
-</div>
-
-<div class="warning">
-<strong>선택 항목 주의:</strong> 모든 계정에 동일한 체크박스가 표시되는 것은 아닙니다. Cloud Recording, Reports 및 Meeting summaries 등은 계정 관리자 설정과 기능 이용 조건에 따라 표시되거나 비활성화될 수 있습니다. 화면에 없는 항목을 임의로 찾아 만들려고 하지 마십시오.
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">10</span>Save 클릭</div>
-<p>담당자의 이메일과 필요한 권한 체크박스를 다시 확인합니다.</p>
-<p><strong>Save</strong> 버튼을 클릭합니다.</p>
-<p>저장에 성공하면 담당자의 이름 또는 이메일이 <strong>Assign scheduling privilege to</strong> 목록에 표시됩니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">11</span>담당자 계정에서 권한 확인</div>
-<p>담당자는 Zoom Workplace 데스크톱 앱에서 로그아웃한 다음 다시 로그인합니다.</p>
-<p>위임된 회의 예약 기능을 확인하고 목회자 이름을 대신하여 회의를 예약할 수 있는지 확인합니다.</p>
-<p>목회자의 일정 또는 위임 회의가 나타나는지 확인합니다. 메뉴 이름과 표시 위치는 앱 버전에 따라 다를 수 있습니다.</p>
-</div>
-
-<div class="success">
-<strong>완료 확인:</strong> 담당자 이메일이 목회자의 예약 권한 목록에 표시되고, 담당자가 앱에 다시 로그인한 뒤 목회자를 대신하여 회의를 예약할 수 있으면 설정이 적용된 것입니다.
-</div>
-
-<h3>5.3 예약 권한 설정이 실패하는 경우</h3>
-<ul>
-<li>담당자가 목회자와 같은 Zoom 계정에 속해 있는지 확인합니다.</li>
-<li>담당자에게 적격 Licensed 라이선스가 있는지 확인합니다.</li>
-<li>계정 관리자가 예약 권한 기능을 활성화했는지 확인합니다.</li>
-<li>담당자의 이메일이 Zoom 계정에 등록된 이메일과 정확하게 일치하는지 확인합니다.</li>
-<li>저장 후 데스크톱 앱에서 로그아웃하고 다시 로그인합니다.</li>
-</ul>
-
-<figure class="figure">
-<div class="figure-title">공식 예약 권한 설정 참고</div>
-<div class="image-unavailable">공식 Zoom 문서에서 메뉴 순서와 실제 선택 항목을 확인했습니다. 최신 화면의 모든 단계별 이미지 주소는 검증되지 않아 실제 스크린샷처럼 보이는 이미지를 삽입하지 않았습니다.</div>
-<figcaption>Settings → Meeting → Other → Schedule Privilege → Assign scheduling privilege to → Add 순서를 확인하십시오.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0061749" target="_blank" rel="noopener">Zoom 공식: 예약 권한 사용 방법</a>
-</figure>
+<p><strong>공식 Zoom 안내:</strong> <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061749" target="_blank" rel="noopener">Using scheduling privilege</a></p>
 </section>
 
-<section class="part" id="part6">
-<div class="part-heading"><div class="part-number">06</div><h2>관리자 센터 설정</h2></div>
-
-<p>예약 권한과 대체 호스트 기능이 사용자 화면에서 작동하지 않으면 계정 전체 설정이 제한되어 있을 수 있습니다. 이때는 Account Owner 또는 적절한 Account Admin의 도움이 필요합니다.</p>
-
-<h3>6.1 일반 사용자가 변경할 수 없는 설정</h3>
-<p>개인 사용자 설정과 계정 전체 설정은 다릅니다. 목회자가 계정 관리자 권한이 없다면 관리자 센터에서 조직 전체 설정을 변경할 수 없습니다.</p>
-
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>관리자 계정으로 로그인</div>
-<p>Account Owner 또는 계정 설정 편집 권한이 있는 Account Admin이 Zoom 웹 포털에 로그인합니다.</p>
+<section class="card chapter" id="ch6">
+<div class="chapter-heading">
+  <div class="chapter-number">06</div>
+  <div><h2>관리자 센터 설정</h2>
+  <div class="small">계정 소유자 또는 권한이 있는 관리자가 확인해야 하는 조직 설정입니다.</div></div>
 </div>
 
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>프로필 메뉴에서 Admin Center 선택</div>
-<p>화면 오른쪽 위 프로필 사진 또는 이니셜을 클릭합니다.</p>
-<p><strong>Admin Center</strong> 메뉴가 표시되면 클릭합니다.</p>
-<p>이 메뉴가 보이지 않으면 해당 계정에 관리자 권한이 없을 가능성이 있습니다.</p>
-</div>
+<h3>6.1 관리자 센터란 무엇입니까?</h3>
+<p>
+Admin Center는 계정 소유자 또는 적절한 관리자에게 제공되는 조직 관리 화면입니다.
+일반 사용자는 관리자 권한이 없으면 이 메뉴가 보이지 않을 수 있습니다.
+</p>
 
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>Account Management → Account Settings</div>
-<p>관리자 센터의 왼쪽 메뉴에서 <strong>Account Management</strong>를 선택하고 <strong>Account Settings</strong>로 이동합니다.</p>
-</div>
+<h3>6.2 관리자 센터 접속</h3>
+<ol>
+<li>Zoom 웹 포털에 계정 관리자 권한으로 로그인합니다.</li>
+<li>오른쪽 위 프로필 사진 또는 이니셜을 클릭합니다.</li>
+<li>Admin Center를 선택합니다.</li>
+<li>왼쪽 메뉴에서 Settings를 클릭합니다.</li>
+<li>Meeting을 선택합니다.</li>
+</ol>
 
-<div class="step">
-<div class="step-title"><span class="step-no">4</span>Meeting 설정 열기</div>
-<p>설정 화면에서 <strong>Meeting</strong> 탭을 선택합니다.</p>
-</div>
+<h3>6.3 대체 호스트 및 예약 권한 관련 설정</h3>
+<p>
+Zoom 관리자는 조직 설정에서 사용자가 대체 호스트를 지정하거나 예약 권한을 부여할 수 있는 범위를 관리할 수 있습니다.
+</p>
+<p>계정 설정 화면에서 관련 기능을 찾고 조직 정책에 맞게 확인합니다.</p>
 
-<div class="step">
-<div class="step-title"><span class="step-no">5</span>More Settings 영역 찾기</div>
-<p>Meeting 설정 페이지를 아래로 스크롤하여 <strong>More Settings</strong> 영역을 찾습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">6</span>Allow users to assign scheduling privileges to others 활성화</div>
-<p>다음 계정 설정을 찾습니다.</p>
-<span class="path">Allow users to assign scheduling privileges to others</span>
-<p>이 설정은 계정 사용자들이 다른 사용자에게 예약 권한을 부여하도록 허용하거나 제한합니다.</p>
-<p>계정 정책에 따라 필요성이 확인되면 Account Owner 또는 적절한 관리자만 스위치를 활성화합니다.</p>
-<p>확인 창이 나타나면 <strong>Enable</strong>을 클릭하여 변경을 승인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">7</span>Cloud Recording 및 Reports 옵션 확인</div>
-<p>계정 설정에 다음과 같은 선택 항목이 표시되는 경우 필요한 권한을 검토합니다.</p>
+<div class="callout">
+<strong>관리자 확인 사항</strong>
 <ul>
-<li><strong>Cloud Recording:</strong> 예약 권한 사용자에게 위임된 회의의 클라우드 녹화 접근을 허용하는 설정입니다.</li>
-<li><strong>Reports:</strong> 예약 권한 사용자에게 자신이 위임받은 회의의 보고서 접근을 허용하는 설정입니다.</li>
+<li>사용자가 대체 호스트를 지정할 수 있는지 확인</li>
+<li>예약 권한을 다른 사용자에게 부여할 수 있는지 확인</li>
+<li>같은 계정 사용자만 허용하는지 확인</li>
+<li>연결된 조직 계정까지 허용하는지 확인</li>
+<li>보고서 접근 권한이 적절하게 설정되어 있는지 확인</li>
 </ul>
-<p>Reports를 활성화한다고 담당자가 계정 전체 보고서를 볼 수 있는 것은 아닙니다. 위임 회의의 보고서 접근 범위와 계정 전체 보고서 권한은 구분해야 합니다.</p>
 </div>
 
-<div class="step">
-<div class="step-title"><span class="step-no">8</span>변경 사항 저장 및 확인</div>
-<p>스위치 상태가 활성화되었는지 확인합니다. 화면에 저장 버튼이나 변경 확인 창이 나타나면 절차에 따라 완료합니다.</p>
-<p>그다음 목회자 계정의 Settings → Meeting → Other → Schedule Privilege로 돌아가 담당자를 추가할 수 있는지 시험합니다.</p>
-</div>
+<h3>6.4 관리자 권한이 없는 경우</h3>
+<p>
+Admin Center가 보이지 않거나 설정을 변경할 수 없다면 계정 소유자 또는 권한이 있는 관리자에게 요청하십시오.
+일반 담당자에게 계정 전체 관리자 권한을 부여할 필요는 없습니다.
+</p>
 
-<div class="warning">
-<strong>Admin Center가 보이지 않는 경우:</strong> 일반 사용자에게 관리자 권한이 없다는 뜻일 수 있습니다. 권한을 우회하려고 하지 마십시오. 계정 소유자 또는 조직의 공식 Zoom 관리자에게 설정을 요청하십시오.
-</div>
-
-<h3>6.2 서로 다른 계정에서 운영하는 경우</h3>
-<p>일반적으로 대체 호스트와 예약 권한은 같은 조직 계정 내의 사용자 관계를 전제로 합니다. 서로 다른 계정에서 권한을 위임하려면 Master/Sub-account 구조와 계정 연결이 필요할 수 있습니다.</p>
-<p>Zoom 공식 문서에 따르면 계정 소유자 또는 관리자가 계정을 연결하고 계정 수준의 관련 설정을 활성화해야 하는 경우가 있습니다. 단순히 두 사람이 같은 교회에서 일한다는 사실만으로 다른 Zoom 계정 간 위임이 자동으로 허용되지는 않습니다.</p>
-
-<figure class="figure">
-<div class="figure-title">공식 계정 관리자 설정 참고</div>
-<div class="image-unavailable">최신 관리자 센터 화면의 직접 이미지 주소를 검증하지 못했습니다. 공식 지원 문서의 설명을 사용합니다.</div>
-<figcaption>Admin Center → Account Management → Account Settings → Meeting → More Settings에서 예약 권한 관련 설정을 찾으십시오.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0067150" target="_blank" rel="noopener">Zoom 공식: 예약 권한 및 대체 호스트 계정 설정</a>
-</figure>
+<p><strong>공식 Zoom 안내:</strong> <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067150" target="_blank" rel="noopener">Managing scheduling privilege and alternative hosts</a></p>
 </section>
 
-<section class="part" id="part7">
-<div class="part-heading"><div class="part-number">07</div><h2>권한별 기능 비교</h2></div>
+<section class="card chapter" id="ch7">
+<div class="chapter-heading">
+  <div class="chapter-number">07</div>
+  <div><h2>권한별 기능 비교</h2>
+  <div class="small">어떤 권한이 어떤 업무를 할 수 있는지 구분합니다.</div></div>
+</div>
 
-<p>아래 표는 일반적인 Zoom 기능 구분을 기준으로 작성되었습니다. 실제 기능은 회의 유형, 계정 설정, 앱 버전, 라이선스 및 관리자가 부여한 역할에 따라 달라질 수 있습니다.</p>
-
-<div class="table-wrap">
 <table>
 <thead>
-<tr><th>기능</th><th>대체 호스트</th><th>예약 권한</th><th>공동 호스트</th><th>계정 관리자</th><th>사용자 지정 역할</th></tr>
+<tr><th>기능</th><th>대체 호스트</th><th>공동 호스트</th><th>예약 권한</th><th>계정 관리자</th></tr>
 </thead>
 <tbody>
-<tr><td>지정 회의 시작</td><td><span class="badge green">가능</span></td><td>위임된 회의 조건에 따름</td><td><span class="badge red">불가</span></td><td>회의 권한이 있으면 가능</td><td>부여된 권한에 따름</td></tr>
-<tr><td>다른 사람 대신 회의 예약</td><td>자동 허용되지 않음</td><td><span class="badge green">가능</span></td><td><span class="badge red">불가</span></td><td>계정 권한에 따름</td><td>부여된 권한에 따름</td></tr>
-<tr><td>참가자 전체 음소거</td><td>가능</td><td>회의 호스트 권한을 얻은 경우 가능</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>개별 참가자 음소거</td><td>가능</td><td>회의 호스트 권한을 얻은 경우 가능</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>참가자 제거</td><td>가능</td><td>회의 호스트 권한을 얻은 경우 가능</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>대기실 입장 승인</td><td>가능</td><td>회의 호스트 권한을 얻은 경우 가능</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>대기실 기능 활성화</td><td>호스트 권한에 따름</td><td>호스트 권한에 따름</td><td><span class="badge red">호스트 전용</span></td><td>계정 설정에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>화면 공유</td><td>가능</td><td>회의 호스트 권한에 따름</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>PDF / PowerPoint 공유</td><td>가능</td><td>회의 호스트 권한에 따름</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>동영상 및 컴퓨터 오디오 공유</td><td>가능</td><td>회의 호스트 권한에 따름</td><td>가능</td><td>회의 역할에 따름</td><td>회의 역할에 따름</td></tr>
-<tr><td>회의 녹화 제어</td><td>권한 및 설정에 따름</td><td>권한 및 설정에 따름</td><td>가능한 기능에 한정</td><td>계정 정책 및 역할에 따름</td><td>부여된 권한에 따름</td></tr>
-<tr><td>위임 회의 출석 보고서</td><td>자동 제공되지 않음</td><td>Reports 접근이 활성화된 적격 회의</td><td>자동 제공되지 않음</td><td>권한에 따름</td><td>보고서 권한에 따름</td></tr>
-<tr><td>계정 전체 보고서</td><td><span class="badge red">불가</span></td><td><span class="badge red">불가</span></td><td><span class="badge red">불가</span></td><td>적절한 권한이 있으면 가능</td><td>Usage Reports 권한이 있으면 가능</td></tr>
-<tr><td>계정 사용자 관리</td><td><span class="badge red">불가</span></td><td><span class="badge red">불가</span></td><td><span class="badge red">불가</span></td><td>부여된 관리자 범위에 따름</td><td>사용자 관리 권한에 따름</td></tr>
-<tr><td>계정 보안 설정</td><td><span class="badge red">불가</span></td><td><span class="badge red">불가</span></td><td><span class="badge red">불가</span></td><td>부여된 관리자 범위에 따름</td><td>보안 설정 권한에 따름</td></tr>
+<tr><td>지정된 회의 시작</td><td>가능</td><td>불가능</td><td>위임 회의에 따라 가능</td><td>회의 설정에 따라 다름</td></tr>
+<tr><td>진행 중 참가자 관리</td><td>가능</td><td>가능</td><td>회의 역할에 따라 다름</td><td>회의 역할에 따라 다름</td></tr>
+<tr><td>대기실 관리</td><td>가능</td><td>가능</td><td>회의 역할에 따라 다름</td><td>회의 역할에 따라 다름</td></tr>
+<tr><td>회의 화면 공유 관리</td><td>가능</td><td>가능</td><td>회의 역할에 따라 다름</td><td>회의 역할에 따라 다름</td></tr>
+<tr><td>다른 사용자를 대신한 회의 예약</td><td>자동 허용 안 됨</td><td>불가능</td><td>가능</td><td>역할 및 설정에 따라 다름</td></tr>
+<tr><td>위임 회의 보고서 접근</td><td>자동 허용 안 됨</td><td>자동 허용 안 됨</td><td>보고서 접근 설정 필요</td><td>권한에 따라 가능</td></tr>
+<tr><td>계정 전체 사용자 관리</td><td>불가능</td><td>불가능</td><td>불가능</td><td>부여된 범위에서 가능</td></tr>
+<tr><td>계정 전체 보고서</td><td>불가능</td><td>불가능</td><td>자동 허용 안 됨</td><td>Usage Reports 권한 필요</td></tr>
 </tbody>
 </table>
+
+<div class="callout success">
+<strong>교회 운영에 필요한 기본 조합</strong>
+<p>목회자가 직접 예약한 회의를 대신 시작하려면 대체 호스트를 지정합니다.</p>
+<p>담당자가 정기 일정을 대신 예약해야 한다면 예약 권한도 설정합니다.</p>
+<p>출석 보고서가 필요하다면 보고서 접근 권한을 별도로 확인합니다.</p>
 </div>
 
-<div class="note"><strong>가장 중요한 차이:</strong> 공동 호스트는 회의 도중 호스트가 지정해야 하며 회의를 시작할 수 없습니다. 대체 호스트는 사전에 지정되어 회의를 시작할 수 있습니다. 예약 권한은 다른 사람을 대신하여 회의를 예약하는 권한이며, 계정 관리자 권한과는 전혀 다릅니다.</div>
+<p class="small">기능은 Zoom 계정 조건, 회의 설정, 사용자 역할 및 제품 업데이트에 따라 달라질 수 있습니다.</p>
 </section>
 
-<section class="part" id="part8">
-<div class="part-heading"><div class="part-number">08</div><h2>Zoom 회의 진행 및 참가자 관리</h2></div>
-
-<p class="lead">다음 절차는 Zoom Workplace 데스크톱 앱을 기준으로 설명합니다. 컴퓨터에서 진행하면 참가자 관리와 화면 공유가 더 편리합니다.</p>
-
-<h3>8.1 회의 시작 및 호스트 상태 확인</h3>
-
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>Zoom Workplace 실행</div>
-<p>컴퓨터에서 Zoom Workplace 아이콘을 두 번 클릭합니다. 담당자 자신의 계정으로 로그인합니다.</p>
+<section class="card chapter" id="ch8">
+<div class="chapter-heading">
+  <div class="chapter-number">08</div>
+  <div><h2>Zoom Workplace 회의 진행 및 참가자 관리</h2>
+  <div class="small">회의 시작, 참가자 입장, 음소거, 화면 공유 및 종료 방법입니다.</div></div>
 </div>
 
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>Meetings 열기</div>
-<p>앱에서 <strong>Meetings</strong>를 클릭합니다. 지정된 회의를 찾아 제목과 시간을 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>Start 클릭</div>
-<p>해당 회의 옆의 <strong>Start</strong> 버튼을 클릭합니다. 회의 창이 열리고 카메라 및 마이크 설정이 나타날 수 있습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">4</span>호스트 상태 확인</div>
-<p>회의 창 아래쪽의 도구 모음에서 <strong>Participants</strong>를 클릭합니다. 참가자 관리 기능이 표시되는지 확인합니다.</p>
-<p>회의 제목과 계정이 맞는지도 다시 확인합니다.</p>
-</div>
+<h3>8.1 회의 시작하기</h3>
+<ol>
+<li>Zoom Workplace 앱을 실행합니다.</li>
+<li>담당자 본인의 계정으로 로그인합니다.</li>
+<li>대체 호스트 이메일 또는 캘린더 초대장의 회의 링크를 엽니다.</li>
+<li>Start 또는 Join을 클릭합니다.</li>
+<li>회의가 시작되면 참가자 관리 권한을 확인합니다.</li>
+</ol>
 
 <h3>8.2 참가자 목록 열기</h3>
 <div class="step">
-<div class="step-title"><span class="step-no">5</span>Participants 클릭</div>
-<p>회의 화면 아래쪽에 있는 <strong>Participants</strong> 아이콘을 클릭합니다.</p>
-<p>화면 오른쪽에 참가자 목록이 열립니다. 이 목록에서 누가 회의에 참석했는지, 누가 음소거 상태인지 확인할 수 있습니다.</p>
+<strong>Participants 버튼</strong>
+<p>회의 화면 아래쪽 도구 모음에서 Participants를 클릭합니다.</p>
+<p>참가자 목록과 관리 옵션이 열립니다.</p>
 </div>
 
-<h3>8.3 모든 참가자 음소거</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">6</span>Mute All 클릭</div>
-<p>Participants 창 아래쪽 또는 관리 메뉴에서 <strong>Mute All</strong>을 찾습니다.</p>
-<p>클릭하면 확인 창이 나타날 수 있습니다. 확인 후 모든 참가자의 마이크가 음소거됩니다.</p>
-<p>기도회나 설교 중 주변 소음이 많을 때 유용합니다.</p>
-</div>
+<h3>8.3 전체 참가자 음소거</h3>
+<ol>
+<li>Participants 창을 엽니다.</li>
+<li>Mute All을 클릭합니다.</li>
+<li>확인 창이 나타나면 안내를 확인하고 진행합니다.</li>
+<li>필요하면 참가자가 스스로 음소거를 해제할 수 있는지 설정을 확인합니다.</li>
+</ol>
 
 <h3>8.4 개별 참가자 음소거</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">7</span>참가자 이름 옆 메뉴 사용</div>
-<p>Participants 목록에서 음소거할 사람의 이름 위에 마우스를 올립니다.</p>
-<p><strong>Mute</strong> 또는 해당 참가자의 마이크 관리 버튼을 클릭합니다.</p>
-<p>그 참가자의 마이크 아이콘이 음소거 상태로 바뀌면 완료된 것입니다.</p>
-</div>
+<ol>
+<li>Participants 목록에서 해당 참가자를 찾습니다.</li>
+<li>이름 옆의 More 또는 음소거 옵션을 클릭합니다.</li>
+<li>Mute를 선택합니다.</li>
+</ol>
 
-<h3>8.5 참가자가 스스로 음소거를 해제하지 못하게 설정</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">8</span>참가자 관리 옵션 확인</div>
-<p>Participants 창에서 <strong>More</strong> 또는 참가자 관리 메뉴를 클릭합니다.</p>
-<p><strong>Allow participants to unmute themselves</strong>와 같은 항목이 표시되면 필요에 따라 체크 상태를 확인합니다.</p>
-<p>이 옵션을 제한하면 참가자가 임의로 마이크를 켜는 것을 방지할 수 있습니다. 다만 질문을 받을 때는 해당 참가자에게 직접 음소거 해제를 허용하거나 호스트가 안내해야 합니다.</p>
-</div>
+<h3>8.5 참가자 입장 승인</h3>
+<ol>
+<li>Waiting Room에 대기 중인 참가자를 확인합니다.</li>
+<li>참가자의 이름을 확인합니다.</li>
+<li>필요한 경우 Admit을 클릭합니다.</li>
+<li>모르는 참가자는 교회 운영 정책에 따라 확인한 후 입장시킵니다.</li>
+</ol>
 
 <h3>8.6 참가자 제거</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">9</span>Remove 사용</div>
-<p>참가자 목록에서 제거할 사람의 이름 위에 마우스를 올립니다.</p>
-<p><strong>More</strong>를 클릭한 후 <strong>Remove</strong>를 선택합니다.</p>
-<p>확인 창이 나타나면 제거를 승인합니다.</p>
-<div class="warning">참가자 제거는 해당 사람의 회의 참석을 종료시키는 조치입니다. 단순한 마이크 소음이나 일시적인 연결 문제만으로 제거하지 말고 먼저 음소거 또는 안내를 사용하십시오.</div>
-</div>
-
-<h3>8.7 대기실 관리</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">10</span>Waiting Room 열기</div>
-<p>Participants 창에서 <strong>Waiting Room</strong> 영역을 찾습니다. 대기 중인 사람의 이름을 확인할 수 있습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">11</span>참가자 입장 승인</div>
-<p>대기실에 있는 사람의 이름 옆 <strong>Admit</strong>를 클릭합니다.</p>
-<p>해당 참가자는 회의 본 화면으로 들어옵니다.</p>
-<p>여러 명을 한꺼번에 입장시킬 수 있는 경우 <strong>Admit All</strong>을 사용합니다. 참가자 신원을 확인한 뒤 사용하십시오.</p>
-</div>
-
-<h3>8.8 참가자 이름 변경</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">12</span>Rename 선택</div>
-<p>참가자 이름 옆의 <strong>More</strong>를 클릭합니다.</p>
-<p><strong>Rename</strong>이 표시되면 클릭합니다.</p>
-<p>이름 입력창에 알아보기 쉬운 이름을 입력하고 확인합니다.</p>
-<p>예: 실제 이름 또는 교회에서 사용하는 공식 참석자 이름을 입력합니다.</p>
-</div>
-
-<h3>8.9 참가자 권한 관리</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">13</span>Host tools for participants 확인</div>
-<p>회의 도구 모음에서 Participants 아이콘 옆 화살표 또는 <strong>Host tools</strong>를 선택합니다.</p>
-<p>화면에 표시되는 옵션에서 참가자의 화면 공유, 채팅, 이름 변경, 음소거 및 기타 권한을 조정합니다.</p>
-<p>교회 예배 중에는 진행자의 화면 공유만 허용하고 일반 참가자의 화면 공유를 제한하는 것이 안전할 수 있습니다.</p>
-</div>
-
-<h3>8.10 화면 공유 시작</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">14</span>Share Screen 클릭</div>
-<p>회의 화면 아래쪽 도구 모음에서 <strong>Share Screen</strong>을 클릭합니다.</p>
-<p>공유할 화면 또는 창을 선택하는 창이 나타납니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">15</span>전체 바탕 화면 공유</div>
-<p><strong>Screen</strong> 또는 <strong>Desktop</strong> 항목을 선택합니다.</p>
-<p><strong>Share</strong>를 클릭하면 컴퓨터 화면 전체가 참가자에게 표시됩니다.</p>
-<p>이 방식은 여러 프로그램을 전환해야 할 때 편리하지만 개인 정보까지 노출될 수 있으므로 주의하십시오.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">16</span>특정 프로그램 창만 공유</div>
-<p>공유 선택 창에서 브라우저 또는 PDF 프로그램처럼 공유할 창 하나를 선택합니다.</p>
-<p><strong>Share</strong>를 클릭하면 선택한 프로그램 창만 참가자에게 표시됩니다.</p>
-<p>개인 문서와 메시지가 노출되는 것을 줄이려면 전체 화면보다 특정 창 공유를 권장합니다.</p>
-</div>
-
-<h3>8.11 녹화 시작 및 종료</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">17</span>Record 클릭</div>
-<p>회의 도구 모음에서 <strong>Record</strong> 버튼을 찾습니다. 녹화 방식이 표시되면 필요한 옵션을 선택합니다.</p>
-<p>계정과 권한에 따라 <strong>Record on this Computer</strong> 또는 <strong>Record to the Cloud</strong>가 표시될 수 있습니다.</p>
-<p>녹화가 시작되면 화면에 녹화 상태 표시가 나타납니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">18</span>녹화 중지</div>
-<p><strong>Stop Recording</strong>을 클릭합니다. 회의 종료 시 자동으로 녹화가 종료되는 경우도 있습니다.</p>
-<p>클라우드 녹화는 처리가 끝난 후 계정의 녹화 메뉴에서 확인할 수 있습니다.</p>
-</div>
-
-<div class="warning">참가자의 동의와 교회의 개인정보 보호 정책을 확인한 후 녹화하십시오. 녹화 권한은 회의 역할, 계정 설정 및 대체 호스트에게 부여된 자료 관리 권한에 따라 달라질 수 있습니다.</div>
-
-<h3>8.12 회의 안전하게 종료</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">19</span>End 클릭</div>
-<p>회의 화면 오른쪽 아래의 <strong>End</strong>를 클릭합니다.</p>
-<p>선택 메뉴에서 <strong>End Meeting for All</strong>이 표시되고 담당자에게 해당 권한이 있다면 이를 선택하여 모든 참가자의 회의를 종료합니다.</p>
-<p>공동 호스트에게는 모든 참가자를 위한 회의 종료 권한이 없을 수 있습니다.</p>
-</div>
-
-<div class="success">회의가 종료되면 화면이 회의 밖으로 이동합니다. 참가자가 모두 나갔는지 확인하고 녹화가 필요한 경우 저장 및 처리 상태를 확인하십시오.</div>
-
-<h3>8.13 참가자가 많은 교회 기도회 운영 방법</h3>
 <ol>
-<li>회의 시작 전에 담당자 한 명을 대기실 확인 담당자로 지정합니다.</li>
-<li>참가자가 입장하면 이름을 확인하고 승인합니다.</li>
-<li>기도회 시작 전에 <strong>Mute All</strong>을 사용합니다.</li>
-<li>대표 인도자에게만 발언할 수 있도록 안내합니다.</li>
-<li>간증이나 기도 제목을 나눌 때는 한 사람씩 음소거를 해제합니다.</li>
-<li>설교 자료와 찬양 가사 등은 특정 창 공유를 우선 사용합니다.</li>
-<li>문제가 발생하면 참가자 관리 메뉴에서 음소거, 대기실 이동 또는 제거를 선택합니다.</li>
-<li>회의가 끝나면 참석자 수와 특이 사항을 기록합니다.</li>
+<li>Participants 목록에서 해당 참가자를 찾습니다.</li>
+<li>More를 클릭합니다.</li>
+<li>Remove를 선택합니다.</li>
+<li>확인 창이 표시되면 신중하게 진행합니다.</li>
 </ol>
 
-<figure class="figure">
-<div class="figure-title">공식 참가자 관리 자료</div>
-<div class="image-unavailable">공식 문서에 설명된 참가자 관리 화면의 최신 직접 이미지 주소를 검증하지 못했습니다.</div>
-<figcaption>Participants, Mute All, Remove, Waiting Room, Admit 등의 메뉴를 확인하십시오.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065566" target="_blank" rel="noopener">Zoom 공식: 회의 참가자 관리</a>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065164" target="_blank" rel="noopener">Zoom 공식: 호스트 및 공동 호스트 제어</a>
-</figure>
+<h3>8.7 참가자 이름 변경</h3>
+<ol>
+<li>Participants 목록에서 해당 참가자를 찾습니다.</li>
+<li>More를 클릭합니다.</li>
+<li>Rename이 제공되면 선택합니다.</li>
+<li>교회에서 정한 이름 표시 기준에 따라 변경합니다.</li>
+</ol>
+
+<h3>8.8 화면 공유 시작</h3>
+<ol>
+<li>회의 화면 아래쪽의 Share Screen을 클릭합니다.</li>
+<li>공유할 화면 또는 프로그램 창을 선택합니다.</li>
+<li>필요하면 Share sound 옵션을 확인합니다.</li>
+<li>Share를 클릭합니다.</li>
+<li>공유를 끝내려면 Stop Share를 클릭합니다.</li>
+</ol>
+
+<h3>8.9 회의 녹화</h3>
+<p>
+Record 기능이 보이는 경우에도 녹화 권한, 계정 정책 및 참가자 동의 조건을 확인해야 합니다.
+로컬 녹화와 클라우드 녹화는 저장 위치와 접근 권한이 다를 수 있습니다.
+</p>
+
+<h3>8.10 회의 종료</h3>
+<ol>
+<li>회의 진행이 끝났는지 확인합니다.</li>
+<li>End를 클릭합니다.</li>
+<li>End Meeting for All을 선택하면 모든 참가자의 회의가 종료됩니다.</li>
+<li>회의가 완전히 종료되었는지 확인합니다.</li>
+</ol>
+
+<div class="callout warning">
+<strong>운영 원칙</strong>
+<p>회의 중에는 참가자의 개인정보와 보안을 보호하고, 화면 공유 전에 개인 이메일, 비밀번호, 기타 민감한 자료가 화면에 표시되지 않는지 확인하십시오.</p>
+</div>
 </section>
 
-<section class="part" id="part9">
-<div class="part-heading"><div class="part-number">09</div><h2>파일 및 미디어 공유</h2></div>
-
-<h3>9.1 화면 공유와 채팅 파일 전송의 차이</h3>
-<div class="table-wrap">
-<table>
-<tr><th>기능</th><th>화면 공유</th><th>채팅 파일 전송</th></tr>
-<tr><td>목적</td><td>참가자에게 자료를 보여 줌</td><td>참가자가 파일을 내려받도록 전달</td></tr>
-<tr><td>사용 예</td><td>성경공부 슬라이드 설명</td><td>성경공부 자료 PDF 배포</td></tr>
-<tr><td>참가자에게 보이는 내용</td><td>화면 또는 선택한 프로그램 창</td><td>파일 링크 또는 첨부 파일</td></tr>
-<tr><td>주의점</td><td>개인 정보가 화면에 보일 수 있음</td><td>채팅 파일 전송이 계정에서 허용되어야 함</td></tr>
-</table>
+<section class="card chapter" id="ch9">
+<div class="chapter-heading">
+  <div class="chapter-number">09</div>
+  <div><h2>파일 및 미디어 공유</h2>
+  <div class="small">PDF, PowerPoint, 성경 자료, 이미지 및 동영상을 참가자에게 보여주는 방법입니다.</div></div>
 </div>
 
-<h3>9.2 PDF 공유</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>PDF 파일을 미리 준비</div>
-<p>컴퓨터의 문서 폴더에 공유할 PDF를 저장합니다. 파일을 열어 내용과 페이지가 정상적으로 보이는지 확인합니다.</p>
-</div>
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>PDF 프로그램 실행</div>
-<p>PDF 파일을 두 번 클릭하여 열어 둡니다.</p>
-</div>
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>Share Screen 선택</div>
-<p>Zoom 회의 창 아래쪽의 <strong>Share Screen</strong>을 클릭합니다.</p>
-</div>
-<div class="step">
-<div class="step-title"><span class="step-no">4</span>PDF 창 선택</div>
-<p>화면 공유 목록에서 PDF 프로그램 창을 선택하고 <strong>Share</strong>를 클릭합니다.</p>
-</div>
-<div class="step">
-<div class="step-title"><span class="step-no">5</span>PDF 페이지 이동</div>
-<p>PDF 프로그램에서 페이지를 이동하면 참가자도 공유 화면에서 변경된 페이지를 볼 수 있습니다.</p>
-</div>
-
-<h3>9.3 PowerPoint 및 성경공부 슬라이드 공유</h3>
+<h3>9.1 PDF 파일 공유</h3>
 <ol>
-<li>PowerPoint 파일을 미리 열어 둡니다.</li>
-<li>Zoom에서 <strong>Share Screen</strong>을 클릭합니다.</li>
-<li>PowerPoint 창을 선택합니다.</li>
-<li><strong>Share</strong>를 클릭합니다.</li>
-<li>슬라이드 쇼를 시작하고 내용을 설명합니다.</li>
-<li>끝나면 Zoom의 <strong>Stop Share</strong>를 클릭합니다.</li>
+<li>PDF 파일을 컴퓨터에서 미리 엽니다.</li>
+<li>Zoom 회의로 돌아갑니다.</li>
+<li>Share Screen을 클릭합니다.</li>
+<li>PDF가 열려 있는 프로그램 창을 선택합니다.</li>
+<li>Share를 클릭합니다.</li>
+<li>설명이나 성경 구절을 보여줍니다.</li>
+<li>완료 후 Stop Share를 클릭합니다.</li>
 </ol>
 
-<h3>9.4 동영상 파일과 소리 공유</h3>
+<h3>9.2 PowerPoint 공유</h3>
 <ol>
-<li>동영상 파일을 컴퓨터에 저장하고 정상 재생되는지 확인합니다.</li>
-<li>Zoom에서 <strong>Share Screen</strong>을 클릭합니다.</li>
-<li>동영상 재생 프로그램 창을 선택합니다.</li>
-<li>공유 선택 창에 <strong>Share sound</strong> 또는 컴퓨터 오디오 공유 옵션이 표시되면 체크합니다.</li>
-<li>동영상에 맞게 <strong>Optimize for video clip</strong> 옵션이 제공되면 필요에 따라 선택합니다.</li>
-<li><strong>Share</strong>를 클릭하고 동영상을 재생합니다.</li>
-<li>참가자에게 영상과 소리가 모두 전달되는지 확인합니다.</li>
+<li>PowerPoint 프레젠테이션을 엽니다.</li>
+<li>슬라이드 쇼를 시작하거나 편집 화면을 준비합니다.</li>
+<li>Zoom에서 Share Screen을 클릭합니다.</li>
+<li>PowerPoint 창 또는 전체 화면을 선택합니다.</li>
+<li>Share를 클릭합니다.</li>
+<li>발표를 진행합니다.</li>
+<li>완료 후 Stop Share를 클릭합니다.</li>
 </ol>
 
-<div class="warning">오디오 공유 옵션을 선택하지 않으면 영상은 보이지만 소리가 전달되지 않을 수 있습니다. 시험 회의에서 반드시 확인하십시오.</div>
-
-<h3>9.5 컴퓨터 오디오만 공유</h3>
-<p>회의에서 음악이나 음성 자료만 전달해야 한다면 <strong>Share Screen</strong> 메뉴의 <strong>Share sound</strong> 기능을 확인합니다. 화면 전체를 공유하지 않고 컴퓨터 오디오만 공유하는 기능이 제공되는 경우 이를 선택할 수 있습니다.</p>
-
-<h3>9.6 브라우저 창 공유</h3>
+<h3>9.3 동영상 및 컴퓨터 오디오 공유</h3>
 <ol>
-<li>공유할 웹페이지를 Chrome에서 미리 엽니다.</li>
-<li>불필요한 탭을 닫습니다.</li>
-<li>Zoom에서 <strong>Share Screen</strong>을 클릭합니다.</li>
-<li>Chrome 창을 선택합니다.</li>
-<li><strong>Share</strong>를 클릭합니다.</li>
-<li>웹페이지를 보여 주고 설명합니다.</li>
+<li>동영상 파일 또는 브라우저에서 재생할 영상을 미리 준비합니다.</li>
+<li>Zoom에서 Share Screen을 클릭합니다.</li>
+<li>동영상이 열려 있는 창 또는 화면을 선택합니다.</li>
+<li>화면에 Share sound 옵션이 있으면 활성화합니다.</li>
+<li>영상과 소리가 정상적으로 전달되는지 확인합니다.</li>
+<li>완료 후 Stop Share를 클릭합니다.</li>
 </ol>
 
-<h3>9.7 개인 정보 노출 방지</h3>
+<h3>9.4 화면 공유 전 보안 확인</h3>
 <ul>
-<li>공유 전에 개인 이메일과 메시지 알림을 닫습니다.</li>
 <li>불필요한 브라우저 탭을 닫습니다.</li>
-<li>계정 비밀번호와 결제 정보가 표시되지 않는지 확인합니다.</li>
-<li>가능하면 전체 화면보다 특정 창을 공유합니다.</li>
-<li>공유를 마치면 <strong>Stop Share</strong>를 클릭합니다.</li>
+<li>개인 이메일과 메시지를 닫습니다.</li>
+<li>비밀번호와 개인정보가 표시되지 않도록 합니다.</li>
+<li>공유할 자료를 미리 열어 둡니다.</li>
+<li>영상의 소리가 참가자에게 전달되는지 시험합니다.</li>
 </ul>
 
-<h3>9.8 채팅으로 파일 보내기</h3>
-<p>회의 중 <strong>Chat</strong>을 클릭합니다. 파일 첨부 아이콘이 제공되면 파일을 선택하고 전송합니다. 파일 전송 기능은 계정 설정과 회의 정책에 따라 제한될 수 있습니다.</p>
-<p>파일을 보여 주는 것과 파일 자체를 보내는 것은 다릅니다. 참석자가 나중에 읽어야 하는 성경공부 자료는 공유 화면만 보여 주지 말고 파일 전송이나 사전에 제공한 다운로드 주소를 활용하십시오.</p>
-
-<figure class="figure">
-<div class="figure-title">공식 화면 공유 자료</div>
-<div class="image-unavailable">최신 Zoom Workplace 화면 공유 창의 검증된 공식 직접 이미지 URL을 확보하지 못했습니다.</div>
-<figcaption>Share Screen 선택 창에서 공유할 화면 또는 프로그램을 선택하고, 필요할 경우 Share sound를 확인하십시오.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0060596" target="_blank" rel="noopener">Zoom 공식 지원 센터에서 화면 공유 안내 검색</a>
-</figure>
+<h3>9.5 화면 공유와 채팅 파일 전송의 차이</h3>
+<table>
+<thead><tr><th>방법</th><th>사용 목적</th></tr></thead>
+<tbody>
+<tr><td>Share Screen</td><td>참가자에게 화면이나 문서 내용을 보여줌</td></tr>
+<tr><td>Chat File Sharing</td><td>지원되는 경우 채팅을 통해 파일을 전달</td></tr>
+<tr><td>Cloud Recording</td><td>권한과 설정에 따라 회의 녹화 자료 저장</td></tr>
+</tbody>
+</table>
 </section>
 
-<section class="part" id="part10">
-<div class="part-heading"><div class="part-number">10</div><h2>목회자 부재 시 출석 확인 및 보고서 다운로드</h2></div>
-
-<div class="warning">
-<strong>가장 중요한 권한 구분:</strong> 대체 호스트로 회의를 시작했다는 사실만으로 모든 출석 보고서가 자동으로 제공되는 것은 아닙니다. 담당자가 위임된 회의 보고서를 보려면 적격 계정, 라이선스, 예약 권한 및 Reports 접근 설정을 확인해야 합니다.
+<section class="card chapter" id="ch10">
+<div class="chapter-heading">
+  <div class="chapter-number">10</div>
+  <div><h2>출석 확인 및 보고서 다운로드</h2>
+  <div class="small">회의 종료 후 참가자 기록을 확인하고 CSV 파일로 저장합니다.</div></div>
 </div>
 
-<h3>10.1 Zoom 출석 보고서란 무엇입니까?</h3>
-<p>Zoom의 Meeting and webinar history 보고서는 회의와 웨비나의 과거 활동을 확인하는 기능입니다. 참가자 이름, 이메일(제공되는 경우), 입장 및 퇴장 시각, 참석 시간 등의 정보를 확인하고 CSV 파일로 내보낼 수 있습니다.</p>
+<h3>10.1 출석 보고서란 무엇입니까?</h3>
+<p>
+Zoom의 Meeting and webinar history 보고서는 회의와 웨비나의 과거 활동을 확인할 수 있는 보고서입니다.
+참가자 정보, 입장 및 퇴장 기록, 회의 정보 등을 확인하고 CSV로 내보낼 수 있습니다.
+</p>
 
-<h3>10.2 보고서 이용 조건</h3>
-<div class="table-wrap">
-<table>
-<tr><th>사용자 유형</th><th>보고서 접근 조건</th></tr>
-<tr><td>회의 호스트</td><td>적격 계정 및 Licensed Meetings 사용자 조건을 충족한 본인 회의</td></tr>
-<tr><td>예약 권한 담당자</td><td>Reports 접근이 활성화된 경우 자신이 위임받은 회의의 적격 보고서</td></tr>
-<tr><td>대체 호스트만 지정된 사용자</td><td>대체 호스트 지정만으로 모든 출석 보고서 접근이 자동 보장되지 않음</td></tr>
-<tr><td>계정 소유자 및 관리자</td><td>계정 권한에 따라 조직 전체 보고서 확인 가능</td></tr>
-<tr><td>사용자 지정 역할</td><td>Usage Reports 등 적절한 보고서 권한이 부여된 경우 가능</td></tr>
-</table>
-</div>
-
-<div class="note">
-<strong>계정 요금제:</strong> Meeting and webinar history 보고서는 일반적으로 Pro, Business, Education 또는 Enterprise 계정에서 이용할 수 있습니다. 회의를 직접 호스팅한 사용자의 보고서 접근에는 Licensed Meetings 사용자 요건이 적용됩니다.
-</div>
-
-<h3>10.3 회의 시작 전 확인</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>위임된 회의인지 확인</div>
-<p>담당자는 Zoom Workplace 앱에서 자신에게 위임된 회의를 확인합니다.</p>
-<p>회의 제목, 날짜, 회의 ID 및 목회자 계정과의 관계가 맞는지 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>대체 호스트 또는 위임 회의 권한 확인</div>
-<p>회의를 시작하기 전에 자신이 해당 회의의 대체 호스트인지 또는 예약 권한을 통해 적격 회의를 운영하는 것인지 확인합니다.</p>
-<p>단순히 일반 초대 링크로 참가한 것과 권한을 위임받아 회의를 시작하는 것은 다릅니다.</p>
-</div>
-
-<h3>10.4 회의 중 출석 관리</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>참가자 목록 확인</div>
-<p>회의에서 <strong>Participants</strong>를 클릭합니다. 참가자 목록을 확인하고 이름이 중복되거나 알 수 없는 표시명이 있으면 교회 출석 기록에 필요한 범위에서 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">4</span>참가자 이름 기록</div>
-<p>Zoom에서 제공하는 참가자 이름을 확인합니다. 출석 명단과 비교할 필요가 있다면 별도의 교회 명단을 준비합니다.</p>
-<p>참가자가 회의 중 나갔다가 다시 들어오면 같은 사람에게 여러 기록이 생길 수 있으므로 최종 보고서에서 확인해야 합니다.</p>
-</div>
-
-<h3>10.5 회의 종료 후 웹 포털 열기</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">5</span>회의 종료</div>
-<p>회의 종료 후 Zoom 앱을 닫아도 됩니다. 보고서는 Zoom 웹 포털에서 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">6</span>Zoom 웹 포털 로그인</div>
-<p>브라우저에서 <a href="https://zoom.us/signin" target="_blank" rel="noopener">https://zoom.us/signin</a>을 엽니다.</p>
-<p>담당자 자신의 계정으로 로그인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">7</span>My Account 열기</div>
-<p>오른쪽 위 프로필 메뉴를 클릭하고 <strong>My Account</strong>를 선택합니다.</p>
-</div>
-
-<h3>10.6 Reports 메뉴 접근</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">8</span>Reports 찾기</div>
-<p>화면에 표시되는 메뉴에서 <strong>Reports</strong>를 찾습니다.</p>
-<p>계정 및 사용자 권한에 따라 Reports 메뉴가 My Account 아래 또는 관리 메뉴에 표시될 수 있습니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">9</span>Meeting and webinar history 선택</div>
-<p>보고서 화면에서 <strong>Meeting and webinar history</strong>를 선택합니다.</p>
-<p>이 보고서는 회의의 참가자 및 진행 기록을 확인하는 데 사용합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">10</span>날짜 범위 설정</div>
-<p><strong>From</strong>에서 시작 날짜를 선택하고 <strong>To</strong>에서 종료 날짜를 선택합니다.</p>
-<p>조회 범위는 최대 한 달의 기간 제한을 고려해야 합니다. 정기 기도회가 매주 진행된다면 필요한 날짜 구간을 나누어 검색하십시오.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">11</span>회의 검색</div>
-<p>회의 제목 또는 Meeting ID를 기준으로 해당 회의를 찾습니다. 화면에 <strong>Search</strong> 버튼이 표시되면 클릭합니다.</p>
-<p>검색 결과에서 회의 날짜, 제목, 호스트 및 참가자 수가 맞는지 확인합니다.</p>
-</div>
-
-<h3>10.7 참가자 세부 정보 열기</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">12</span>회의 참가자 세부 정보 확인</div>
-<p>검색된 회의 행에서 참가자 수 또는 세부 정보로 연결되는 항목을 클릭합니다.</p>
-<p>화면에서 제공되는 참가자 정보와 회의 기록을 확인합니다.</p>
-</div>
-
-<div class="step">
-<div class="step-title"><span class="step-no">13</span>참가자별 기록 확인</div>
-<p>보고서에서 다음 항목을 확인합니다.</p>
+<div class="callout warning">
+<strong>보고서 이용 조건</strong>
 <ul>
-<li><strong>Participant Name:</strong> 참가자 표시 이름</li>
-<li><strong>Email:</strong> Zoom에서 제공하는 경우 참가자의 이메일</li>
-<li><strong>Join Time:</strong> 회의에 입장한 시각</li>
-<li><strong>Leave Time:</strong> 회의에서 퇴장한 시각</li>
-<li><strong>Duration:</strong> 참석한 시간</li>
-<li><strong>Guest / Other:</strong> 계정 및 보고서에 따라 표시되는 추가 구분</li>
+<li>일반적으로 Pro, Business, Education 또는 Enterprise 계정이 필요합니다.</li>
+<li>본인이 호스트한 회의의 보고서에는 적격 Meetings 라이선스가 필요합니다.</li>
+<li>다른 사용자를 대신해 예약한 회의의 보고서에는 Scheduling Privilege와 보고서 접근 설정이 필요합니다.</li>
+<li>계정 전체 보고서는 Account Owner, Admin 또는 Usage Reports 권한이 있는 Custom Role이 필요합니다.</li>
+<li>조회 가능한 기간은 최대 한 달 범위로 제한됩니다.</li>
 </ul>
-<p>참가자가 여러 번 입장하면 여러 줄이 표시될 수 있습니다. 여러 줄을 한 명의 출석자로 정리할 때는 입장 횟수와 실제 참석 시간을 함께 고려하십시오.</p>
 </div>
 
-<h3>10.8 CSV 보고서 내보내기</h3>
+<h3>10.2 보고서 페이지 열기</h3>
 <div class="step">
-<div class="step-title"><span class="step-no">14</span>Export 메뉴 클릭</div>
-<p>회의 목록 또는 참가자 상세 화면의 오른쪽 위에서 <strong>Export</strong> 드롭다운을 찾습니다.</p>
-<p>보고서 권한에 따라 다음 항목이 표시될 수 있습니다.</p>
+<div class="step-label">STEP 1</div>
+<strong>Zoom 웹 포털에 로그인합니다.</strong>
+<p>회의 호스트 또는 위임된 회의의 보고서 접근 권한이 있는 사용자로 로그인합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 2</div>
+<strong>My Account 열기</strong>
+<p>오른쪽 위 프로필 사진 또는 이니셜을 클릭한 후 My Account를 선택합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 3</div>
+<strong>Reports 메뉴 열기</strong>
+<p>왼쪽 메뉴에서 Reports를 클릭한 다음 Meetings & Webinars를 선택합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 4</div>
+<strong>Usage reports 탭 확인</strong>
+<p>Usage reports 탭이 자동으로 선택되지 않았다면 해당 탭을 클릭합니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 5</div>
+<strong>Meeting and webinar history 선택</strong>
+<p>회의 및 웨비나 기록 보고서를 엽니다.</p>
+</div>
+
+<h3>10.3 계정 전체 보고서가 필요한 경우</h3>
+<p>계정 전체 사용 기록은 권한이 있는 관리자 또는 사용자 지정 역할로 접근해야 합니다.</p>
+<ol>
+<li>계정 소유자, 관리자 또는 Usage Reports 권한이 있는 사용자로 로그인합니다.</li>
+<li>프로필 메뉴에서 Admin Center를 엽니다.</li>
+<li>Reports 메뉴를 클릭합니다.</li>
+<li>Usage reports를 선택합니다.</li>
+<li>Meeting and webinar history를 엽니다.</li>
+</ol>
+
+<h3>10.4 날짜 범위 설정</h3>
+<ol>
+<li>From에서 조회 시작 날짜를 선택합니다.</li>
+<li>To에서 조회 종료 날짜를 선택합니다.</li>
+<li>최대 한 달의 기간 제한을 확인합니다.</li>
+<li>필요한 경우 회의 또는 웨비나 종류를 선택합니다.</li>
+<li>Search를 클릭합니다.</li>
+</ol>
+
+<h3>10.5 회의 검색</h3>
+<p>회의 제목 또는 Meeting ID를 기준으로 찾습니다.</p>
+<p>검색 결과에서 회의 날짜, 제목, 호스트 및 참가자 수가 맞는지 확인합니다.</p>
+
+<h3>10.6 참가자 세부 정보 확인</h3>
+<p>검색된 회의의 참가자 수 또는 상세 정보 항목을 클릭합니다.</p>
+<table>
+<thead><tr><th>보고서 항목</th><th>의미</th></tr></thead>
+<tbody>
+<tr><td>Participant Name</td><td>참가자 표시 이름</td></tr>
+<tr><td>Email</td><td>Zoom에서 제공하는 경우 참가자의 이메일</td></tr>
+<tr><td>Join Time</td><td>회의 입장 시각</td></tr>
+<tr><td>Leave Time</td><td>회의 퇴장 시각</td></tr>
+<tr><td>Duration</td><td>참석한 시간</td></tr>
+</tbody>
+</table>
+
+<p>참가자가 여러 번 입장하면 여러 줄이 표시될 수 있습니다. 한 명의 출석으로 정리할 때는 각 기록의 참석 시간을 함께 고려하십시오.</p>
+
+<h3>10.7 CSV 보고서 내보내기</h3>
+<div class="step">
+<div class="step-label">STEP 1</div>
+<strong>Export 메뉴 클릭</strong>
+<p>보고서 화면 오른쪽 위의 Export 드롭다운을 찾습니다.</p>
+</div>
+
+<div class="step">
+<div class="step-label">STEP 2</div>
+<strong>참가자 상세 정보 포함 항목 선택</strong>
+<p>화면에 제공되는 항목 중 다음을 확인합니다.</p>
 <ul>
-<li><strong>Export:</strong> 기본 회의 및 웨비나 기록</li>
-<li><strong>Export the list with participants details:</strong> 참가자 세부 정보 포함 기록</li>
-<li><strong>Export the list with features used:</strong> 사용된 회의 기능 정보 포함 기록</li>
+<li>Export — 기본 회의 및 웨비나 기록</li>
+<li>Export the list with participants details — 참가자 세부 정보 포함</li>
+<li>Export the list with features used — 사용된 기능 정보 포함</li>
 </ul>
 <p>교회 출석 확인에는 참가자 세부 정보가 포함된 내보내기 항목을 선택하는 것이 적절합니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">15</span>보고서 생성 요청</div>
-<p>선택한 Export 항목을 클릭합니다. Zoom에서 CSV 보고서를 생성합니다.</p>
-<p>즉시 파일이 내려받아지지 않고 <strong>Report queue</strong>에 작업이 추가될 수 있습니다.</p>
+<div class="step-label">STEP 3</div>
+<strong>보고서 생성 확인</strong>
+<p>Zoom에서 CSV 보고서를 생성합니다. 파일이 즉시 내려받아지지 않고 Report queue에 추가될 수 있습니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">16</span>Report queue 열기</div>
-<p>보고서 화면의 오른쪽 위에서 <strong>Report queue</strong>를 클릭합니다.</p>
-<p>생성 요청한 보고서가 목록에 표시되는지 확인합니다.</p>
+<div class="step-label">STEP 4</div>
+<strong>Report queue 열기</strong>
+<p>보고서 화면에서 Report queue를 클릭합니다.</p>
 </div>
 
 <div class="step">
-<div class="step-title"><span class="step-no">17</span>CSV 다운로드</div>
-<p>Report queue에서 원하는 보고서의 작업 이름과 생성 시간을 확인합니다.</p>
-<p>작업이 완료되면 오른쪽에 있는 다운로드 아이콘을 클릭합니다.</p>
-<p>CSV 파일이 컴퓨터의 다운로드 폴더에 저장됩니다.</p>
+<div class="step-label">STEP 5</div>
+<strong>CSV 다운로드</strong>
+<p>원하는 보고서의 작업 이름과 생성 상태를 확인합니다. 완료된 보고서 옆의 다운로드 아이콘을 클릭합니다.</p>
 </div>
 
-<div class="success">정상 확인: 다운로드 폴더에 CSV 파일이 있고 Excel에서 열었을 때 참가자 이름과 참석 시간이 표시되면 출석 보고서 다운로드가 완료된 것입니다.</div>
-
-<h3>10.9 Microsoft Excel에서 CSV 열기</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">18</span>Excel 실행</div>
-<p>컴퓨터에서 Microsoft Excel을 엽니다.</p>
-</div>
-<div class="step">
-<div class="step-title"><span class="step-no">19</span>CSV 파일 열기</div>
-<p>Excel에서 <strong>File → Open</strong>을 선택하고 다운로드 폴더에서 CSV 파일을 선택합니다.</p>
-<p>또는 CSV 파일을 마우스 오른쪽 버튼으로 클릭한 다음 Excel로 엽니다.</p>
-</div>
-<div class="step">
-<div class="step-title"><span class="step-no">20</span>출석 데이터 확인</div>
-<p>각 행의 참가자 이름, 이메일, 입장 시각, 퇴장 시각 및 참석 시간을 확인합니다.</p>
-<p>열의 내용이 한 칸에 몰려 보이면 Excel의 데이터 가져오기 기능에서 구분 기호가 쉼표인지 확인합니다.</p>
+<div class="callout success">
+<strong>정상 확인</strong>
+<p>다운로드 폴더에 CSV 파일이 저장되고 Excel에서 참가자 이름과 참석 시간이 표시되면 완료된 것입니다.</p>
 </div>
 
-<h3>10.10 늦게 입장하거나 일찍 퇴장한 참가자 확인</h3>
-<p>예를 들어 기도회가 예정된 시각에 시작했는데 참가자가 예정 시작 시간보다 늦게 입장했다면 Join Time을 기준으로 지각 여부를 확인할 수 있습니다.</p>
-<p>예정 종료 시간보다 일찍 나간 참가자는 Leave Time을 기준으로 확인할 수 있습니다.</p>
-<p>단, 회의가 실제로 시작된 시각과 예정된 종료 시각을 먼저 확인해야 합니다. 연결 끊김으로 재입장한 경우에는 여러 행이 있을 수 있습니다.</p>
-
-<div class="note">
-<strong>출석 정리 예시:</strong> 한 참가자가 처음 입장한 후 인터넷 연결이 끊겨 다시 입장했다면 두 개의 기록이 나타날 수 있습니다. 두 기록의 참석 시간을 합산하거나 교회가 정한 출석 기준을 적용하십시오. 단순히 마지막 행만 사용하지 마십시오.
-</div>
-
-<h3>10.11 보고서 안전하게 보관 및 공유</h3>
+<h3>10.8 Microsoft Excel에서 CSV 열기</h3>
 <ol>
-<li>CSV 파일 이름을 교회 모임명과 날짜가 포함되도록 정리합니다.</li>
-<li>예: 정기기도회_2026-12-24_출석기록.csv</li>
-<li>교회에서 승인한 저장 위치에 보관합니다.</li>
-<li>목회자에게 전달할 때는 승인된 이메일 또는 안전한 공유 공간을 사용합니다.</li>
-<li>참가자의 이메일과 개인 정보가 포함될 수 있으므로 공개 게시판이나 일반 단체 채팅방에 전체 파일을 올리지 않습니다.</li>
-<li>교회의 개인정보 보관 및 삭제 정책에 따라 관리합니다.</li>
+<li>Microsoft Excel을 실행합니다.</li>
+<li>File → Open을 선택합니다.</li>
+<li>다운로드 폴더에서 CSV 파일을 선택합니다.</li>
+<li>참가자 이름, 이메일, 입장 시각, 퇴장 시각 및 참석 시간을 확인합니다.</li>
+<li>열의 내용이 한 칸에 몰려 보이면 데이터 가져오기에서 구분 기호가 쉼표인지 확인합니다.</li>
 </ol>
 
-<h3>10.12 보고서 화면을 찾을 수 없는 경우</h3>
-<div class="warning">
-대체 호스트로 회의를 시작했더라도 Reports 메뉴가 없거나 회의가 표시되지 않을 수 있습니다. 이는 반드시 회의 운영에 실패했다는 뜻은 아닙니다. 보고서 접근 권한이 별도로 필요할 수 있습니다.
-</div>
+<h3>10.9 늦게 입장하거나 일찍 퇴장한 참가자 확인</h3>
+<p>
+예정 시작 시간보다 늦게 입장한 참가자는 Join Time을 기준으로 확인할 수 있습니다.
+예정 종료 시간보다 일찍 나간 참가자는 Leave Time을 기준으로 확인할 수 있습니다.
+</p>
+<p>
+다만 실제 회의 시작 시각과 예정 종료 시각을 먼저 확인해야 합니다.
+인터넷 연결이 끊겨 재입장한 경우에는 한 참가자에게 여러 기록이 있을 수 있습니다.
+</p>
 
+<h3>10.10 출석 파일 안전하게 보관하기</h3>
 <ul>
-<li><strong>대체 호스트만 지정된 경우:</strong> 목회자 계정에서 예약 권한과 Reports 접근을 추가로 설정해야 하는지 확인합니다.</li>
-<li><strong>예약 권한이 있는 경우:</strong> 계정 관리자가 Reports 옵션을 활성화했는지 확인합니다.</li>
-<li><strong>Licensed가 아닌 경우:</strong> 라이선스 요건을 확인합니다.</li>
-<li><strong>무료 계정인 경우:</strong> 해당 보고서 기능의 요금제 조건을 확인합니다.</li>
-<li><strong>계정 전체 보고서가 필요한 경우:</strong> Account Owner, Admin 또는 Usage Reports 권한이 있는 Custom Role이 필요합니다.</li>
+<li>파일 이름에 모임명과 날짜를 포함합니다.</li>
+<li>예: 정기기도회_2026-12-24_출석기록.csv</li>
+<li>교회에서 승인한 저장 위치에 보관합니다.</li>
+<li>목회자에게 승인된 이메일 또는 안전한 공유 공간으로 전달합니다.</li>
+<li>참가자의 이메일과 개인정보가 포함될 수 있으므로 공개 게시판에 올리지 않습니다.</li>
+<li>교회의 개인정보 보관 및 삭제 정책을 따릅니다.</li>
 </ul>
 
-<figure class="figure">
-<div class="figure-title">공식 출석 보고서 및 다운로드 자료</div>
-<div class="image-unavailable">보고서 메뉴, 날짜 필터, 참가자 상세, Export, Report queue의 최신 화면별 공식 이미지 URL을 검증하지 못했습니다. 따라서 가짜 화면을 삽입하지 않았습니다.</div>
-<figcaption>공식 문서에서 Meeting and webinar history, Export the list with participants details, Report queue를 확인하십시오.</figcaption>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0073594" target="_blank" rel="noopener">Zoom 공식: 회의 및 웨비나 기록 보고서와 CSV 다운로드</a>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0059073" target="_blank" rel="noopener">Zoom 공식: 활동 호스트 보고서</a>
-</figure>
+<h3>10.11 보고서 화면을 찾을 수 없는 경우</h3>
+<ul>
+<li>대체 호스트만 지정된 경우: 보고서 접근이 자동 허용되지 않을 수 있습니다.</li>
+<li>예약 권한이 있는 경우: 위임 회의에 대한 보고서 접근이 허용되었는지 확인합니다.</li>
+<li>Licensed 사용자가 아닌 경우: 라이선스 조건을 확인합니다.</li>
+<li>무료 계정인 경우: 보고서 기능의 요금제 조건을 확인합니다.</li>
+<li>계정 전체 보고서가 필요한 경우: Usage Reports 권한을 확인합니다.</li>
+<li>회의가 보고서에 없다면 날짜, 호스트, Meeting ID 및 계정 관계를 확인합니다.</li>
+</ul>
+
+<p><strong>공식 Zoom 안내:</strong> <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0073594" target="_blank" rel="noopener">Accessing the meeting and webinar history report</a></p>
 </section>
 
-<section class="part" id="part11">
-<div class="part-heading"><div class="part-number">11</div><h2>목회자가 참석하지 못하는 날의 실제 운영 절차</h2></div>
-
-<p class="lead">이 장은 교회에서 실제로 사용할 수 있도록 회의 전, 회의 중, 회의 후의 업무를 순서대로 정리한 것입니다.</p>
-
-<h3>11.1 회의 시작 전</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">1</span>권한 및 회의 일정 확인</div>
-<ul>
-<li>담당자 계정으로 Zoom Workplace에 로그인합니다.</li>
-<li>목회자가 예약한 회의 또는 위임받은 회의가 있는지 확인합니다.</li>
-<li>대체 호스트로 지정되어 있는지 확인합니다.</li>
-<li>회의 제목과 날짜 및 시간을 확인합니다.</li>
-<li>회의 링크, 암호, 대기실 설정을 확인합니다.</li>
-<li>출석 보고서가 필요한 경우 Reports 접근 권한도 확인합니다.</li>
-</ul>
+<section class="card chapter" id="ch11">
+<div class="chapter-heading">
+  <div class="chapter-number">11</div>
+  <div><h2>목회자가 참석하지 못하는 날의 실제 운영 절차</h2>
+  <div class="small">회의 전, 회의 중, 회의 후 담당자가 수행할 업무입니다.</div></div>
 </div>
 
+<h3>11.1 회의 시작 전</h3>
+<ol>
+<li>담당자 계정으로 Zoom Workplace에 로그인합니다.</li>
+<li>목회자가 예약한 회의 또는 위임받은 회의 정보를 확인합니다.</li>
+<li>대체 호스트로 지정되어 있는지 확인합니다.</li>
+<li>회의 제목, 날짜 및 시간을 확인합니다.</li>
+<li>회의 링크, 암호 및 대기실 설정을 확인합니다.</li>
+<li>출석 보고서가 필요한 경우 Reports 접근 권한도 확인합니다.</li>
+</ol>
+
 <h3>11.2 회의 시작 시각</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">2</span>회의 시작</div>
 <ol>
 <li>Zoom Workplace 앱을 실행합니다.</li>
 <li>담당자 본인의 계정으로 로그인합니다.</li>
-<li>Meetings 메뉴를 클릭합니다.</li>
-<li>해당 회의의 Start 버튼을 클릭합니다.</li>
+<li>대체 호스트 이메일 또는 캘린더 초대장 링크를 엽니다.</li>
+<li>해당 회의를 시작합니다.</li>
 <li>Participants를 열어 호스트 관리 기능을 확인합니다.</li>
-<li>대기실을 확인하고 참석자를 승인합니다.</li>
+<li>대기실 참가자를 확인하고 승인합니다.</li>
 </ol>
-</div>
 
 <h3>11.3 회의 진행 중</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">3</span>참가자 및 자료 관리</div>
-<ul>
+<ol>
 <li>불필요한 참가자의 마이크를 음소거합니다.</li>
 <li>기도회 인도자와 설교자의 발언 순서를 관리합니다.</li>
 <li>참석자 이름이 명확하지 않으면 필요한 범위에서 확인합니다.</li>
 <li>성경공부 자료와 설교 자료를 공유합니다.</li>
 <li>동영상을 사용할 때 컴퓨터 오디오 공유를 확인합니다.</li>
-<li>회의 중 불필요한 화면 공유가 발생하지 않도록 관리합니다.</li>
-<li>필요한 경우 녹화 권한과 참가자 동의를 확인합니다.</li>
-</ul>
-</div>
+<li>불필요한 화면 공유가 발생하지 않도록 관리합니다.</li>
+<li>녹화가 필요한 경우 권한과 참가자 동의를 확인합니다.</li>
+</ol>
 
 <h3>11.4 회의 종료 후</h3>
-<div class="step">
-<div class="step-title"><span class="step-no">4</span>회의 종료 및 출석 확인</div>
 <ol>
 <li>회의를 정상적으로 종료합니다.</li>
-<li>필요한 경우 회의가 완전히 종료되었는지 확인합니다.</li>
 <li>Zoom 웹 포털에 로그인합니다.</li>
 <li>Reports에서 Meeting and webinar history를 엽니다.</li>
 <li>회의 날짜와 제목으로 검색합니다.</li>
@@ -1324,95 +1325,48 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <li>출석 파일을 승인된 저장 공간에 보관합니다.</li>
 <li>목회자에게 출석 결과를 전달합니다.</li>
 </ol>
-</div>
 
 <h3>11.5 문제가 발생했을 때 해결 방법</h3>
-
-<div class="table-wrap">
 <table>
 <thead><tr><th>문제</th><th>가능한 원인</th><th>해결 방법</th></tr></thead>
 <tbody>
-<tr>
-<td>Start 버튼이 보이지 않음</td>
-<td>대체 호스트 지정 실패, 잘못된 계정 로그인, 회의 정보 불일치</td>
-<td>담당자 이메일, 라이선스, 회의 초대 및 대체 호스트 지정 상태를 확인합니다.</td>
-</tr>
-<tr>
-<td>대체 호스트로 인식되지 않음</td>
-<td>계정 소속 또는 라이선스 조건 미충족</td>
-<td>목회자 계정과 담당자 계정의 관계를 확인하고 올바른 이메일로 다시 지정합니다.</td>
-</tr>
-<tr>
-<td>회의가 목록에 나타나지 않음</td>
-<td>예약 권한 미설정, 앱 로그인 계정 오류, 다른 계정으로 예약됨</td>
-<td>웹 포털과 앱의 로그인 이메일을 비교하고 목회자에게 위임 상태를 확인합니다.</td>
-</tr>
-<tr>
-<td>Reports 메뉴가 없음</td>
-<td>요금제, 라이선스, 보고서 권한 또는 메뉴 위치 문제</td>
-<td>계정 자격과 관리자 설정을 확인합니다.</td>
-</tr>
-<tr>
-<td>회의가 보고서에 없음</td>
-<td>다른 호스트 계정, 조회 날짜 오류, 권한 범위 밖의 회의</td>
-<td>Meeting ID와 날짜를 확인하고 목회자 또는 관리자 계정에서 확인합니다.</td>
-</tr>
-<tr>
-<td>Export 버튼이 없음</td>
-<td>보고서 권한이 없거나 현재 화면에서 내보내기를 지원하지 않음</td>
-<td>적절한 보고서 화면과 권한을 확인합니다.</td>
-</tr>
-<tr>
-<td>CSV가 다운로드되지 않음</td>
-<td>보고서 생성 중이거나 Report queue에서 작업이 완료되지 않음</td>
-<td>Report queue에서 작업 상태를 확인하고 완료된 항목의 다운로드 아이콘을 클릭합니다.</td>
-</tr>
-<tr>
-<td>목회자와 다른 Zoom 계정 사용</td>
-<td>조직 계정이 서로 다름</td>
-<td>일반 계정 간 자동 위임을 기대하지 말고 관리자에게 계정 연결 가능 여부를 확인합니다.</td>
-</tr>
-<tr>
-<td>담당자가 Licensed 사용자가 아님</td>
-<td>Basic 라이선스 사용</td>
-<td>계정 소유자 또는 관리자에게 적격 라이선스 배정 가능 여부를 문의합니다.</td>
-</tr>
-<tr>
-<td>원래 목회자가 회의 도중 입장</td>
-<td>기존 호스트와 대체 호스트의 역할 변경 필요</td>
-<td>실제 회의의 호스트 표시를 확인하고 필요한 경우 Make Host를 사용하여 역할을 명확하게 정리합니다.</td>
-</tr>
+<tr><td>Start 버튼이 보이지 않음</td><td>대체 호스트 지정 실패 또는 잘못된 계정</td><td>이메일, 라이선스, 초대 링크 확인</td></tr>
+<tr><td>대체 호스트로 인식되지 않음</td><td>계정 소속 또는 라이선스 조건 미충족</td><td>목회자와 담당자 계정 관계 확인</td></tr>
+<tr><td>회의가 목록에 나타나지 않음</td><td>대체 호스트 회의는 목록에 나타나지 않을 수 있음</td><td>대체 호스트 이메일 또는 캘린더 링크 사용</td></tr>
+<tr><td>Reports 메뉴가 없음</td><td>요금제, 라이선스 또는 보고서 권한 문제</td><td>계정 자격 및 관리자 설정 확인</td></tr>
+<tr><td>회의가 보고서에 없음</td><td>날짜 오류, 다른 호스트 계정 또는 권한 범위 밖</td><td>Meeting ID, 날짜 및 권한 확인</td></tr>
+<tr><td>Export 버튼이 없음</td><td>보고서 권한 부족 또는 화면 제한</td><td>적절한 보고서 화면과 권한 확인</td></tr>
+<tr><td>CSV가 다운로드되지 않음</td><td>보고서 생성 중</td><td>Report queue에서 상태 확인</td></tr>
+<tr><td>다른 Zoom 계정 사용</td><td>계정 관계가 서로 다름</td><td>관리자에게 계정 연결 가능 여부 문의</td></tr>
+<tr><td>Licensed가 아님</td><td>Basic 라이선스 사용</td><td>계정 소유자에게 라이선스 배정 가능 여부 문의</td></tr>
+<tr><td>목회자가 회의 도중 입장</td><td>호스트 제어 권한 변경 필요</td><td>화면의 호스트 제어 상태를 확인하고 역할을 정리</td></tr>
 </tbody>
 </table>
-</div>
 
 <h3>11.6 회의 시작 권한이 계속 작동하지 않을 때</h3>
-<p>대체 호스트로 지정된 사용자라도 조건이 충족되지 않으면 회의를 시작하지 못할 수 있습니다. 다음 사항을 순서대로 점검하십시오.</p>
 <ol>
 <li>목회자가 해당 회의를 실제로 예약했는지 확인합니다.</li>
 <li>담당자의 이메일 주소가 정확한지 확인합니다.</li>
-<li>담당자가 해당 계정의 적격 Licensed 사용자인지 확인합니다.</li>
+<li>담당자가 적격 Licensed 사용자인지 확인합니다.</li>
 <li>담당자가 올바른 Zoom 계정으로 로그인했는지 확인합니다.</li>
 <li>목회자 계정에서 대체 호스트가 저장되어 있는지 확인합니다.</li>
 <li>해당 회의가 취소되거나 변경되지 않았는지 확인합니다.</li>
-<li>필요하면 Zoom 공식 지원 센터에 계정 조건을 문의합니다.</li>
+<li>필요하면 Zoom 공식 지원 센터에 문의합니다.</li>
 </ol>
-
-<div class="note">
-<strong>대체 호스트와 예약 권한을 함께 사용하는 운영 방식:</strong> 목회자가 직접 예약한 중요한 정기 회의에는 담당자를 대체 호스트로 지정합니다. 담당자가 정기 일정을 대신 생성하고 관리해야 한다면 예약 권한도 설정합니다. 출석 보고서가 필요하면 Reports 접근 설정을 별도로 확인합니다.
-</div>
 </section>
 
-<section class="part" id="part12">
-<div class="part-heading"><div class="part-number">12</div><h2>최종 권한 설정 및 실전 검증 체크리스트</h2></div>
-
-<p class="lead">모든 권한을 설정했다고 생각하더라도 실제 시험 회의에서 기능이 작동하는지 확인해야 합니다. 아래 항목을 목회자와 담당자가 함께 확인하십시오.</p>
+<section class="card chapter" id="ch12">
+<div class="chapter-heading">
+  <div class="chapter-number">12</div>
+  <div><h2>최종 권한 설정 및 실전 검증 체크리스트</h2>
+  <div class="small">모든 설정을 실제 시험 회의에서 검증합니다.</div></div>
+</div>
 
 <h3>12.1 계정 및 라이선스 확인</h3>
 <ul class="checklist">
 <li>목회자의 Zoom 등록 이메일 주소를 확인했습니다.</li>
 <li>담당자의 Zoom 등록 이메일 주소를 확인했습니다.</li>
-<li>두 사용자가 동일 계정 또는 허용된 연결 계정 관계인지 확인했습니다.</li>
+<li>두 사용자의 계정 관계를 확인했습니다.</li>
 <li>목회자의 계정 유형을 확인했습니다.</li>
 <li>담당자의 Licensed 사용자 여부를 확인했습니다.</li>
 <li>출석 보고서에 필요한 계정 요금제 조건을 확인했습니다.</li>
@@ -1421,9 +1375,9 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <h3>12.2 대체 호스트 확인</h3>
 <ul class="checklist">
 <li>목회자가 정기 회의를 예약했습니다.</li>
-<li>회의의 Alternative Hosts 항목에 담당자의 이메일을 등록했습니다.</li>
+<li>회의의 Alternative Hosts 항목에 담당자 이메일을 등록했습니다.</li>
 <li>담당자의 이메일 주소가 정확한지 확인했습니다.</li>
-<li>회의 설정을 Save했습니다.</li>
+<li>회의 설정을 저장했습니다.</li>
 <li>담당자가 지정 알림 또는 회의 정보를 확인했습니다.</li>
 <li>담당자가 자신의 계정으로 회의를 시작할 수 있는지 시험했습니다.</li>
 </ul>
@@ -1433,21 +1387,21 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <li>목회자 계정에서 Settings → Meeting → Other를 열었습니다.</li>
 <li>Schedule Privilege → Add를 실행했습니다.</li>
 <li>담당자의 이메일 주소를 입력했습니다.</li>
-<li>필요한 비공개 일정 관리 권한을 검토했습니다.</li>
-<li>Reports 접근 권한을 검토했습니다.</li>
-<li>필요한 경우 Cloud Recording 접근 권한을 검토했습니다.</li>
-<li>Save를 눌렀습니다.</li>
-<li>담당자의 이메일이 지정 사용자 목록에 표시되는지 확인했습니다.</li>
-<li>담당자가 Zoom Workplace 앱에서 로그아웃한 후 다시 로그인했습니다.</li>
+<li>비공개 일정 관리 권한을 검토했습니다.</li>
+<li>보고서 접근 권한을 검토했습니다.</li>
+<li>필요한 경우 클라우드 녹화 접근을 검토했습니다.</li>
+<li>지정 사용자 목록에 담당자가 표시되는지 확인했습니다.</li>
+<li>담당자가 로그아웃 후 다시 로그인했습니다.</li>
 <li>목회자를 대신하여 회의를 예약할 수 있는지 시험했습니다.</li>
 </ul>
 
 <h3>12.4 관리자 설정 확인</h3>
 <ul class="checklist">
 <li>계정 소유자 또는 권한 있는 관리자가 확인했습니다.</li>
-<li>Allow users to assign scheduling privileges to others 설정을 검토했습니다.</li>
-<li>필요한 Reports 접근 설정을 확인했습니다.</li>
-<li>필요한 Cloud Recording 설정을 확인했습니다.</li>
+<li>대체 호스트 지정 관련 설정을 검토했습니다.</li>
+<li>예약 권한 관련 설정을 검토했습니다.</li>
+<li>필요한 보고서 접근 설정을 확인했습니다.</li>
+<li>필요한 클라우드 녹화 설정을 확인했습니다.</li>
 <li>관리자 권한이 없는 사용자에게 계정 전체 설정 변경을 맡기지 않았습니다.</li>
 </ul>
 
@@ -1457,7 +1411,6 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <li>Participants 창을 열었습니다.</li>
 <li>Mute All을 시험했습니다.</li>
 <li>개별 참가자 음소거를 시험했습니다.</li>
-<li>참가자의 음소거 해제 권한을 확인했습니다.</li>
 <li>대기실 참가자를 승인했습니다.</li>
 <li>필요한 경우 참가자를 제거했습니다.</li>
 <li>참가자 이름 변경을 시험했습니다.</li>
@@ -1488,143 +1441,138 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 </ul>
 
 <h3>12.7 최종 승인 기록</h3>
-<div class="table-wrap">
 <table>
-<tr><th>확인 사항</th><th>기록</th></tr>
-<tr><td>담당자 성명</td><td>________________________________</td></tr>
-<tr><td>담당자 Zoom 이메일</td><td>________________________________</td></tr>
-<tr><td>목회자 계정 확인일</td><td>________________________________</td></tr>
-<tr><td>대체 호스트 시험일</td><td>________________________________</td></tr>
-<tr><td>예약 권한 시험일</td><td>________________________________</td></tr>
-<tr><td>참가자 관리 시험일</td><td>________________________________</td></tr>
-<tr><td>출석 CSV 다운로드 시험일</td><td>________________________________</td></tr>
-<tr><td>목회자 확인</td><td>________________________________</td></tr>
+<thead><tr><th>확인 사항</th><th>기록</th></tr></thead>
+<tbody>
+<tr><td>담당자 성명</td><td>____________________________</td></tr>
+<tr><td>담당자 Zoom 이메일</td><td>____________________________</td></tr>
+<tr><td>목회자 계정 확인일</td><td>____________________________</td></tr>
+<tr><td>대체 호스트 시험일</td><td>____________________________</td></tr>
+<tr><td>예약 권한 시험일</td><td>____________________________</td></tr>
+<tr><td>참가자 관리 시험일</td><td>____________________________</td></tr>
+<tr><td>출석 CSV 다운로드 시험일</td><td>____________________________</td></tr>
+<tr><td>목회자 확인</td><td>____________________________</td></tr>
+</tbody>
 </table>
-</div>
 
-<div class="success">
-<strong>최종 완료 기준:</strong> 담당자가 목회자 없이 지정 회의를 시작하고, 참가자를 관리하고, 자료를 공유하고, 회의를 안전하게 종료하며, 적격 보고서에 접근하여 CSV 출석 기록까지 내려받을 수 있어야 합니다.
+<div class="callout success">
+<strong>최종 완료 기준</strong>
+<p>담당자가 목회자 없이 지정 회의를 시작하고, 참가자를 관리하고, 자료를 공유하고, 회의를 안전하게 종료하며, 적격 보고서에 접근하여 CSV 출석 기록까지 다운로드할 수 있어야 합니다.</p>
 </div>
 </section>
 
-<section class="part" id="part13">
-<div class="part-heading"><div class="part-number">13</div><h2>공식 Zoom 참고 자료</h2></div>
-
-<p class="lead">아래 자료는 Zoom의 공식 지원 사이트를 기준으로 정리했습니다. 영어 원문으로 제공되는 문서가 있으므로 필요한 경우 브라우저의 번역 기능을 사용하십시오. 공식 문서의 메뉴 명칭을 우선적으로 따르십시오.</p>
+<section class="card chapter" id="ch13">
+<div class="chapter-heading">
+  <div class="chapter-number">13</div>
+  <div><h2>공식 Zoom 참고 자료</h2>
+  <div class="small">최신 기능과 계정 조건은 Zoom의 공식 지원 문서에서 확인하십시오.</div></div>
+</div>
 
 <h3>13.1 로그인 및 웹 포털</h3>
-<div class="step">
-<div class="step-title">Zoom 로그인</div>
-<p>Zoom 계정에 로그인하는 공식 페이지입니다.</p>
-<a class="official-link" href="https://zoom.us/signin" target="_blank" rel="noopener">공식 Zoom 로그인</a>
-</div>
-
-<div class="step">
-<div class="step-title">Zoom 공식 지원 센터</div>
-<p>웹 포털, 계정 설정, 회의 및 앱 사용에 관한 공식 도움말을 검색할 수 있습니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en" target="_blank" rel="noopener">Zoom Support</a>
-</div>
+<a class="official" href="https://zoom.us/signin" target="_blank" rel="noopener">
+<strong>Zoom 로그인</strong>
+<span>Zoom 계정에 로그인하는 공식 페이지</span>
+</a>
+<a class="official" href="https://support.zoom.com/" target="_blank" rel="noopener">
+<strong>Zoom 공식 지원 센터</strong>
+<span>계정 설정, 회의 및 앱 사용에 관한 공식 도움말</span>
+</a>
 
 <h3>13.2 대체 호스트 및 예약 권한</h3>
-<div class="step">
-<div class="step-title">대체 호스트 지정</div>
-<p>회의를 대신 시작할 수 있는 대체 호스트 지정 요건과 방법을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0067027" target="_blank" rel="noopener">Designating an alternative host</a>
-</div>
-
-<div class="step">
-<div class="step-title">예약 권한 사용</div>
-<p>다른 사용자에게 예약 권한을 부여하는 방법과 보고서 및 녹화 자료 접근 설정을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0061749" target="_blank" rel="noopener">Using scheduling privilege</a>
-</div>
-
-<div class="step">
-<div class="step-title">예약 권한과 대체 호스트 계정 설정</div>
-<p>관리자가 조직 전체에서 관련 기능을 허용하는 방법을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0067150" target="_blank" rel="noopener">Managing scheduling privilege and alternative hosts</a>
-</div>
-
-<div class="step">
-<div class="step-title">호스트 및 공동 호스트 역할 이해</div>
-<p>회의 호스트, 공동 호스트, 대체 호스트 및 참가자의 역할 차이를 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0064033" target="_blank" rel="noopener">Understanding roles in a Zoom meeting</a>
-</div>
+<a class="official" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067027" target="_blank" rel="noopener">
+<strong>Designating an alternative host</strong>
+<span>대체 호스트 지정 요건과 설정 방법</span>
+</a>
+<a class="official" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061749" target="_blank" rel="noopener">
+<strong>Using scheduling privilege</strong>
+<span>다른 사용자를 대신한 회의 예약 및 위임 관리</span>
+</a>
+<a class="official" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0067150" target="_blank" rel="noopener">
+<strong>Managing scheduling privilege and alternative hosts</strong>
+<span>관리자가 조직 차원에서 관련 기능을 설정하는 방법</span>
+</a>
+<a class="official" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064033" target="_blank" rel="noopener">
+<strong>Understanding roles in a Zoom meeting</strong>
+<span>호스트, 공동 호스트, 대체 호스트 및 참가자의 역할 차이</span>
+</a>
 
 <h3>13.3 참가자 및 회의 관리</h3>
-<div class="step">
-<div class="step-title">참가자 관리</div>
-<p>음소거, 참가자 제거, 대기실 및 참가자 권한 관리 방법을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065566" target="_blank" rel="noopener">Managing participants in a meeting</a>
-</div>
-
-<div class="step">
-<div class="step-title">호스트 및 공동 호스트 제어</div>
-<p>회의 중 호스트와 공동 호스트가 사용할 수 있는 기능과 제한 사항을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065164" target="_blank" rel="noopener">Using host and co-host controls in a meeting</a>
-</div>
-
-<div class="step">
-<div class="step-title">공동 호스트 지정</div>
-<p>회의 진행 중 공동 호스트를 지정하는 방법과 제한 사항을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0066640" target="_blank" rel="noopener">Enabling and adding a co-host</a>
-</div>
+<a class="official" href="https://support.zoom.com/" target="_blank" rel="noopener">
+<strong>Managing participants in a meeting</strong>
+<span>음소거, 참가자 제거, 대기실 및 참가자 권한 관리</span>
+</a>
+<a class="official" href="https://support.zoom.com/" target="_blank" rel="noopener">
+<strong>Host and co-host controls</strong>
+<span>회의 중 호스트와 공동 호스트가 사용할 수 있는 기능</span>
+</a>
 
 <h3>13.4 출석 보고서 및 CSV 다운로드</h3>
-<div class="step">
-<div class="step-title">Meeting and webinar history</div>
-<p>회의 기록 검색, 참가자 정보, 날짜 범위 및 CSV 내보내기 기능을 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0073594" target="_blank" rel="noopener">Accessing the meeting and webinar history report</a>
-</div>
-
-<div class="step">
-<div class="step-title">Usage Reports</div>
-<p>회의 사용 기록과 여러 보고서의 접근 및 내보내기 절차를 설명합니다.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065639" target="_blank" rel="noopener">Generating meeting reports</a>
-</div>
+<a class="official" href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0073594" target="_blank" rel="noopener">
+<strong>Accessing the meeting and webinar history report</strong>
+<span>회의 기록 검색, 참가자 정보, 날짜 범위 및 CSV 내보내기</span>
+</a>
 
 <h3>13.5 회의 시작 및 화면 공유</h3>
-<div class="step">
-<div class="step-title">호스트 없이 회의 시작</div>
-<p>회의 설정에 따라 참가자가 호스트 없이 입장할 수 있는 방법을 설명합니다. 이 방식은 대체 호스트 권한과 같지 않으므로 사용 목적을 구분하십시오.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0058759" target="_blank" rel="noopener">Starting a meeting without the host present</a>
+<a class="official" href="https://support.zoom.com/" target="_blank" rel="noopener">
+<strong>Zoom 화면 공유 도움말</strong>
+<span>화면 및 프로그램 창 공유 방법을 공식 지원 센터에서 확인</span>
+</a>
+
+<div class="callout success">
+<strong>목회자와 담당자가 반드시 기억해야 할 핵심 원칙</strong>
+<table>
+<tbody>
+<tr><th>Alternative Host</th><td>지정된 회의 시작 및 관리</td></tr>
+<tr><th>Scheduling Privilege</th><td>다른 사용자를 대신한 회의 예약 및 위임 관리</td></tr>
+<tr><th>Reports Access</th><td>권한이 있는 회의의 출석 기록 확인</td></tr>
+<tr><th>Account Admin</th><td>부여된 범위에서 계정 관리</td></tr>
+</tbody>
+</table>
+<p>회의 시작 권한, 회의 관리 권한, 회의 예약 권한, 출석 보고서 접근 권한 및 계정 전체 관리자 권한은 서로 다릅니다.</p>
 </div>
 
-<div class="step">
-<div class="step-title">화면 공유 안내</div>
-<p>화면 및 프로그램 창을 공유하는 방법은 Zoom 공식 지원 센터에서 확인하십시오.</p>
-<a class="official-link" href="https://support.zoom.com/hc/en" target="_blank" rel="noopener">Zoom 공식 화면 공유 도움말 찾기</a>
-</div>
-
-<hr>
-
-<h3>목회자와 담당자가 반드시 기억해야 할 핵심 원칙</h3>
-<div class="diagram">
-<div class="diagram-row">
-<div class="diagram-box primary">Alternative Host<br><small>지정 회의 시작</small></div>
-<div class="diagram-box primary">Scheduling Privilege<br><small>대신 예약 및 위임 관리</small></div>
-<div class="diagram-box primary">Reports Access<br><small>적격 회의 출석 기록</small></div>
-</div>
-<div class="arrow">↓</div>
-<div class="diagram-box" style="max-width:400px;margin:auto">독립적인 교회 Zoom 회의 운영</div>
-<div class="diagram-caption">세 가지 권한과 조건을 각각 확인해야 안정적으로 운영할 수 있습니다.</div>
-</div>
-
-<p>교회의 온라인 모임을 안전하고 지속적으로 운영하려면 목회자의 계정 소유권을 보호하면서 담당자에게 실제 업무에 필요한 권한만 부여해야 합니다. 모든 설정이 완료된 후에는 반드시 시험 회의를 진행하고, 출석 보고서 CSV 파일까지 실제로 다운로드할 수 있는지 확인하십시오.</p>
-
-<div class="success">
-<strong>운영 최종 원칙</strong>
-<p>회의 시작 권한, 회의 관리 권한, 회의 예약 권한, 출석 보고서 접근 권한, 계정 전체 관리자 권한은 서로 다릅니다. 각 권한의 조건을 확인하고 승인된 범위 안에서 사용하십시오.</p>
-</div>
+<h3>마지막 운영 원칙</h3>
+<p>
+교회의 온라인 모임을 안전하고 지속적으로 운영하려면 목회자의 계정 소유권을 보호하면서
+담당자에게 실제 업무에 필요한 권한만 부여해야 합니다.
+모든 설정이 완료된 후에는 반드시 시험 회의를 진행하고,
+출석 보고서 CSV 파일까지 실제로 다운로드할 수 있는지 확인하십시오.
+</p>
 </section>
+
+<div class="card">
+  <h2>안내서 인쇄 및 PDF 저장</h2>
+  <p>브라우저의 인쇄 기능을 사용하여 이 안내서를 종이로 인쇄하거나 PDF로 저장할 수 있습니다.</p>
+  <div class="toolbar">
+    <button class="button" onclick="window.print()">인쇄 / PDF 저장</button>
+    <button class="button secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">맨 위로 이동</button>
+  </div>
+  <p class="small">인쇄 창에서 프린터 대신 “Save as PDF” 또는 “PDF로 저장”을 선택하면 PDF 파일로 저장할 수 있습니다.</p>
+</div>
 
 </main>
 </div>
 
 <footer class="footer">
-교회 Zoom 회의 독립 운영 및 권한 설정 안내서<br>
-공식 Zoom 지원 문서의 정책과 화면은 변경될 수 있습니다.<br>
-실제 계정에 표시되는 메뉴 및 권한을 최종 기준으로 확인하십시오.
+  <strong>교회 Zoom 회의 독립 운영 및 권한 설정 안내서</strong>
+  <p>공식 Zoom 지원 문서의 정책과 화면은 변경될 수 있습니다.</p>
+  <p>실제 계정에 표시되는 메뉴 및 권한을 최종 기준으로 확인하십시오.</p>
+  <p>Church Zoom Management Guide</p>
 </footer>
+
+<a class="backtop" href="#top">↑ TOP</a>
+
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'ko',
+    includedLanguages:'en,ta,ko',
+    autoDisplay:false,
+    layout:google.translate.TranslateElement.InlineLayout.SIMPLE
+  },'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>
